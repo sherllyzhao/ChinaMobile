@@ -125,6 +125,7 @@
 }
 .about .right .accomplishment ul li .value span {
   line-height: 1;
+  font-family: Poppins-Bold;
 }
 .about .right .accomplishment ul li .value sup {
   font-weight: 800;
@@ -132,6 +133,12 @@
   color: #1e2838;
   vertical-align: 1.7188vw;
   margin-left: 0.42vw;
+}
+.about .right .accomplishment ul li .name {
+  font-weight: 800;
+  font-size: 0.83vw;
+  color: #1e2838;
+  margin-top: 0.9375vw;
 }
 
 /* 关于我们 */

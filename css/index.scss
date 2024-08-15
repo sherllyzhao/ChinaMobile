@@ -149,8 +149,9 @@
             font-size: 3.13vw;
             color: #244f94;
 
-            span {              
+            span {
               line-height: 1;
+              font-family: Poppins-Bold;
             }
 
             sup {
@@ -160,6 +161,13 @@
               vertical-align: 1.7188vw;
               margin-left: 0.42vw;
             }
+          }
+
+          .name {
+            font-weight: 800;
+            font-size: 0.83vw;
+            color: #1e2838;
+            margin-top: 0.9375vw;
           }
         }
       }
