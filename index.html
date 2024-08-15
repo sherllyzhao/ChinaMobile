@@ -1,13 +1,109 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>中国移动</title>
+    <link rel="stylesheet" href="css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
 </head>
-<body>
 
+<body>
+    <div id="index-app" v-cloak>
+        <!-- 导航 -->
+        <nav-app></nav-app>
+
+        <!-- banner -->
+        <div class="swiper banner">
+            <div class="swiper-wrapper">
+                <div v-for="(item, index) in bannerList" :key="index" class="swiper-slide">
+                    <img :src="item.img" alt="">
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <!-- 关于我们 -->
+        <div class="about flex-center">
+            <div class="left">
+                <hgroup class="title">
+                    <h3>about</h3>
+                    <h2>关于我们</h2>
+                </hgroup>
+
+                <img src="img/about.png" alt="关于我们">
+            </div>
+
+            <div class="right">
+                <hgroup class="company-title">
+                    <h3 class="company">中移园区建设发展有限公司</h3>
+                    <p class="company-en">China Mobile Park Construction and Development Company</p>
+                </hgroup>
+
+                <div class="since">成立于2010年</div>
+
+                <div class="intro">
+                    <p>中国移动信息港中心成立于2010年4月，按照中国移动集团直属单位进行管理，成立之初主要职责为建设中国移动国际信息港。2021年12月，中国移动集团为推进新型基础设施高质量建设运营，进一步提升公司基建水平和效益，推动信息港中心业务高质量发展，决定深化信息港中心专业化、市场化改革，注册成立独立法人公司“中移园区建设发展有限公司”（以下简称“中移园建”），采取“一套人马、两个主体”模式运作。</p>
+                </div>
+
+                <div class="accomplishment">
+                    <ul class="clearfix">
+                        <li v-for="(item, index) in accomplishmentList" :key="index">
+                            <div class="value">
+                                <span>{{ item.value }}</span>
+                                <sup>{{ item.unit }}</sup>
+                            </div>
+
+                            <div class="name">{{ item.title }}</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/vue.global.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="components/nav.js"></script>
+    <script>
+        Vue.createApp({
+            name: 'indexApp',
+            setup() {
+                /* banner */
+                const bannerList = Vue.ref([
+                    { img: 'img/banner.png' },
+                    { img: 'img/banner.png' },
+                ])
+                Vue.nextTick(() => {
+                    var swiper = new Swiper(".banner", {
+                        pagination: {
+                            el: ".swiper-pagination",
+                        },
+                    });
+                })
+                /* banner */
+
+                /* 关于我们-获得成就 */
+                const accomplishmentList = Vue.ref([
+                    {title: '主营业务', unit: '项', value: 4},
+                    {title: '获得荣誉', unit: '项', value: 20},
+                ])
+                /* 关于我们-获得成就 */
+
+                return {
+                    bannerList,
+                    accomplishmentList
+                }
+            }
+        }).component(
+            'NavApp',
+            navApp,
+        ).mount('#index-app');
+    </script>
 </body>
+
 </html>
