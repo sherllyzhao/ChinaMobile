@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /* banner */
 .banner {
-  height: 46.875vw;
+  height: 46.88vw;
 }
 .banner .swiper-pagination-bullet {
   background-color: rgba(255, 255, 255, 0.5);
@@ -27,10 +27,10 @@
 }
 .title h3 {
   text-transform: uppercase;
-  font-size: 1.5625vw;
+  font-size: 1.56vw;
 }
 .title h2 {
-  font-size: 2.2917vw;
+  font-size: 2.29vw;
 }
 .title.black h3,
 .title.black h2 {
@@ -41,18 +41,18 @@
 /* 关于我们 */
 .about {
   background: #f4f6f6;
-  padding: 3.8542vw 10.4167vw;
+  padding: 3.85vw 0;
 }
 .about .left img {
-  width: 46.875vw;
+  width: 46.86vw;
   height: auto;
-  margin-top: 1.5625vw;
+  margin-top: 1.56vw;
 }
 .about .right {
-  width: 32.2396vw;
+  width: 32.24vw;
   padding: 4.22vw;
   background-color: #fff;
-  border-top: 0.3125vw solid #244f94;
+  border-top: 0.31vw solid #244f94;
 }
 .about .right .company-title {
   position: relative;
@@ -63,7 +63,7 @@
   color: #1e2838;
 }
 .about .right .company-title .company-en {
-  margin-top: 18px;
+  margin-top: 0.94vw;
 }
 .about .right .company-title::after {
   content: "";
@@ -73,7 +73,7 @@
   height: 3px;
   background: #244f94;
   left: 0;
-  top: 5.3646vw;
+  top: 5.36vw;
 }
 .about .right p {
   font-size: 0.73vw;
@@ -81,22 +81,22 @@
 }
 .about .right .since {
   font-weight: 800;
-  font-size: 20px;
+  font-size: 1.04vw;
   color: #1e2838;
   margin-top: 6.46vw;
 }
 .about .right .intro {
   margin-top: 1.25vw;
   line-height: 1.8;
-  padding: 0 2px 3.3333vw;
+  padding: 0 2px 3.33vw;
   border-bottom: 1px solid #e0e0e0;
 }
 .about .right .accomplishment {
-  margin-top: 2.8125vw;
+  margin-top: 2.81vw;
 }
 .about .right .accomplishment ul li {
   float: left;
-  padding: 0 3.3854vw;
+  padding: 0 3.39vw;
   position: relative;
 }
 .about .right .accomplishment ul li::after {
@@ -104,9 +104,9 @@
   display: block;
   position: absolute;
   width: 1px;
-  height: 3.0729vw;
+  height: 3.07vw;
   right: 0;
-  top: 6px;
+  top: 0.31vw;
   background: #e0e0e0;
 }
 .about .right .accomplishment ul li:first-of-type {
@@ -131,24 +131,20 @@
   font-weight: 800;
   font-size: 0.83vw;
   color: #1e2838;
-  vertical-align: 1.7188vw;
+  vertical-align: 1.72vw;
   margin-left: 0.42vw;
 }
 .about .right .accomplishment ul li .name {
   font-weight: 800;
   font-size: 0.83vw;
   color: #1e2838;
-  margin-top: 0.9375vw;
+  margin-top: 0.94vw;
 }
 
 /* 关于我们 */
-/* 产品 */
-.product {
-  padding: 3.8542vw 10.4167vw;
+/* 主营业务 */
+.main-products {
+  height: 46.88vw;
 }
-.product .product-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-/* 关于我们 *//*# sourceMappingURL=index.css.map */
+
+/* 主营业务 *//*# sourceMappingURL=index.css.map */
