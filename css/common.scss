@@ -118,6 +118,13 @@ a {
   align-items: center;
 }
 
+.one-line-hidden{  
+  white-space: nowrap; /* 防止文本换行 */
+  overflow: hidden;    /* 隐藏溢出的文本 */
+  text-overflow: ellipsis; /* 使用省略号表示溢出的文本 */
+  width: 100%;
+}
+
 [v-cloak] {
   display: none;
 }
@@ -192,4 +199,5 @@ nav {
 /* 容器 */
 .container {  
   width: calc(100% - 20.83vw);
+  margin: 0 auto;
 }

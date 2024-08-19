@@ -28,6 +28,7 @@
   h3,
   h2 {
     font-weight: 800;
+    color: #1e2838;
   }
 
   h3 {
@@ -44,6 +45,13 @@
     h3,
     h2 {
       color: #1e2838;
+    }
+  }
+
+  &.white {
+    h3,
+    h2 {
+      color: #fff;
     }
   }
 }
@@ -177,7 +185,97 @@
 /* 关于我们 */
 
 /* 主营业务 */
-.main-products{
+.main-products {
   height: 46.88vw;
+  background: url("../img/product-bg.png") no-repeat center/cover;
+
+  .container {
+    padding: 5.73vw 0 4.06vw 0;
+
+    .list {
+      margin-top: 24.32vw;
+      width: 100%;
+      overflow: hidden;
+
+      li {
+        background-color: #fff;
+        padding: 1.51vw 1.15vw 1.35vw;
+        overflow: hidden;
+        width: 8.22vw;
+        transition: all 0.5s ease;
+
+        img.icon {
+          width: 1.25vw;
+          height: 1.25vw;
+        }
+
+        h4.product-title {
+          font-size: 0.83vw;
+          font-weight: 800;
+          color: #1e2838;
+          margin-top: 0.26vw;
+        }
+
+        div.product-desc {
+          font-size: 0.63vw;
+          font-weight: 500;
+          color: #424e60;
+          margin-top: 0.68vw;
+          display: none;
+        }
+
+        .arrow {
+          width: 1.56vw;
+          height: 1.56vw;
+          background: #1e2838;
+          border-radius: 50%;
+          overflow: hidden;
+          margin-top: 1.40vw;
+          transition: all 0.5s ease 0.3s;
+
+          img {
+            display: block;
+            transform-origin: center;
+            transform: translateY(-2vw) scaleX(1.2);
+            filter: drop-shadow(0 2vw #fff);
+            width: 0.52vw;
+            height: 0.52vw;   
+            transition: all 0.4s ease;    
+          }
+        }
+
+        & + li {
+          margin-left: 0.52vw;
+        }
+
+        &.active {
+          background: #244f94;
+          width: 26.04vw;
+
+          img.icon {
+            display: none;
+          }
+
+          h4.product-title {
+            color: #ffffff;
+          }
+
+          div.product-desc {
+            color: #c3daff;
+            display: block;
+          }
+
+          .arrow {
+            background: #fff;
+            transform: rotate(-45deg);
+
+            img{              
+              filter: drop-shadow(0 2vw #244F94);
+            }
+          }
+        }
+      }
+    }
+  }
 }
 /* 主营业务 */

@@ -31,7 +31,7 @@
         <!-- 关于我们 -->
         <div class="about flex-center">
             <div class="left">
-                <hgroup class="title">
+                <hgroup class="title black">
                     <h3>about</h3>
                     <h2>关于我们</h2>
                 </hgroup>
@@ -67,21 +67,42 @@
         </div>
 
         <!-- 主营业务 -->
-        <div class="main-products"></div>
+        <div class="main-products">
+            <ul class="container">
+                <hgroup class="title white">
+                    <h3>Main products</h3>
+                    <h2>主营业务</h2>
+                </hgroup>
+
+                <ul class="list flex flex-align-stretch">
+                    <li v-for="(item, index) in productsList" :key="index" :class="{active: index === activeProduct}" @mouseenter="toggleProduct(index)">
+                        <img class="icon" :src="item.icon" alt="">
+
+                        <h4 class="product-title">{{item.title}}</h4>
+                        
+                        <div class="product-desc one-line-hidden">{{item.desc}}</div>
+
+                        <div class="arrow flex-center">
+                            <img src="img/arrow.png" alt="">
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </div>
 
+    <script src="js/jquery-3.7.1.min.js"></script>
     <script src="js/vue.global.js"></script>
     <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/jzt_common.js"></script>
     <script src="components/nav.js"></script>
     <script>
         Vue.createApp({
             name: 'indexApp',
             setup() {
                 /* banner */
-                const bannerList = Vue.ref([
-                    { img: 'img/banner.png' },
-                    { img: 'img/banner.png' },
-                ])
+                const bannerList = Vue.ref([]);
+                requestData('carousel', {data_type: 'list', page: 1, list: -1, category_id: '66c313729e09f159860312d9'})
                 Vue.nextTick(() => {
                     var swiper = new Swiper(".banner", {
                         pagination: {
@@ -98,9 +119,26 @@
                 ])
                 /* 关于我们-获得成就 */
 
+                /* 主营业务 */
+                const activeProduct = Vue.ref(0);
+                const productsList = Vue.ref([
+                    { icon: 'img/product-icon1.png', title: '工程建设', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
+                    { icon: 'img/product-icon2.png', title: '园区运营', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
+                    { icon: 'img/product-icon3.png', title: '数据中心运维', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
+                    { icon: 'img/product-icon4.png', title: '数智化产品', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
+                ]);
+                const toggleProduct = (index) => {
+                    console.log('[ index ] >', index)
+                    activeProduct.value = index;
+                }
+                /* 主营业务 */
+
                 return {
                     bannerList,
-                    accomplishmentList
+                    accomplishmentList,
+                    productsList,
+                    activeProduct,
+                    toggleProduct
                 }
             }
         }).component(
