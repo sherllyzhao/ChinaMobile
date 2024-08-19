@@ -13,14 +13,17 @@ let navApp = {
     /* 导航 */
     const navs = Vue.ref([]);
     const activeNav = Vue.ref(0);
-    requestData('navigation', {
-      data_type: 'list',
-      page: 1,
-      limit: -1,
-      sort: 'sortAsc',
-    }, (res) => {
-      navs.value = res;
-    })
+    const getNavList = () => {
+      requestData('navigation', {
+        data_type: 'list',
+        page: 1,
+        limit: -1,
+        sort: 'sortAsc',
+      }, (res) => {
+        navs.value = res;
+      })
+    }
+    getNavList();
     /**
      * 切换导航
      * @param {Number} index 

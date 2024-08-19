@@ -22,7 +22,7 @@
         <div class="swiper banner">
             <div class="swiper-wrapper">
                 <div v-for="(item, index) in bannerList" :key="index" class="swiper-slide">
-                    <img :src="item.img" alt="">
+                    <img :src="item.bg_img" alt="">
                 </div>
             </div>
             <div class="swiper-pagination"></div>
@@ -79,7 +79,7 @@
                         <img class="icon" :src="item.icon" alt="">
 
                         <h4 class="product-title">{{item.title}}</h4>
-                        
+
                         <div class="product-desc one-line-hidden">{{item.desc}}</div>
 
                         <div class="arrow flex-center">
@@ -102,14 +102,21 @@
             setup() {
                 /* banner */
                 const bannerList = Vue.ref([]);
-                requestData('carousel', {data_type: 'list', page: 1, list: -1, category_id: '66c313729e09f159860312d9'})
-                Vue.nextTick(() => {
-                    var swiper = new Swiper(".banner", {
-                        pagination: {
-                            el: ".swiper-pagination",
-                        },
-                    });
-                })
+                const getBannerList = () => {
+                    requestData('carousel', {data_type: 'list', page: 1, list: -1, category_id: '66c3134e556d7729db11ea37'}, res => {
+                        console.log('[ res ] >', res);
+                        bannerList.value = res;
+                        Vue.nextTick(() => {
+                            var swiper = new Swiper(".banner", {
+                                pagination: {
+                                    el: ".swiper-pagination",
+                                },
+                            });
+                        })
+                    })
+                }
+                console.log(222)
+                getBannerList();
                 /* banner */
 
                 /* 关于我们-获得成就 */

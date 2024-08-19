@@ -35,7 +35,7 @@ var requestWait = []
 
 // 全局缓存数据
 var jsonArr = {}
-// 
+//
 var cateJson
 
 function requestData(api, data = null, callBack, async = true) {
@@ -68,7 +68,7 @@ function requestData(api, data = null, callBack, async = true) {
 	}
 }
 
-// 
+//
 function isObjectInArray(arr, obj) {
 	return arr.some(function (element) {
 		return element === obj;
