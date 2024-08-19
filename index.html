@@ -104,7 +104,6 @@
                 const bannerList = Vue.ref([]);
                 const getBannerList = () => {
                     requestData('carousel', {data_type: 'list', page: 1, list: -1, category_id: '66c3134e556d7729db11ea37'}, res => {
-                        console.log('[ res ] >', res);
                         bannerList.value = res;
                         Vue.nextTick(() => {
                             var swiper = new Swiper(".banner", {
@@ -115,7 +114,6 @@
                         })
                     })
                 }
-                console.log(222)
                 getBannerList();
                 /* banner */
 
