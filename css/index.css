@@ -1,75 +1,56 @@
 @charset "UTF-8";
 /* banner */
 .banner {
-  height: 46.88vw;
-}
+  height: 46.88vw; }
 .banner .swiper-pagination-bullet {
   background-color: rgba(255, 255, 255, 0.5);
-  opacity: 1;
-}
+  opacity: 1; }
 .banner .swiper-pagination-bullet.swiper-pagination-bullet-active {
   width: 1.56vw;
   border-radius: 0.78vw;
-  background-color: #fff;
-}
+  background-color: #fff; }
 .banner .swiper-slide img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
-}
+  object-fit: cover; }
 
 /* banner */
 /* 标题 */
-.title h3,
-.title h2 {
+.title h3, .title h2 {
   font-weight: 800;
-  color: #1e2838;
-}
+  color: #1e2838; }
 .title h3 {
   text-transform: uppercase;
-  font-size: 1.56vw;
-}
+  font-size: 1.56vw; }
 .title h2 {
-  font-size: 2.29vw;
-}
-.title.black h3,
-.title.black h2 {
-  color: #1e2838;
-}
-.title.white h3,
-.title.white h2 {
-  color: #fff;
-}
+  font-size: 2.29vw; }
+.title.black h3, .title.black h2 {
+  color: #1e2838; }
+.title.white h3, .title.white h2 {
+  color: #fff; }
 
 /* 标题 */
 /* 关于我们 */
 .about {
   background: #f4f6f6;
-  padding: 3.85vw 0;
-}
+  padding: 3.85vw 0; }
 .about .left img {
   width: 46.86vw;
   height: auto;
-  margin-top: 1.56vw;
-}
+  margin-top: 1.56vw; }
 .about .right {
   width: 32.24vw;
   padding: 4.22vw;
   background-color: #fff;
-  border-top: 0.31vw solid #244f94;
-}
+  border-top: 0.31vw solid #244f94; }
 .about .right .company-title {
-  position: relative;
-}
+  position: relative; }
 .about .right .company-title .company {
   font-weight: 800;
   font-size: 1.67vw;
-  color: #1e2838;
-}
+  color: #1e2838; }
 .about .right .company-title .company-en {
-  margin-top: 0.94vw;
-}
+  margin-top: 0.94vw; }
 .about .right .company-title::after {
   content: "";
   display: block;
@@ -78,32 +59,26 @@
   height: 3px;
   background: #244f94;
   left: 0;
-  top: 5.36vw;
-}
+  top: 5.36vw; }
 .about .right p {
   font-size: 0.73vw;
-  color: #8a8a8a;
-}
+  color: #8a8a8a; }
 .about .right .since {
   font-weight: 800;
   font-size: 1.04vw;
   color: #1e2838;
-  margin-top: 6.46vw;
-}
+  margin-top: 6.46vw; }
 .about .right .intro {
   margin-top: 1.25vw;
   line-height: 1.8;
   padding: 0 2px 3.33vw;
-  border-bottom: 1px solid #e0e0e0;
-}
+  border-bottom: 1px solid #e0e0e0; }
 .about .right .accomplishment {
-  margin-top: 2.81vw;
-}
+  margin-top: 2.81vw; }
 .about .right .accomplishment ul li {
   float: left;
   padding: 0 3.39vw;
-  position: relative;
-}
+  position: relative; }
 .about .right .accomplishment ul li::after {
   content: "";
   display: block;
@@ -112,87 +87,71 @@
   height: 3.07vw;
   right: 0;
   top: 0.31vw;
-  background: #e0e0e0;
-}
+  background: #e0e0e0; }
 .about .right .accomplishment ul li:first-of-type {
-  padding-left: 0;
-}
+  padding-left: 0; }
 .about .right .accomplishment ul li:last-of-type {
-  padding-right: 0;
-}
+  padding-right: 0; }
 .about .right .accomplishment ul li:last-of-type::after {
-  display: none;
-}
+  display: none; }
 .about .right .accomplishment ul li .value {
   font-weight: bold;
   font-size: 3.13vw;
-  color: #244f94;
-}
+  color: #244f94; }
 .about .right .accomplishment ul li .value span {
   line-height: 1;
-  font-family: Poppins-Bold;
-}
+  font-family: Poppins-Bold; }
 .about .right .accomplishment ul li .value sup {
   font-weight: 800;
   font-size: 0.83vw;
   color: #1e2838;
   vertical-align: 1.72vw;
-  margin-left: 0.42vw;
-}
+  margin-left: 0.42vw; }
 .about .right .accomplishment ul li .name {
   font-weight: 800;
   font-size: 0.83vw;
   color: #1e2838;
-  margin-top: 0.94vw;
-}
+  margin-top: 0.94vw; }
 
 /* 关于我们 */
 /* 主营业务 */
 .main-products {
   height: 46.88vw;
-  background: url("../img/product-bg.png") no-repeat center/cover;
-}
+  background: url("../img/product-bg.png") no-repeat center/cover; }
 .main-products .container {
-  padding: 5.73vw 0 4.06vw 0;
-}
+  padding: 5.73vw 0 4.06vw 0; }
 .main-products .container .list {
   margin-top: 24.32vw;
   width: 100%;
-  overflow: hidden;
-}
+  overflow: hidden; }
 .main-products .container .list li {
   background-color: #fff;
   padding: 1.51vw 1.15vw 1.35vw;
   overflow: hidden;
   width: 8.22vw;
-  transition: all 0.5s ease;
-}
+  transition: all 0.5s ease; }
 .main-products .container .list li img.icon {
   width: 1.25vw;
-  height: 1.25vw;
-}
+  height: 1.25vw; }
 .main-products .container .list li h4.product-title {
   font-size: 0.83vw;
   font-weight: 800;
   color: #1e2838;
-  margin-top: 0.26vw;
-}
+  margin-top: 0.26vw; }
 .main-products .container .list li div.product-desc {
   font-size: 0.63vw;
   font-weight: 500;
   color: #424e60;
   margin-top: 0.68vw;
-  display: none;
-}
+  display: none; }
 .main-products .container .list li .arrow {
   width: 1.56vw;
   height: 1.56vw;
   background: #1e2838;
   border-radius: 50%;
   overflow: hidden;
-  margin-top: 1.4vw;
-  transition: all 0.5s ease 0.3s;
-}
+  margin-top: 1.40vw;
+  transition: all 0.5s ease 0.3s; }
 .main-products .container .list li .arrow img {
   display: block;
   transform-origin: center;
@@ -200,31 +159,34 @@
   filter: drop-shadow(0 2vw #fff);
   width: 0.52vw;
   height: 0.52vw;
-  transition: all 0.4s ease;
-}
+  transition: all 0.4s ease; }
 .main-products .container .list li + li {
-  margin-left: 0.52vw;
-}
+  margin-left: 0.52vw; }
 .main-products .container .list li.active {
   background: #244f94;
-  width: 26.04vw;
-}
+  width: 26.04vw; }
 .main-products .container .list li.active img.icon {
-  display: none;
-}
+  display: none; }
 .main-products .container .list li.active h4.product-title {
-  color: #ffffff;
-}
+  color: #ffffff; }
 .main-products .container .list li.active div.product-desc {
   color: #c3daff;
-  display: block;
-}
+  display: block; }
 .main-products .container .list li.active .arrow {
   background: #fff;
-  transform: rotate(-45deg);
-}
+  transform: rotate(-45deg); }
 .main-products .container .list li.active .arrow img {
-  filter: drop-shadow(0 2vw #244F94);
-}
+  filter: drop-shadow(0 2vw #244F94); }
 
-/* 主营业务 *//*# sourceMappingURL=index.css.map */
+/* 主营业务 */
+/*公司动态*/
+.trends {
+  padding: 5.47vw 0; }
+.trends .trends-list {
+  margin-top: 3.07vw;
+  width: calc(100vw - 20.83vw / 2);
+  overflow: auto; }
+
+/*公司动态*/
+
+/*# sourceMappingURL=index.css.map */
