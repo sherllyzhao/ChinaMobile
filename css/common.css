@@ -2,139 +2,117 @@
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
+  box-sizing: border-box; }
 
 li {
-  list-style: none;
-}
+  list-style: none; }
 
 a {
   text-decoration: none;
-  color: inherit;
-}
+  color: inherit; }
 
 .flex {
-  display: flex;
-}
+  display: flex; }
 
 .flex-space-between, nav {
   display: flex;
-  justify-content: space-between;
-}
+  justify-content: space-between; }
 
 .flex-space-around {
   display: flex;
-  justify-content: space-around;
-}
+  justify-content: space-around; }
 
 .flex-start {
   display: flex;
-  justify-content: flex-start;
-}
+  justify-content: flex-start; }
 
 .flex-end {
   display: flex;
-  justify-content: flex-end;
-}
+  justify-content: flex-end; }
 
 .flex-center {
   display: flex;
   justify-content: center;
-  align-items: center;
-}
+  align-items: center; }
 
 .flex-align-start {
   display: flex;
-  align-items: flex-start;
-}
+  align-items: flex-start; }
 
 .flex-align-end {
   display: flex;
-  align-items: flex-end;
-}
+  align-items: flex-end; }
 
 .flex-align-center, nav ul {
   display: flex;
-  align-items: center;
-}
+  align-items: center; }
 
 .flex-align-between {
   display: flex;
-  align-items: space-between;
-}
+  align-items: space-between; }
 
 .flex-align-around {
   display: flex;
-  align-items: space-around;
-}
+  align-items: space-around; }
 
 .flex-align-stretch, nav {
   display: flex;
-  align-items: stretch;
-}
+  align-items: stretch; }
 
 .flex-wrap {
   display: flex;
-  flex-wrap: wrap;
-}
+  flex-wrap: wrap; }
 
 .flex-column {
   display: flex;
-  flex-direction: column;
-}
+  flex-direction: column; }
 
 .flex-column-center {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-}
+  align-items: center; }
 
 .flex-column-space-between {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
-}
+  align-items: center; }
 
 .flex-column-space-around {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  align-items: center;
-}
+  align-items: center; }
 
 .flex-column-start {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  align-items: center;
-}
+  align-items: center; }
 
 .flex-column-end {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  align-items: center;
-}
+  align-items: center; }
 
 .one-line-hidden {
-  white-space: nowrap; /* 防止文本换行 */
-  overflow: hidden; /* 隐藏溢出的文本 */
-  text-overflow: ellipsis; /* 使用省略号表示溢出的文本 */
-  width: 100%;
-}
+  white-space: nowrap;
+  /* 防止文本换行 */
+  overflow: hidden;
+  /* 隐藏溢出的文本 */
+  text-overflow: ellipsis;
+  /* 使用省略号表示溢出的文本 */
+  width: 100%; }
 
 [v-cloak] {
-  display: none;
-}
+  display: none; }
 
 .clearfix::after {
   content: "";
   display: block;
-  clear: both;
-}
+  clear: both; }
 
 /* 导航 */
 nav {
@@ -146,30 +124,25 @@ nav {
   width: 100%;
   z-index: 100;
   background-color: transparent;
-  transition: background 1s ease;
-}
+  transition: background 1s ease; }
 nav .logo {
-  width: 13.8vw;
-  height: 2.66vw;
-}
+  width: 13.80vw;
+  height: 2.66vw; }
 nav ul {
-  height: 2.66vw;
-}
+  height: 2.66vw; }
 nav ul li {
   padding: 0 1.69vw;
   position: relative;
-  height: 100%;
-}
+  height: 100%; }
 nav ul li a {
   font-size: 0.83vw;
   color: #fff;
   display: block;
-  height: 100%;
-}
+  height: 100%; }
 nav ul li.active::after {
   content: "";
   display: block;
-  width: 2.6vw;
+  width: 2.60vw;
   height: 2px;
   border-radius: 1px;
   position: absolute;
@@ -177,15 +150,30 @@ nav ul li.active::after {
   right: 0;
   bottom: 0;
   margin: auto;
-  background-color: #fff;
-}
+  background-color: #fff; }
 nav.bg-blue {
-  background: linear-gradient(to bottom, #265297, #3A72B1);
-}
+  background: linear-gradient(to bottom, #265297, #3A72B1); }
 
 /* 导航 */
 /* 容器 */
 .container {
   width: calc(100% - 20.83vw);
-  margin: 0 auto;
-}/*# sourceMappingURL=common.css.map */
+  margin: 0 auto; }
+
+/*空*/
+.empty img {
+  width: 8.25vw; }
+.empty div {
+  margin-top: 1.04vw;
+  font-size: 0.73vw;
+  color: #5e6d82;
+  line-height: 1.5em; }
+
+/*多行文本溢出隐藏*/
+.multi-line-hidden {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis; }
+
+/*# sourceMappingURL=common.css.map */

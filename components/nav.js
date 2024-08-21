@@ -1,7 +1,7 @@
 let navApp = {
   name: "navApp",
   template: `<nav>
-    <img src="img/logo.png" alt="中国移动" />
+    <img v-if="logo" :src="logo" alt="中国移动" />
 
     <ul>
       <li v-for="(item, index) in navs" :key="index" :class="{active: index === activeNav}" @click="toggleNav(index)">
@@ -10,6 +10,16 @@ let navApp = {
     </ul>
   </nav>`,
   setup(){
+    /* logo */
+    const logo = Vue.ref('');
+    const getLogo = () => {
+      requestData('image', {data_type: 'list', page: 1, limit: 1, id: '66c5a3a40675e513ba78bd1a'}, (res) => {
+        res[0] && (logo.value = res[0].bg_img);
+      })
+    }
+    getLogo();
+    /* logo */
+
     /* 导航 */
     const navs = Vue.ref([]);
     const activeNav = Vue.ref(0);
@@ -26,7 +36,7 @@ let navApp = {
     getNavList();
     /**
      * 切换导航
-     * @param {Number} index 
+     * @param {Number} index
      */
     const toggleNav = (index) => {
       activeNav.value = index;
@@ -45,6 +55,7 @@ let navApp = {
     })
 
     return {
+      logo,
       navs,
       activeNav,
       toggleNav

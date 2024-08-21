@@ -2,168 +2,351 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>中国移动</title>
-    <link rel="stylesheet" href="font/Poppins-Bold-embed.css">
-    <link rel="stylesheet" href="css/swiper-bundle.min.css">
-    <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/index.css">
+	<meta charset="UTF-8">
+	<meta name="viewport"
+	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>中国移动</title>
+	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
-    <div id="index-app" v-cloak>
-        <!-- 导航 -->
-        <nav-app></nav-app>
+<div id="index-app" v-cloak>
+	<!-- 导航 -->
+	<nav-app></nav-app>
 
-        <!-- banner -->
-        <div class="swiper banner">
-            <div class="swiper-wrapper">
-                <div v-for="(item, index) in bannerList" :key="index" class="swiper-slide">
-                    <img :src="item.bg_img" alt="">
-                </div>
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
+	<!-- banner -->
+	<div class="swiper banner">
+		<div class="swiper-wrapper">
+			<div v-for="(item, index) in bannerList" :key="index" class="swiper-slide">
+				<img :src="item.bg_img" alt="">
+			</div>
+		</div>
+		<div class="swiper-pagination"></div>
+	</div>
 
-        <!-- 关于我们 -->
-        <div class="about flex-center">
-            <div class="left">
-                <hgroup class="title black">
-                    <h3>about</h3>
-                    <h2>关于我们</h2>
-                </hgroup>
+	<!-- 关于我们 -->
+	<div class="about flex-center">
+		<div class="left">
+			<hgroup class="title black">
+				<h3>about</h3>
+				<h2>关于我们</h2>
+			</hgroup>
 
-                <img src="img/about.png" alt="关于我们">
-            </div>
+			<img :src="aboutUs.bg_img" alt="关于我们">
+		</div>
 
-            <div class="right">
-                <hgroup class="company-title">
-                    <h3 class="company">中移园区建设发展有限公司</h3>
-                    <p class="company-en">China Mobile Park Construction and Development Company</p>
-                </hgroup>
+		<div class="right">
+			<hgroup class="company-title">
+				<h3 class="company">{{aboutUs.title}}</h3>
+				<p class="company-en">{{aboutUs.intro}}</p>
+			</hgroup>
 
-                <div class="since">成立于2010年</div>
+			<div class="intro" v-html="aboutUs.details"></div>
 
-                <div class="intro">
-                    <p>中国移动信息港中心成立于2010年4月，按照中国移动集团直属单位进行管理，成立之初主要职责为建设中国移动国际信息港。2021年12月，中国移动集团为推进新型基础设施高质量建设运营，进一步提升公司基建水平和效益，推动信息港中心业务高质量发展，决定深化信息港中心专业化、市场化改革，注册成立独立法人公司“中移园区建设发展有限公司”（以下简称“中移园建”），采取“一套人马、两个主体”模式运作。</p>
-                </div>
+			<div class="accomplishment">
+				<ul class="clearfix">
+					<li v-for="(item, index) in accomplishmentList" :key="index">
+						<div class="value">
+							<span>{{ item.intro }}</span>
+							<sup>{{ item.danwei }}</sup>
+						</div>
 
-                <div class="accomplishment">
-                    <ul class="clearfix">
-                        <li v-for="(item, index) in accomplishmentList" :key="index">
-                            <div class="value">
-                                <span>{{ item.value }}</span>
-                                <sup>{{ item.unit }}</sup>
-                            </div>
+						<div class="name">{{ item.title }}</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
 
-                            <div class="name">{{ item.title }}</div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+	<!-- 主营业务 -->
+	<div class="main-products">
+		<div class="container">
+			<hgroup class="title white">
+				<h3>Main products</h3>
+				<h2>主营业务</h2>
+			</hgroup>
 
-        <!-- 主营业务 -->
-        <div class="main-products">
-            <div class="container">
-                <hgroup class="title white">
-                    <h3>Main products</h3>
-                    <h2>主营业务</h2>
-                </hgroup>
+			<ul class="list flex flex-align-stretch">
+				<li v-for="(item, index) in productsList" :key="index" :class="{active: index === activeProduct}"
+				    @mouseenter="toggleProduct(index)">
+					<img class="icon" :src="index === activeProduct ? item.activeIcon : item.normalIcon" alt="">
 
-                <ul class="list flex flex-align-stretch">
-                    <li v-for="(item, index) in productsList" :key="index" :class="{active: index === activeProduct}" @mouseenter="toggleProduct(index)">
-                        <img class="icon" :src="item.icon" alt="">
+					<h4 class="product-title">{{item.title}}</h4>
 
-                        <h4 class="product-title">{{item.title}}</h4>
+					<div class="product-desc one-line-hidden">{{item.desc}}</div>
 
-                        <div class="product-desc one-line-hidden">{{item.desc}}</div>
+					<div class="arrow flex-center">
+						<img src="img/arrow.png" alt="">
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
 
-                        <div class="arrow flex-center">
-                            <img src="img/arrow.png" alt="">
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
+	<!-- 公司动态 -->
+	<div class="trends">
+		<div class="container">
+			<div class="flex-space-between flex-align-end">
+				<hgroup class="title">
+					<h3>trends</h3>
+					<h2>公司动态</h2>
+				</hgroup>
+				<a href="./news.html" class="more flex-align-center">查看全部新闻<img src="img/arrow2.png" alt=""></a>
+			</div>
 
-        <!-- 公司动态 -->
-        <div class="trends">
-            <div class="container">
-                <hgroup class="title">
-                    <h3>trends</h3>
-                    <h2>公司动态</h2>
-                </hgroup>
+			<div class="trends-list flex" v-if="trendsList.length">
+				<div v-for="(item, index) in trendsList" :key="index" :class="{active: index === activeTrend}"
+				     @mouseenter="toggleTrend(index)">
+					<a :href="'./news_detail.html?id=' + item.id">
+						<div class="content">
+							<div class="tag">{{getTrendTags(item)}}</div>
+							<h3 class="multi-line-hidden">{{item.title}}</h3>
+							<div class="button flex-center">沟通研讨</div>
+						</div>
 
-                <div class="trends-list flex">
-                    <div v-for="(item, index) in 3" :key="index">
-                </div>
-            </div>
-        </div>
-    </div>
+						<div class="time flex-space-between flex-align-center">
+							<div>
+								<div class="date">{{formatTime(item.create_time).date}}</div>
+							</div>
+							<div class="flex-column flex-align-end">
+								<div class="year-month">{{formatTime(item.create_time).yearMonth}}</div>
+								<img v-if="index === activeTrend" src="./img/arrow3.png" alt="">
+								<img v-else src="./img/arrow.png" alt="">
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
 
-    <script src="js/jquery-3.7.1.min.js"></script>
-    <script src="js/vue.global.js"></script>
-    <script src="js/swiper-bundle.min.js"></script>
-    <script src="js/jzt_common.js"></script>
-    <script src="components/nav.js"></script>
-    <script>
-        Vue.createApp({
-            name: 'indexApp',
-            setup() {
-                /* banner */
-                const bannerList = Vue.ref([]);
-                const getBannerList = () => {
-                    requestData('carousel', {data_type: 'list', page: 1, list: -1, category_id: '66c3134e556d7729db11ea37'}, res => {
-                        bannerList.value = res;
-                        Vue.nextTick(() => {
-                            var swiper = new Swiper(".banner", {
-                                pagination: {
-                                    el: ".swiper-pagination",
-                                },
-                            });
-                        })
-                    })
-                }
-                getBannerList();
-                /* banner */
+			<empty-app v-else></empty-app>
+		</div>
+	</div>
 
-                /* 关于我们-获得成就 */
-                const accomplishmentList = Vue.ref([
-                    {title: '主营业务', unit: '项', value: 4},
-                    {title: '获得荣誉', unit: '项', value: 20},
-                ])
-                /* 关于我们-获得成就 */
+	<!-- 联系我们 -->
+	<div class="contact flex-align-stretch">
+		<div class="container">
+			<hgroup class="title">
+				<h3>contact</h3>
+				<h2>联系我们</h2>
+			</hgroup>
 
-                /* 主营业务 */
-                const activeProduct = Vue.ref(0);
-                const productsList = Vue.ref([
-                    { icon: 'img/product-icon1.png', title: '工程建设', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
-                    { icon: 'img/product-icon2.png', title: '园区运营', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
-                    { icon: 'img/product-icon3.png', title: '数据中心运维', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
-                    { icon: 'img/product-icon4.png', title: '数智化产品', desc: '深耕通信领域大型园区基础设施建设十多年，致力于提供全面的工程建设管理服务' },
-                ]);
-                const toggleProduct = (index) => {
-                    activeProduct.value = index;
-                }
-                /* 主营业务 */
+			<div class="flex map">
+				<div id="container"></div>
+				<div class="info" :style="{background: `url(${addressBg})`}">
 
-                return {
-                    bannerList,
-                    accomplishmentList,
-                    productsList,
-                    activeProduct,
-                    toggleProduct
-                }
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/vue.global.js"></script>
+<script src="js/swiper-bundle.min.js"></script>
+<script src="js/jzt_common.js"></script>
+<script src="components/nav.js"></script>
+<script src="components/empty.js"></script>
+<script type="text/javascript">
+  window._AMapSecurityConfig = {
+    securityJsCode: "19ad554f5248b40fcc09d25854db0f6a",
+  };
+</script>
+<script src="https://webapi.amap.com/loader.js"></script>
+<script type="text/javascript">
+  AMapLoader.load({
+    key: "d4a544cbce82ad6bf23c00f0dace1546", //申请好的Web端开发者key，调用 load 时必填
+    version: "2.0", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
+  })
+      .then((AMap) => {
+        //JS API 加载完成后获取AMap对象
+      })
+      .catch((e) => {
+        console.error(e); //加载错误提示
+      });
+</script>
+<script>
+  Vue.createApp({
+    name: 'indexApp',
+    setup() {
+      /* banner */
+      const bannerList = Vue.ref([]);
+      const getBannerList = () => {
+        requestData('carousel', {
+          data_type: 'list',
+          page: 1,
+          limit: -1,
+          category_id: '66c3134e556d7729db11ea37'
+        }, res => {
+          bannerList.value = res;
+          Vue.nextTick(() => {
+            let swiper = new Swiper(".banner", {
+              pagination: {
+                el: ".swiper-pagination",
+              },
+            });
+          })
+        })
+      }
+      getBannerList();
+      /* banner */
+
+      /* 关于我们 */
+      // 公司介绍
+      const aboutUs = Vue.ref({});
+      const getAboutUs = () => {
+        requestData('text', {data_type: 'show', page: 1, limit: -1, id: '66c3112a93d27b22353f7878'}, res => {
+          aboutUs.value = res.info;
+        })
+      }
+      getAboutUs();
+
+      // 统计
+      const accomplishmentList = Vue.ref([]);
+      const getAccomplishmentList = () => {
+        requestData('text', {data_type: 'list', page: 1, limit: -1, category_id: '66c43e38af45d343df6b0aa8'}, res => {
+          accomplishmentList.value = res;
+        })
+      }
+      getAccomplishmentList();
+      /* 关于我们 */
+
+      /* 主营业务 */
+      const activeProduct = Vue.ref(0);
+      const productsList = Vue.ref([]);
+      const getProductsList = () => {
+        requestData('category', {
+          data_type: 'list',
+          page: 1,
+          limit: -1,
+          category_id: '66c59d9bc124147a410bb3a4',
+          sort: 'sortAsc'
+        }, res => {
+          productsList.value = res;
+        })
+      };
+      getProductsList();
+      const toggleProduct = (index) => {
+        activeProduct.value = index;
+      }
+      /* 主营业务 */
+
+      /* 公司动态 */
+      const activeTrend = Vue.ref(0);
+      const trendsList = Vue.ref([]);
+      const getTrendsList = () => {
+        requestData('content', {
+          data_type: 'list',
+          page: 1,
+          limit: 10,
+          category_id: '66c59f6783e5a45d1b734b63',
+          sort: 'sortDesc'
+        }, res => {
+          trendsList.value = res;
+          setTimeout(() => {
+            $('.trends-list > div').eq(0).css({backgroundImage: 'url(' + getActiveTrendBg.value + ')'}).siblings().css({backgroundImage: 'none'});
+          }, 100)
+        })
+      }
+      getTrendsList();
+
+      // 获取分类作为标签
+      const getTrendTags = (item) => {
+        return item.category.map(i => i.title).join(' / ');
+      }
+
+      // 格式化时间
+      const formatTime = (time) => {
+        return {
+          yearMonth: timeStamp2String(time, 'Y.m'),
+          date: timeStamp2String(time, 'd'),
+        };
+      }
+
+      // 获取选中背景图
+      const getActiveTrendBg = Vue.ref('');
+      const getActiveTrendBgImg = () => {
+        requestData('image', {data_type: 'list', page: 1, limit: 1, id: '66c5a03f0491f276d34d1ee8'}, res => {
+          res[0] && (getActiveTrendBg.value = res[0].bg_img);
+        })
+      };
+      getActiveTrendBgImg();
+
+      // 切换动态
+      const toggleTrend = (index) => {
+        activeTrend.value = index;
+        $('.trends-list > div').eq(index).css({backgroundImage: 'url(' + getActiveTrendBg.value + ')'}).siblings().css({backgroundImage: 'none'});
+      }
+      /* 公司动态 */
+
+      /* 联系我们 */
+      // 获取公司地址
+      const addressBg = Vue.ref('');
+      const getCompanyAddress = () => {
+        requestData('text', {data_type: 'list', page: 1, limit: 1, id: '66c5ba765e43bd5031531436'}, res => {
+          addressBg.value = res[0].bg_img;
+          if (res[0] && res[0].intro) {
+            try {
+              const positionList = res[0].intro.split(',').map(v => Number(v));
+              const position = new AMap.LngLat(positionList[0], positionList[1]); //Marker 经纬度
+              const map = new AMap.Map("container", {
+                viewMode: '2D', //默认使用 2D 模式
+                zoom: 11, //地图级别
+                center: res[0].intro.split(','), //地图中心点
+              });
+              const marker = new AMap.Marker({
+                position: position,
+                offset: new AMap.Pixel(0, 0), //以 icon 的 [center bottom] 为原点
+              });
+              map.add(marker);
+
+              //信息窗体的内容
+              //创建 infoWindow 实例
+              var infoWindow = new AMap.InfoWindow({
+                content: '<div>' + res[0].title + '</div>', //传入字符串拼接的 DOM 元素
+                anchor: "top-center",
+              });
+
+              //打开信息窗体
+              infoWindow.open(map, position); //map 为当前地图的实例，map.getCenter() 用于获取地图中心点坐标。
+            } catch (e) {
+              console.log(e, '地图加载失败');
             }
-        }).component(
-            'NavApp',
-            navApp,
-        ).mount('#index-app');
-    </script>
+          }
+        })
+      }
+      Vue.onMounted(() => {
+        getCompanyAddress();
+      })
+      /* 联系我们 */
+
+      return {
+        bannerList,
+        aboutUs,
+        accomplishmentList,
+        productsList,
+        activeProduct,
+        toggleProduct,
+        trendsList,
+        getTrendTags,
+        formatTime,
+        activeTrend,
+        toggleTrend,
+        getActiveTrendBg,
+        addressBg
+      }
+    }
+  }).component(
+      'NavApp',
+      navApp,
+  ).component(
+      'EmptyApp',
+      emptyApp,
+  ).mount('#index-app');
+</script>
 </body>
 
 </html>

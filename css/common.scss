@@ -118,7 +118,7 @@ a {
   align-items: center;
 }
 
-.one-line-hidden{  
+.one-line-hidden{
   white-space: nowrap; /* 防止文本换行 */
   overflow: hidden;    /* 隐藏溢出的文本 */
   text-overflow: ellipsis; /* 使用省略号表示溢出的文本 */
@@ -197,7 +197,29 @@ nav {
 /* 导航 */
 
 /* 容器 */
-.container {  
+.container {
   width: calc(100% - 20.83vw);
   margin: 0 auto;
+}
+
+/*空*/
+.empty {
+  img {
+    width: 8.25vw;
+  }
+
+  div{
+    margin-top: 1.04vw;
+    font-size: 0.73vw;
+    color: #5e6d82;
+    line-height: 1.5em;
+  }
+}
+
+/*多行文本溢出隐藏*/
+.multi-line-hidden{
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
