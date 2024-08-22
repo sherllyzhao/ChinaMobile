@@ -4,7 +4,57 @@
 }
 /*banner*/
 
+img{
+  display: block;
+}
+
 /*公司概况*/
+#preview{
+  padding: 4.01vw 0 3.125vw;
+  background-color: #fff;
+  .title + img{
+    margin-top: 4.0625vw;
+    width: 2.135vw;
+  }
+  .left{
+    .info{
+      margin-top: 2.917vw;
+      padding-right: 1.302vw;
+      position: relative;
+      &::after, &::before{
+        position: absolute;
+        content: '';
+        display: block;
+        right: 0;
+        width: 3px;
+        border-radius: 2px;
+      }
+      &::after{
+        height: calc(100% - 1.823vw - 1.146vw);
+        background: #F4F6F6;
+        bottom: 0;
+        z-index: 1;
+      }
+      &::before{
+        height: calc((100% - 1.823vw - 1.146vw) / 2);
+        background: #244F94;
+        bottom: calc((100% - 1.823vw - 1.146vw) / 2);
+        z-index: 2;
+      }
+    }
+  }
+  .right{
+    margin-left: 6.51vw;
+    .img1{
+      width: 28.125vw;
+    }
+    .img2 + div{
+      width: 14.0625vw;
+      height: 21.875vw;
+      background: url("../img/bg1.png") no-repeat center/cover;
+    }
+  }
+}
 /*公司概况*/
 
 @media screen and (max-width: 996px) {

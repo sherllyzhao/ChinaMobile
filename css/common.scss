@@ -525,7 +525,7 @@ footer{
   }
 
   .container{
-    width: calc(100% - 24px);
+    width: calc(100% - 20vw);
   }
 
   nav{
@@ -558,7 +558,7 @@ footer{
       flex-direction: column-reverse;
       padding: 8vw 0;
       .left, .right{
-        width: 80%;
+        width: 100%;
         margin: 0 auto;
       }
       .left{
@@ -613,6 +613,9 @@ footer{
 }
 
 @media screen and (max-width: 500px) {
+  .container{
+    width: calc(100% - 24px);
+  }
   nav{
     padding: 4vw 3vw;
     .logo{
@@ -644,6 +647,10 @@ footer{
   }
   footer{
     .info{
+      .left, .right{
+        width: 90%;
+        margin: 0 auto;
+      }
       .left{
         .logo{
           width: 24vw;

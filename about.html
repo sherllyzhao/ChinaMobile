@@ -20,8 +20,24 @@
 	<banner-app cate="66c6f52cc82483255404f9a8"></banner-app>
 
 	<!-- 企业概况 -->
-	<div class="preview">
-		<div class="container"></div>
+	<div id="preview">
+		<div class="container flex-space-between flex-align-center">
+			<div class="left">
+				<hgroup class="title">
+					<h3>overview</h3>
+					<h2>企业概况</h2>
+				</hgroup>
+				<img src="./img/img1.png" alt="">
+				<div class="info" v-html="preview.details"></div>
+			</div>
+			<div class="right">
+				<img class="img1" v-if="preViewImg[0] && preViewImg[0].bg_img" :src="preViewImg[0].bg_img" alt="">
+				<div class="bottom flex flex-align-start">
+					<img class="img2" v-if="preViewImg[1] && preViewImg[1].bg_img" :src="preViewImg[1].bg_img" alt="">
+					<div></div>
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<!-- 底部 -->
@@ -38,9 +54,30 @@
 <script src="components/footer.js"></script>
 <script>
   Vue.createApp({
-    name: 'indexApp',
+    name: 'aboutApp',
     setup() {
+      /* 企业概况 */
+      const preview = Vue.ref({});
+      const getPreview = () => {
+        requestData('text', {id: '66c6f6288217f459d82c2cb4'}, res => {
+          res.total && (preview.value = res.data[0]);
+        })
+      }
+      getPreview();
+      // 图片
+      const preViewImg = Vue.ref([]);
+      const getPreViewImg = () => {
+        requestData('image', {category_id: '66c7012d8f2e79188402ea99', sort: 'sortAsc'}, res => {
+          res.total && (preViewImg.value = res.data);
+        })
+      }
+      getPreViewImg();
+      /* 企业概况 */
 
+      return {
+        preview,
+        preViewImg
+      }
     }
   }).component(
       'NavApp',
