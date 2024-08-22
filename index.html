@@ -66,7 +66,7 @@
 	</div>
 
 	<!-- 主营业务 -->
-	<div class="main-products">
+	<div class="main-products" :style="`background: url('${productBg}') no-repeat center/cover`">
 		<div class="container">
 			<hgroup class="title white">
 				<h3>Main products</h3>
@@ -233,6 +233,13 @@
       const toggleProduct = (index) => {
         activeProduct.value = index;
       }
+      const productBg = Vue.ref('');
+      const getProductBg = () => {
+        requestData('image', {data_type: 'list', page: 1, limit: 1, id: '66c6f416af031c61113a1df5'}, res => {
+          res[0] && (productBg.value = res[0].bg_img);
+        })
+      }
+      getProductBg();
       /* 主营业务 */
 
       /* 公司动态 */
@@ -353,7 +360,8 @@
         toggleTrend,
         getActiveTrendBg,
         addressBg,
-        addressInfo
+        addressInfo,
+        productBg
       }
     }
   }).component(
