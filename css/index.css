@@ -1,19 +1,4 @@
 @charset "UTF-8";
-/* 标题 */
-.title h3, .title h2 {
-  font-weight: 800;
-  color: #1e2838; }
-.title h3 {
-  text-transform: uppercase;
-  font-size: 1.56vw; }
-.title h2 {
-  font-size: 2.29vw; }
-.title.black h3, .title.black h2 {
-  color: #1e2838; }
-.title.white h3, .title.white h2 {
-  color: #fff; }
-
-/* 标题 */
 /* 关于我们 */
 .about {
   background: #f4f6f6;
@@ -275,11 +260,6 @@
   margin-top: 2.4vw; }
 
 @media screen and (max-width: 996px) {
-  .title h3 {
-    font-size: 2vw; }
-  .title h2 {
-    font-size: 2.8vw; }
-
   .about {
     padding: 8vw 0; }
   .about .container {
@@ -397,11 +377,6 @@
     margin-top: 1vw;
     font-size: 1.2vw; } }
 @media screen and (max-width: 768px) {
-  .title h3 {
-    font-size: 4.5vw; }
-  .title h2 {
-    font-size: 5.25vw; }
-
   .about .container .right .company-title .company {
     font-size: 4.6vw; }
   .about .container .right .company-title .company-en {

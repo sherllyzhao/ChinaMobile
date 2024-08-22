@@ -1,0 +1,28 @@
+/*banner*/
+.banner{
+  height: 33.854vw;
+}
+/*banner*/
+
+/*公司概况*/
+/*公司概况*/
+
+@media screen and (max-width: 996px) {
+  .banner {
+    height: 50vw;
+  }
+}
+
+@media screen and (max-width: 768px) {}
+
+@media screen and (max-width: 500px) {
+  .banner {
+    height: 80vw;
+    .swiper-slide .banner-text{
+      margin-top: 30vw;
+      .banner-desc{
+        margin-top: 10vw;
+      }
+    }
+  }
+}
