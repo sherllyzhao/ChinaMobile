@@ -1,0 +1,38 @@
+const bannerApp = {
+  name: 'bannerApp',
+  template: `<div class="swiper banner">
+      <div class="swiper-wrapper">
+          <div v-for="(item, index) in bannerList" :key="index" class="swiper-slide">
+              <img :src="item.bg_img" class="pc" alt="">
+              <img :src="item.mpic || item.bg_img" class="mobile" alt="">
+          </div>
+      </div>
+      <div class="swiper-pagination"></div>
+  </div>`,
+  props: ['cate'],
+  setup(props){
+    /* banner */
+    const bannerList = Vue.ref([]);
+    const getBannerList = () => {
+      requestData('carousel', {
+        data_type: 'list',
+        page: 1,
+        limit: -1,
+        category_id: props.cate,
+      }, res => {
+        bannerList.value = res;
+        Vue.nextTick(() => {
+          let swiper = new Swiper(".banner", {
+            pagination: {
+              el: ".swiper-pagination",
+            },
+          });
+        })
+      })
+    };
+    getBannerList();
+    /* banner */
+
+    return { bannerList }
+  }
+}

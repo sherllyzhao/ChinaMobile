@@ -6,8 +6,50 @@
 	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>关于我们</title>
+	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/about.css">
 </head>
 <body>
+<div id="about" v-cloak>
+	<!-- 导航 -->
+	<nav-app></nav-app>
 
+	<!-- banner -->
+	<banner-app cate="66c3134e556d7729db11ea37"></banner-app>
+
+	<!-- 底部 -->
+	<footer-app></footer-app>
+</div>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/vue.global.js"></script>
+<script src="js/swiper-bundle.min.js"></script>
+<script src="js/jzt_common.js"></script>
+<script src="components/nav.js"></script>
+<script src="components/banner.js"></script>
+<script src="components/empty.js"></script>
+<script src="components/footer.js"></script>
+<script>
+  Vue.createApp({
+    name: 'indexApp',
+    setup() {
+
+    }
+  }).component(
+      'NavApp',
+      navApp,
+  ).component(
+      'BannerApp',
+      bannerApp,
+  ).component(
+      'EmptyApp',
+      emptyApp,
+  ).component(
+      'FooterApp',
+      footerApp,
+  ).mount('#about');
+</script>
 </body>
 </html>

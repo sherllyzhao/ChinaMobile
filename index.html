@@ -19,15 +19,7 @@
 	<nav-app></nav-app>
 
 	<!-- banner -->
-	<div class="swiper banner">
-		<div class="swiper-wrapper">
-			<div v-for="(item, index) in bannerList" :key="index" class="swiper-slide">
-				<img :src="item.bg_img" class="pc" alt="">
-				<img :src="item.mpic || item.bg_img" class="mobile" alt="">
-			</div>
-		</div>
-		<div class="swiper-pagination"></div>
-	</div>
+	<banner-app cate="66c3134e556d7729db11ea37"></banner-app>
 
 	<!-- 关于我们 -->
 	<div class="about">
@@ -161,6 +153,7 @@
 <script src="js/swiper-bundle.min.js"></script>
 <script src="js/jzt_common.js"></script>
 <script src="components/nav.js"></script>
+<script src="components/banner.js"></script>
 <script src="components/empty.js"></script>
 <script src="components/footer.js"></script>
 <script type="text/javascript">
@@ -173,28 +166,6 @@
   Vue.createApp({
     name: 'indexApp',
     setup() {
-      /* banner */
-      const bannerList = Vue.ref([]);
-      const getBannerList = () => {
-        requestData('carousel', {
-          data_type: 'list',
-          page: 1,
-          limit: -1,
-          category_id: '66c3134e556d7729db11ea37'
-        }, res => {
-          bannerList.value = res;
-          Vue.nextTick(() => {
-            let swiper = new Swiper(".banner", {
-              pagination: {
-                el: ".swiper-pagination",
-              },
-            });
-          })
-        })
-      }
-      getBannerList();
-      /* banner */
-
       /* 关于我们 */
       // 公司介绍
       const aboutUs = Vue.ref({});
@@ -347,7 +318,6 @@
       /* 联系我们 */
 
       return {
-        bannerList,
         aboutUs,
         accomplishmentList,
         productsList,
@@ -367,6 +337,9 @@
   }).component(
       'NavApp',
       navApp,
+  ).component(
+      'BannerApp',
+      bannerApp,
   ).component(
       'EmptyApp',
       emptyApp,
