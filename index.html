@@ -22,42 +22,45 @@
 	<div class="swiper banner">
 		<div class="swiper-wrapper">
 			<div v-for="(item, index) in bannerList" :key="index" class="swiper-slide">
-				<img :src="item.bg_img" alt="">
+				<img :src="item.bg_img" class="pc" alt="">
+				<img :src="item.mpic || item.bg_img" class="mobile" alt="">
 			</div>
 		</div>
 		<div class="swiper-pagination"></div>
 	</div>
 
 	<!-- 关于我们 -->
-	<div class="about flex-center">
-		<div class="left">
-			<hgroup class="title black">
-				<h3>about</h3>
-				<h2>关于我们</h2>
-			</hgroup>
+	<div class="about">
+		<div class="container flex-center">
+			<div class="left">
+				<hgroup class="title black">
+					<h3>about</h3>
+					<h2>关于我们</h2>
+				</hgroup>
 
-			<img :src="aboutUs.bg_img" alt="关于我们">
-		</div>
+				<img :src="aboutUs.bg_img" alt="关于我们">
+			</div>
 
-		<div class="right">
-			<hgroup class="company-title">
-				<h3 class="company">{{aboutUs.title}}</h3>
-				<p class="company-en">{{aboutUs.intro}}</p>
-			</hgroup>
+			<div class="right">
+				<hgroup class="company-title">
+					<h3 class="company">{{aboutUs.title}}</h3>
+					<p class="company-en">{{aboutUs.intro}}</p>
+				</hgroup>
 
-			<div class="intro" v-html="aboutUs.details"></div>
+				<div class="intro" v-html="aboutUs.details"></div>
 
-			<div class="accomplishment">
-				<ul class="clearfix">
-					<li v-for="(item, index) in accomplishmentList" :key="index">
-						<div class="value">
-							<span>{{ item.intro }}</span>
-							<sup>{{ item.danwei }}</sup>
-						</div>
+				<div class="accomplishment">
+					<ul class="clearfix">
+						<li v-for="(item, index) in accomplishmentList" :key="index">
+							<div class="value">
+								<span>{{ item.intro }}</span>
+								<sup>{{ item.danwei }}</sup>
+							</div>
 
-						<div class="name">{{ item.title }}</div>
-					</li>
-				</ul>
+							<div class="name">{{ item.title }}</div>
+						</li>
+					</ul>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -127,21 +130,30 @@
 	</div>
 
 	<!-- 联系我们 -->
-	<div class="contact flex-align-stretch">
+	<div class="contact">
 		<div class="container">
 			<hgroup class="title">
 				<h3>contact</h3>
 				<h2>联系我们</h2>
 			</hgroup>
 
-			<div class="flex map">
+			<div class="flex-align-stretch map">
 				<div id="container"></div>
 				<div class="info" :style="{background: `url(${addressBg})`}">
-
+					<div v-for="(item, index) in addressInfo" :key="index" class="info-item">
+						<div class="info-title flex-align-center">
+							<img :src="item.bg_img" alt="">
+							<span>{{item.title}}</span>
+						</div>
+						<div class="info-desc">{{item.intro}}</div>
+					</div>
 				</div>
 			</div>
 		</div>
 	</div>
+
+	<!-- 底部 -->
+	<footer-app></footer-app>
 </div>
 
 <script src="js/jquery-3.7.1.min.js"></script>
@@ -150,24 +162,13 @@
 <script src="js/jzt_common.js"></script>
 <script src="components/nav.js"></script>
 <script src="components/empty.js"></script>
+<script src="components/footer.js"></script>
 <script type="text/javascript">
   window._AMapSecurityConfig = {
     securityJsCode: "19ad554f5248b40fcc09d25854db0f6a",
   };
 </script>
 <script src="https://webapi.amap.com/loader.js"></script>
-<script type="text/javascript">
-  AMapLoader.load({
-    key: "d4a544cbce82ad6bf23c00f0dace1546", //申请好的Web端开发者key，调用 load 时必填
-    version: "2.0", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
-  })
-      .then((AMap) => {
-        //JS API 加载完成后获取AMap对象
-      })
-      .catch((e) => {
-        console.error(e); //加载错误提示
-      });
-</script>
 <script>
   Vue.createApp({
     name: 'indexApp',
@@ -283,37 +284,52 @@
       /* 公司动态 */
 
       /* 联系我们 */
-      // 获取公司地址
+      // 获取公司信息
       const addressBg = Vue.ref('');
+      const addressInfo = Vue.ref([]);
       const getCompanyAddress = () => {
-        requestData('text', {data_type: 'list', page: 1, limit: 1, id: '66c5ba765e43bd5031531436'}, res => {
-          addressBg.value = res[0].bg_img;
-          if (res[0] && res[0].intro) {
-            try {
-              const positionList = res[0].intro.split(',').map(v => Number(v));
-              const position = new AMap.LngLat(positionList[0], positionList[1]); //Marker 经纬度
-              const map = new AMap.Map("container", {
-                viewMode: '2D', //默认使用 2D 模式
-                zoom: 11, //地图级别
-                center: res[0].intro.split(','), //地图中心点
-              });
-              const marker = new AMap.Marker({
-                position: position,
-                offset: new AMap.Pixel(0, 0), //以 icon 的 [center bottom] 为原点
-              });
-              map.add(marker);
+        requestData('text', {data_type: 'list', page: 1, limit: -1, category_id: '66c5ba222f12b068bf4c0156'}, res => {
+          const address = res.find(v => v.id === '66c5bd6f6d1d056eb13e7a62');
+          addressInfo.value = res;
+          if (address) {
+            if (address.category && address.category[0]) {
+              addressBg.value = address.category[0].image_intro;
 
-              //信息窗体的内容
-              //创建 infoWindow 实例
-              var infoWindow = new AMap.InfoWindow({
-                content: '<div>' + res[0].title + '</div>', //传入字符串拼接的 DOM 元素
-                anchor: "top-center",
-              });
+              if (address.address) {
+                AMapLoader.load({
+                  key: "d4a544cbce82ad6bf23c00f0dace1546", //申请好的Web端开发者key，调用 load 时必填
+                  version: "2.0", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
+                })
+                    .then((AMap) => {
+                      //JS API 加载完成后获取AMap对象
+                      const positionList = address.address.split(',').map(v => Number(v));
+                      const position = new AMap.LngLat(positionList[0], positionList[1]); //Marker 经纬度
+                      const map = new AMap.Map("container", {
+                        viewMode: '2D', //默认使用 2D 模式
+                        zoom: 11, //地图级别
+                        center: address.address.split(','), //地图中心点
+                      });
+                      const marker = new AMap.Marker({
+                        position: position,
+                        offset: new AMap.Pixel(0, 0), //以 icon 的 [center bottom] 为原点
+                      });
+                      map.add(marker);
 
-              //打开信息窗体
-              infoWindow.open(map, position); //map 为当前地图的实例，map.getCenter() 用于获取地图中心点坐标。
-            } catch (e) {
-              console.log(e, '地图加载失败');
+                      //信息窗体的内容
+                      //创建 infoWindow 实例
+                      var infoWindow = new AMap.InfoWindow({
+                        content: '<div>' + address.intro + '</div>', //传入字符串拼接的 DOM 元素
+                        anchor: "top-center",
+                      });
+
+                      //打开信息窗体
+                      infoWindow.open(map, position); //map 为当前地图的实例，map.getCenter() 用于获取地图中心点坐标。
+                    })
+                    .catch((e) => {
+                      console.error(e); //加载错误提示
+                    });
+              }
+
             }
           }
         })
@@ -336,7 +352,8 @@
         activeTrend,
         toggleTrend,
         getActiveTrendBg,
-        addressBg
+        addressBg,
+        addressInfo
       }
     }
   }).component(
@@ -345,6 +362,9 @@
   ).component(
       'EmptyApp',
       emptyApp,
+  ).component(
+      'FooterApp',
+      footerApp,
   ).mount('#index-app');
 </script>
 </body>

@@ -144,7 +144,7 @@ nav {
   left: 0;
   right: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 9999999;
   background-color: transparent;
   transition: background 1s ease;
   @extend .flex-space-between;
@@ -189,12 +189,75 @@ nav {
     }
   }
 
+  .mobile{
+    display: none;
+  }
+
   &.bg-blue{
     // #265297到#3A72B1的渐变
     background: linear-gradient(to bottom, #265297, #3A72B1);
   }
 }
 /* 导航 */
+
+/*底部*/
+footer{
+  min-height: 19.271vw;
+  background: #0F0F0F;
+
+  .info{
+    padding: 3.646vw 0;
+    flex: 1;
+
+    .left{
+      .logo{
+        width: 5.9375vw;
+        display: block;
+      }
+
+      .footer-concat{
+        margin-top: 2.604vw;
+
+        & > div{
+          font-weight: 500;
+          font-size: 0.729vw;
+          color: #979A9F;
+
+          & + div{
+            margin-top: 0.885vw;
+          }
+        }
+      }
+    }
+
+    .right{
+      width: 60%;
+
+      h2{
+        font-size: 0.833vw;
+        color: #E3E3E3;
+      }
+
+      .second{
+        margin-top: 1vw;
+        a{
+          font-size: 0.729vw;
+          color: #979A9F;
+        }
+      }
+    }
+  }
+
+  .copyright{
+    border-top: 1px solid #383838;
+    padding: 0.885vw 0;
+    text-align: center;
+    font-size: 0.729vw;
+    color: #979A9F;
+    line-height: 1.5em;
+  }
+}
+/*底部*/
 
 /* 容器 */
 .container {
@@ -222,4 +285,211 @@ nav {
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media screen and (max-width: 996px) {
+  .container{
+    width: calc(100% - 16vw);
+  }
+
+  nav{
+    padding: 2vw 3vw;
+
+    &.blue, .blue{
+      background: #265297;
+    }
+
+    .pc {
+      display: none;
+    }
+    .mobile {
+      display: flex;
+    }
+
+    &.show-mobile-nav{
+      background-color: #244f94;
+    }
+
+    .logo{
+      height: 4vw;
+      width: auto;
+    }
+
+    .nav-list-button{
+      display: flex;
+
+      .nav-list-button-line{
+        width: 4vw;
+        height: 0.3vw;
+        background-color: #fff;
+        margin: 0.5vw 0;
+      }
+    }
+
+    .nav-list{
+      position: fixed;
+      top: 13vw;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      overflow: auto;
+      justify-content: start;
+      height: 0;
+      transition: all 0.5s ease-in-out;
+
+      &.show-mobile-nav{
+        height: calc(100vh - 13vw);
+        padding: 5vw 4vw;
+      }
+
+      li{
+        padding: 4vw 0;
+        height: auto;
+        width: 100%;
+
+        & + li{
+          margin-top: 3vw;
+        }
+
+        a{
+          font-size: 2vw;
+        }
+      }
+    }
+  }
+
+  footer{
+    .info{
+      .left{
+        .logo{
+          width: 9vw;
+        }
+
+        .footer-concat{
+          & > div{
+            font-size: 1.2vw;
+          }
+        }
+      }
+
+      .right{
+        width: 50%;
+
+        h2{
+          font-size: 1.4vw;
+        }
+
+        .second{
+          a{
+            font-size: 1.2vw;
+          }
+        }
+      }
+    }
+
+    .copyright{
+      font-size: 1.2vw;
+      padding: 1.2vw 0;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container{
+    width: calc(100% - 24px);
+  }
+
+  nav{
+    padding: 4vw 3vw;
+    .nav-list{
+      li{
+        a{
+          font-size: 3vw;
+        }
+      }
+    }
+  }
+
+  footer{
+    .info{
+      flex-direction: column-reverse;
+      padding: 8vw 0;
+      .left, .right{
+        width: 80%;
+        margin: 0 auto;
+      }
+      .left{
+        margin-top: 8vw;
+        .logo{
+          width: 18vw;
+        }
+
+        .footer-concat{
+          margin-top: 4vw;
+          & > div{
+            font-size: 2.4vw;
+            & + div{
+              margin-top: 2vw;
+            }
+          }
+        }
+      }
+      .right{
+        margin-top: 4vw;
+        h2{
+          font-size: 3vw;
+        }
+
+        .second{
+          margin-top: 4vw;
+          div{
+            margin-top: 2vw;
+            a{
+              font-size: 2.4vw;
+            }
+          }
+        }
+      }
+    }
+
+    .copyright{
+      font-size: 2.4vw;
+      padding: 4vw 8vw;
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  footer{
+    .info{
+      .left{
+        .logo{
+          width: 24vw;
+        }
+
+        .footer-concat{
+          & > div{
+            font-size: 12px;
+          }
+        }
+      }
+
+      .right{
+        h2{
+          font-size: 14px;
+        }
+
+        .second{
+          a{
+            font-size: 12px;
+          }
+        }
+      }
+    }
+
+    .copyright{
+      font-size: 12px;
+      padding: 12px;
+    }
+  }
 }

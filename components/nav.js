@@ -1,13 +1,26 @@
 let navApp = {
   name: "navApp",
-  template: `<nav>
-    <img v-if="logo" :src="logo" alt="中国移动" />
+  template: `<nav :class="{'blue': showMobileNav}">
+    <img v-show="logo" :src="logo" alt="中国移动" class="logo" />
 
-    <ul>
+    <ul class="nav-list pc">
       <li v-for="(item, index) in navs" :key="index" :class="{active: index === activeNav}" @click="toggleNav(index)">
         <a :href="'.' + item.link">{{item.title}}</a>
       </li>
     </ul>
+    
+    <div class="nav-list-wrap mobile">
+      <div class="nav-list-button flex-column flex-center" @click="toggleMobileNav">
+        <div class="nav-list-button-line"></div>
+        <div class="nav-list-button-line"></div>
+        <div class="nav-list-button-line"></div>
+      </div>
+      <ul :class="['nav-list blue', {'show-mobile-nav': showMobileNav}]">
+        <li v-for="(item, index) in navs" :key="index" :class="{active: index === activeNav}" @click="toggleNav(index)">
+          <a :href="'.' + item.link" class="flex-center">{{item.title}}</a>
+        </li>
+      </ul>
+    </div>
   </nav>`,
   setup(){
     /* logo */
@@ -30,7 +43,7 @@ let navApp = {
         limit: -1,
         sort: 'sortAsc',
       }, (res) => {
-        navs.value = res;
+        navs.value = res.filter(v => ('' + v.pid) === '0');
       })
     }
     getNavList();
@@ -52,13 +65,21 @@ let navApp = {
           document.querySelector('nav').classList.remove('bg-blue')
         }
       })
-    })
+    });
+
+    /* 移动端导航点击按钮显示导航 */
+    const showMobileNav = Vue.ref(false);
+    const toggleMobileNav = () => {
+      showMobileNav.value = !showMobileNav.value
+    }
 
     return {
       logo,
       navs,
       activeNav,
-      toggleNav
+      toggleNav,
+      showMobileNav,
+      toggleMobileNav
     }
   }
 };
