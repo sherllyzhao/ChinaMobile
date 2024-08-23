@@ -211,6 +211,8 @@ nav.bg-blue {
   margin-top: 1.823vw; }
 .banner .mobile {
   display: none; }
+.banner.show-text {
+  height: 33.854vw; }
 
 /* banner */
 /*底部*/
@@ -326,6 +328,8 @@ footer .copyright {
     height: 60vw; }
   .banner .swiper-slide img.mobile {
     display: block; }
+  .banner.show-text {
+    height: 50vw; }
 
   footer .info .left .logo {
     width: 9vw; }
@@ -418,6 +422,12 @@ footer .copyright {
     font-size: 6vw; }
   .banner .swiper-slide .banner-text .banner-desc {
     font-size: 4vw; }
+  .banner.show-text {
+    height: 80vw; }
+  .banner.show-text .swiper-slide .banner-text {
+    margin-top: 30vw; }
+  .banner.show-text .swiper-slide .banner-text .banner-desc {
+    margin-top: 10vw; }
 
   footer .info .left, footer .info .right {
     width: 90%;

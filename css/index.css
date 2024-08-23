@@ -220,45 +220,6 @@
   margin-top: 2.083vw; }
 
 /*公司动态*/
-/*联系我们*/
-.contact {
-  padding: 5.47vw 0;
-  background: #fff; }
-.contact .map {
-  height: 26.042vw;
-  margin-top: 4.271vw; }
-.contact .map #container {
-  width: calc(100% - 27.083vw);
-  height: 100%; }
-.contact .map .info {
-  width: 27.083vw;
-  height: 100%;
-  padding: 8.4vw 4.01vw 4.84375vw;
-  position: relative; }
-.contact .map .info::before {
-  content: "";
-  position: absolute;
-  display: block;
-  width: 1.042vw;
-  height: 2px;
-  background: #FFFFFF;
-  top: 3.333vw;
-  left: 4.01vw; }
-.contact .map .info .info-item .info-title {
-  font-weight: bold;
-  font-size: 0.833vw;
-  color: #B0CEFF; }
-.contact .map .info .info-item .info-title img {
-  width: 0.833vw; }
-.contact .map .info .info-item .info-title span {
-  margin-left: 0.3125vw; }
-.contact .map .info .info-item .info-desc {
-  margin-top: 0.4vw;
-  font-size: 0.9375vw;
-  color: #FFFFFF; }
-.contact .map .info .info-item + .info-item {
-  margin-top: 2.4vw; }
-
 @media screen and (max-width: 996px) {
   .about {
     padding: 8vw 0; }
@@ -361,21 +322,7 @@
     font-size: 1.8vw; }
   .trends .more img {
     width: 0.8vw;
-    margin-left: 1vw; }
-
-  .contact {
-    padding: 8vw 0; }
-  .contact .map {
-    margin-top: 5vw;
-    height: 38vw; }
-  .contact .map .info .info-item .info-title img {
-    width: 1vw;
-    margin-right: 0.5vw; }
-  .contact .map .info .info-item .info-title span {
-    font-size: 1.4vw; }
-  .contact .map .info .info-item .info-desc {
-    margin-top: 1vw;
-    font-size: 1.2vw; } }
+    margin-left: 1vw; } }
 @media screen and (max-width: 768px) {
   .about .container .right .company-title .company {
     font-size: 4.6vw; }
@@ -416,32 +363,7 @@
     font-size: 2.5vw; }
   .trends .more img {
     width: 1.2vw;
-    margin-left: 1vw; }
-
-  .contact {
-    padding: 8vw 0; }
-  .contact .map {
-    margin-top: 8vw;
-    display: block;
-    height: 100%; }
-  .contact .map #container {
-    width: 100%;
-    height: 60vw; }
-  .contact .map .info {
-    width: 100%;
-    padding: 8vw 6vw; }
-  .contact .map .info::before {
-    display: none; }
-  .contact .map .info .info-item + .info-item {
-    margin-top: 6vw; }
-  .contact .map .info .info-item .info-title img {
-    width: 2.2vw;
-    margin-right: 2vw; }
-  .contact .map .info .info-item .info-title span {
-    font-size: 3vw; }
-  .contact .map .info .info-item .info-desc {
-    margin-top: 2vw;
-    font-size: 3vw; } }
+    margin-left: 1vw; } }
 @media screen and (max-width: 500px) {
   .about .container .right .company-title .company {
     font-size: 5vw; }
@@ -470,20 +392,6 @@
   .trends .trends-list > div a .time .year-month {
     font-size: 16px; }
   .trends .more {
-    font-size: 12px; }
-
-  .contact {
-    padding: 8vw 0; }
-  .contact .map #container {
-    height: 70vw; }
-  .contact .map .info .info-item + .info-item {
-    margin-top: 30px; }
-  .contact .map .info .info-item .info-title img {
-    width: 16px;
-    margin-right: 2vw; }
-  .contact .map .info .info-item .info-title span {
-    font-size: 14px; }
-  .contact .map .info .info-item .info-desc {
-    font-size: 14px; } }
+    font-size: 12px; } }
 
 /*# sourceMappingURL=index.css.map */

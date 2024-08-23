@@ -153,9 +153,9 @@ a {
   align-items: center;
 }
 
-.one-line-hidden{
+.one-line-hidden {
   white-space: nowrap; /* 防止文本换行 */
-  overflow: hidden;    /* 隐藏溢出的文本 */
+  overflow: hidden; /* 隐藏溢出的文本 */
   text-overflow: ellipsis; /* 使用省略号表示溢出的文本 */
   width: 100%;
 }
@@ -224,15 +224,16 @@ nav {
     }
   }
 
-  .mobile{
+  .mobile {
     display: none;
   }
 
-  &.bg-blue{
+  &.bg-blue {
     // #265297到#3A72B1的渐变
     background: linear-gradient(to bottom, #265297, #3A72B1);
   }
 }
+
 /* 导航 */
 
 /* banner */
@@ -254,6 +255,7 @@ nav {
     position: relative;
     height: 100%;
     overflow: hidden;
+
     img {
       width: 100%;
       height: 100%;
@@ -265,17 +267,20 @@ nav {
       bottom: 0;
       z-index: 0;
     }
-    .banner-text{
+
+    .banner-text {
       position: relative;
       z-index: 1;
       margin-top: 14.6875vw;
       color: #FFFFFF;
-      .banner-title{
+
+      .banner-title {
         font-weight: 800;
         font-size: 3.125vw;
         color: inherit;
       }
-      .banner-desc{
+
+      .banner-desc {
         font-size: 1.5625vw;
         color: inherit;
         margin-top: 1.823vw;
@@ -286,50 +291,56 @@ nav {
   .mobile {
     display: none;
   }
+
+  &.show-text {
+    height: 33.854vw;
+  }
 }
+
 /* banner */
 
 /*底部*/
-footer{
+footer {
   min-height: 19.271vw;
   background: #0F0F0F;
 
-  .info{
+  .info {
     padding: 3.646vw 0;
     flex: 1;
 
-    .left{
-      .logo{
+    .left {
+      .logo {
         width: 5.9375vw;
         display: block;
       }
 
-      .footer-concat{
+      .footer-concat {
         margin-top: 2.604vw;
 
-        & > div{
+        & > div {
           font-weight: 500;
           font-size: 0.729vw;
           color: #979A9F;
 
-          & + div{
+          & + div {
             margin-top: 0.885vw;
           }
         }
       }
     }
 
-    .right{
+    .right {
       width: 60%;
 
-      h2{
+      h2 {
         font-size: 0.833vw;
         color: #E3E3E3;
       }
 
-      .second{
+      .second {
         margin-top: 1vw;
-        a{
+
+        a {
           font-size: 0.729vw;
           color: #979A9F;
         }
@@ -337,7 +348,7 @@ footer{
     }
   }
 
-  .copyright{
+  .copyright {
     border-top: 1px solid #383838;
     padding: 0.885vw 0;
     text-align: center;
@@ -346,6 +357,7 @@ footer{
     line-height: 1.5em;
   }
 }
+
 /*底部*/
 
 /* 容器 */
@@ -360,7 +372,7 @@ footer{
     width: 8.25vw;
   }
 
-  div{
+  div {
     margin-top: 1.04vw;
     font-size: 0.73vw;
     color: #5e6d82;
@@ -369,7 +381,7 @@ footer{
 }
 
 /*多行文本溢出隐藏*/
-.multi-line-hidden{
+.multi-line-hidden {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -387,37 +399,38 @@ footer{
     }
   }
 
-  .container{
+  .container {
     width: calc(100% - 16vw);
   }
 
-  nav{
+  nav {
     padding: 2vw 3vw;
 
-    &.blue, .blue{
+    &.blue, .blue {
       background: #265297;
     }
 
     .pc {
       display: none;
     }
+
     .mobile {
       display: flex;
     }
 
-    &.show-mobile-nav{
+    &.show-mobile-nav {
       background-color: #244f94;
     }
 
-    .logo{
+    .logo {
       height: 4vw;
       width: auto;
     }
 
-    .nav-list-button{
+    .nav-list-button {
       display: flex;
 
-      .nav-list-button-line{
+      .nav-list-button-line {
         width: 4vw;
         height: 0.3vw;
         background-color: #fff;
@@ -425,7 +438,7 @@ footer{
       }
     }
 
-    .nav-list{
+    .nav-list {
       position: fixed;
       top: 13vw;
       left: 0;
@@ -436,21 +449,21 @@ footer{
       height: 0;
       transition: all 0.5s ease-in-out;
 
-      &.show-mobile-nav{
+      &.show-mobile-nav {
         height: calc(100vh - 13vw);
         padding: 5vw 4vw;
       }
 
-      li{
+      li {
         padding: 4vw 0;
         height: auto;
         width: 100%;
 
-        & + li{
+        & + li {
           margin-top: 3vw;
         }
 
-        a{
+        a {
           font-size: 2vw;
         }
       }
@@ -465,38 +478,42 @@ footer{
         display: block;
       }
     }
+
+    &.show-text {
+      height: 50vw;
+    }
   }
 
-  footer{
-    .info{
-      .left{
-        .logo{
+  footer {
+    .info {
+      .left {
+        .logo {
           width: 9vw;
         }
 
-        .footer-concat{
-          & > div{
+        .footer-concat {
+          & > div {
             font-size: 1.2vw;
           }
         }
       }
 
-      .right{
+      .right {
         width: 50%;
 
-        h2{
+        h2 {
           font-size: 1.4vw;
         }
 
-        .second{
-          a{
+        .second {
+          a {
             font-size: 1.2vw;
           }
         }
       }
     }
 
-    .copyright{
+    .copyright {
       font-size: 1.2vw;
       padding: 1.2vw 0;
     }
@@ -507,7 +524,7 @@ footer{
       width: 16vw;
     }
 
-    div{
+    div {
       font-size: 1.8vw;
     }
   }
@@ -524,70 +541,82 @@ footer{
     }
   }
 
-  .container{
+  .container {
     width: calc(100% - 20vw);
   }
 
-  nav{
+  nav {
     padding: 4vw 3vw;
-    .nav-list{
-      li{
-        a{
+
+    .nav-list {
+      li {
+        a {
           font-size: 3vw;
         }
       }
     }
   }
 
-  .banner{
-    .swiper-slide{
+  .banner {
+    .swiper-slide {
       .banner-text {
         margin-top: 20vw;
-        .banner-title{
+
+        .banner-title {
           font-size: 5vw;
         }
-        .banner-desc{
+
+        .banner-desc {
           font-size: 3vw;
         }
       }
     }
   }
 
-  footer{
-    .info{
+  footer {
+    .info {
       flex-direction: column-reverse;
       padding: 8vw 0;
-      .left, .right{
+
+      .left, .right {
         width: 100%;
         margin: 0 auto;
       }
-      .left{
+
+      .left {
         margin-top: 8vw;
-        .logo{
+
+        .logo {
           width: 18vw;
         }
 
-        .footer-concat{
+        .footer-concat {
           margin-top: 4vw;
-          & > div{
+
+          & > div {
             font-size: 2.4vw;
-            & + div{
+
+            & + div {
               margin-top: 2vw;
             }
           }
         }
       }
-      .right{
+
+      .right {
         margin-top: 4vw;
-        h2{
+
+        h2 {
           font-size: 3vw;
         }
 
-        .second{
+        .second {
           margin-top: 4vw;
-          div{
+
+          div {
             margin-top: 2vw;
-            a{
+
+            a {
               font-size: 2.4vw;
             }
           }
@@ -595,7 +624,7 @@ footer{
       }
     }
 
-    .copyright{
+    .copyright {
       font-size: 2.4vw;
       padding: 4vw 8vw;
     }
@@ -606,77 +635,94 @@ footer{
       width: 30vw;
     }
 
-    div{
+    div {
       font-size: 14px;
     }
   }
 }
 
 @media screen and (max-width: 500px) {
-  .container{
+  .container {
     width: calc(100% - 24px);
   }
-  nav{
+  nav {
     padding: 4vw 3vw;
-    .logo{
+
+    .logo {
       height: 8vw;
     }
-    .nav-list{
-      li{
-        a{
+
+    .nav-list {
+      li {
+        a {
           font-size: 3vw;
         }
       }
     }
-    .nav-list-button .nav-list-button-line{
+
+    .nav-list-button .nav-list-button-line {
       width: 6vw;
       margin: 1vw 0;
     }
   }
-  .banner{
-    .swiper-slide{
+  .banner {
+    .swiper-slide {
       .banner-text {
-        .banner-title{
+        .banner-title {
           font-size: 6vw;
         }
-        .banner-desc{
+
+        .banner-desc {
           font-size: 4vw;
         }
       }
     }
+
+    &.show-text {
+      height: 80vw;
+
+      .swiper-slide .banner-text {
+        margin-top: 30vw;
+
+        .banner-desc {
+          margin-top: 10vw;
+        }
+      }
+    }
   }
-  footer{
-    .info{
-      .left, .right{
+  footer {
+    .info {
+      .left, .right {
         width: 90%;
         margin: 0 auto;
       }
-      .left{
-        .logo{
+
+      .left {
+        .logo {
           width: 24vw;
         }
 
-        .footer-concat{
-          & > div{
+        .footer-concat {
+          & > div {
             font-size: 12px;
           }
         }
       }
 
-      .right{
-        h2{
+      .right {
+        h2 {
           font-size: 14px;
         }
 
-        .second{
-          a{
+        .second {
+          a {
             font-size: 12px;
           }
         }
       }
     }
 
-    .copyright{
+    .copyright {
       font-size: 12px;
       padding: 12px;
     }

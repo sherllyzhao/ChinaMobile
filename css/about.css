@@ -1,9 +1,4 @@
 @charset "UTF-8";
-/*banner*/
-.banner {
-  height: 33.854vw; }
-
-/*banner*/
 img {
   display: block; }
 
@@ -45,9 +40,6 @@ img {
   background: url("../img/bg1.png") no-repeat center/cover; }
 
 /*公司概况*/
-@media screen and (max-width: 996px) {
-  .banner {
-    height: 50vw; } }
 @media screen and (max-width: 500px) {
   .banner {
     height: 80vw; }

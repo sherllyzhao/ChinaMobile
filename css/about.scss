@@ -1,9 +1,3 @@
-/*banner*/
-.banner{
-  height: 33.854vw;
-}
-/*banner*/
-
 img{
   display: block;
 }
@@ -58,9 +52,6 @@ img{
 /*公司概况*/
 
 @media screen and (max-width: 996px) {
-  .banner {
-    height: 50vw;
-  }
 }
 
 @media screen and (max-width: 768px) {}

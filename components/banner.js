@@ -6,7 +6,7 @@ const bannerApp = {
               <img :src="item.bg_img" class="pc" alt="">
               <img :src="item.mpic || item.bg_img" class="mobile" alt="">
               
-              <div class="banner-text container" v-if="item.title || item.intro">
+              <div class="banner-text container" v-if="item.showTitle && (item.title || item.intro)">
                   <div class="banner-title" v-if="item.title">{{ item.title }}</div>
                   <div class="banner-desc" v-if="item.intro">{{ item.intro }}</div>    
               </div>
