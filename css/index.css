@@ -37,45 +37,6 @@
   line-height: 1.8;
   padding: 0 2px 3.33vw;
   border-bottom: 1px solid #e0e0e0; }
-.about .right .accomplishment {
-  margin-top: 2.81vw; }
-.about .right .accomplishment ul li {
-  float: left;
-  padding: 0 3.39vw;
-  position: relative; }
-.about .right .accomplishment ul li::after {
-  content: "";
-  display: block;
-  position: absolute;
-  width: 1px;
-  height: 3.07vw;
-  right: 0;
-  top: 0.31vw;
-  background: #e0e0e0; }
-.about .right .accomplishment ul li:first-of-type {
-  padding-left: 0; }
-.about .right .accomplishment ul li:last-of-type {
-  padding-right: 0; }
-.about .right .accomplishment ul li:last-of-type::after {
-  display: none; }
-.about .right .accomplishment ul li .value {
-  font-weight: bold;
-  font-size: 3.13vw;
-  color: #244f94; }
-.about .right .accomplishment ul li .value span {
-  line-height: 1;
-  font-family: Poppins-Bold; }
-.about .right .accomplishment ul li .value sup {
-  font-weight: 800;
-  font-size: 0.83vw;
-  color: #1e2838;
-  vertical-align: 1.72vw;
-  margin-left: 0.42vw; }
-.about .right .accomplishment ul li .name {
-  font-weight: 800;
-  font-size: 0.83vw;
-  color: #1e2838;
-  margin-top: 0.94vw; }
 
 /* 关于我们 */
 /* 主营业务 */
@@ -240,21 +201,6 @@
   .about .container .right .intro {
     margin-top: 10vw;
     padding-bottom: 10vw; }
-  .about .container .right .accomplishment {
-    margin-top: 6vw; }
-  .about .container .right .accomplishment ul {
-    padding: 0 2vw; }
-  .about .container .right .accomplishment ul li {
-    padding: 0 8vw; }
-  .about .container .right .accomplishment ul li:first-of-type {
-    padding-left: 0; }
-  .about .container .right .accomplishment ul li .value span {
-    font-size: 6vw; }
-  .about .container .right .accomplishment ul li .value sup {
-    font-size: 1.6vw;
-    vertical-align: 3vw; }
-  .about .container .right .accomplishment ul li .name {
-    font-size: 2vw; }
 
   .main-products {
     height: auto;
@@ -332,19 +278,12 @@
     top: 20vw; }
   .about .container .right .intro {
     margin-top: 14vw; }
-  .about .container .right .accomplishment ul li .value span {
-    font-size: 10vw; }
-  .about .container .right .accomplishment ul li .value sup {
-    font-size: 3vw;
-    vertical-align: 5vw; }
-  .about .container .right .accomplishment ul li .name {
-    font-size: 3.125vw; }
 
   .main-products .container .list li img.icon {
     width: 4vw;
     height: 4vw; }
   .main-products .container .list li h4.product-title {
-    font-size: 3.8vw; }
+    font-size: 3vw; }
 
   .trends {
     padding: 8vw 0; }

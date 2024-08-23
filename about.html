@@ -46,7 +46,40 @@
 
 	<!-- 企业文化 -->
 	<div id="culture">
+		<div class="container">
+			<hgroup class="title">
+				<h3>culture</h3>
+				<h2>企业文化</h2>
+			</hgroup>
+			<div class="list flex-align-stretch flex-wrap">
+				<div v-for="(item, index) in culture" :key="item.id" class="item-wrap">
+					<div class="item">
+						<div class="flex-align-center flex-space-between">
+							<span class="index">{{(index + 1).toString().padStart(2, '0')}}</span>
+							<img :src="item.bg_img" alt="">
+						</div>
+						<h4>{{item.title}}</h4>
+						<p class="intro">{{item.intro}}</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
 
+	<!-- 企业荣誉 -->
+	<div id="honor">
+		<div class="container">
+			<div class="top flex-space-between">
+				<div class="left">
+					<hgroup class="title">
+						<h3>honor</h3>
+						<h2>企业荣誉</h2>
+					</hgroup>
+					<div class="statistics"></div>
+				</div>
+
+			</div>
+		</div>
 	</div>
 
 	<!-- 底部 -->
@@ -83,9 +116,20 @@
       getPreViewImg();
       /* 企业概况 */
 
+      /* 企业文化 */
+      const culture = Vue.ref([]);
+      const getCulture = () => {
+        requestData('text', {category_id: '66c6f65a8fbcb7085c2ba772', sort: 'sortAsc'}, res => {
+          res.total && (culture.value = res.data);
+        })
+      }
+      getCulture();
+      /* 企业文化 */
+
       return {
         preview,
-        preViewImg
+        preViewImg,
+        culture
       }
     }
   }).component(

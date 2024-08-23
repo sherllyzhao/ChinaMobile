@@ -13,7 +13,7 @@ img{
   .left{
     .info{
       margin-top: 2.917vw;
-      padding-right: 1.302vw;
+      padding-right: 1.458vw;
       position: relative;
       line-height: 1.7;
       &::after, &::before{
@@ -43,11 +43,10 @@ img{
     .img1{
       width: 28.125vw;
     }
-    .img2, .img3 {
+    .img2, .img3, .text {
       width: 14.0625vw;
     }
     .text {
-      width: 14.0625vw;
       height: 21.875vw;
       background: url("../img/bg1.png") no-repeat center/cover;
       padding: 0 2.03125vw;
@@ -68,10 +67,254 @@ img{
 }
 /*公司概况*/
 
-@media screen and (max-width: 992px) {
+/*企业文化*/
+#culture{
+  padding: 5.3125vw 0;
+  background: #F4F6F6;
+  .list{
+    margin: 2.604vw -0.521vw 0;
+    .item-wrap{
+      width: calc(100% / 4);
+      padding: 0.521vw;
+      .item{
+        background: #FFFFFF;
+        padding: 1.875vw 1.71875vw;
+        height: 100%;
+        .index{
+          font-weight: 800;
+          font-size: 2.604vw;
+          color: #E9EDF4;
+          & + img{
+            width: 2.1875vw;
+          }
+        }
+        h4{
+          margin-top: 2.24vw;
+          font-weight: 800;
+          font-size: 1.146vw;
+          color: #1E2838;
+        }
+        .intro{
+          margin-top: 1.09375vw;
+          font-size: 0.833vw;
+          color: #8A8A8A;
+        }
+      }
+    }
+  }
+}
+/*企业文化*/
 
+/*企业荣誉*/
+#honor{
+  padding: 3.90625vw 0 5vw;
+  .statistics{
+    margin-top: 6.5625vw;
+  }
+}
+/*企业荣誉*/
+
+@media screen and (max-width: 992px) {
+  $scale: 1.6;
+  /*公司概况*/
+  #preview{
+    .title + img{
+      width: calc(2.135vw * #{$scale});
+      margin-top: calc(4.0625vw * #{$scale});
+    }
+    .container{
+      display: block;
+      .left{
+        .info{
+          margin-top: calc(2.917vw * #{$scale});
+          padding-bottom: 4vw;
+          &::after, &::before{
+            bottom: 0;
+            left: 0;
+            width: 26.042vw;
+            height: 3px;
+          }
+          &::before{
+            width: calc(26.042vw / 2);
+          }
+        }
+      }
+      .right{
+        margin-top: 5.208vw;
+        .img1{
+          width: calc(28.125vw * #{$scale});
+        }
+        .img2, .img3, .text {
+          width: calc(14.0625vw * #{$scale});
+        }
+        .text {
+          height: calc(21.875vw * #{$scale});
+          h3{
+            font-size: calc(1.5625vw * #{$scale});
+          }
+          p{
+            font-size: calc(1.042vw * #{$scale});
+          }
+        }
+      }
+    }
+  }
+  /*公司概况*/
+
+  /*企业文化*/
+  #culture{
+    .list{
+      margin-left: 0;
+      margin-right: 0;
+      .item-wrap{
+        width: calc(100% / 2);
+        padding: calc(0.521vw * #{$scale});
+        .item{
+          padding: calc(1.875vw * #{$scale}) calc(1.71875vw * #{$scale});
+          .index{
+            font-size: calc(2.604vw * #{$scale});
+            & + img{
+              width: calc(2.1875vw * #{$scale});
+            }
+          }
+          h4{
+            font-size: calc(1.146vw * #{$scale});
+          }
+          .intro{
+            font-size: calc(0.833vw * #{$scale});
+          }
+        }
+      }
+    }
+  }
+  /*企业文化*/
 }
 
-@media screen and (max-width: 768px) {}
+@media screen and (max-width: 768px) {
+  $scale: 1.8;
+  $fontScale: 2.2;
+  /*公司概况*/
+  #preview {
+    padding: calc(4.01vw * #{$scale}) 0 calc(3.125vw * #{$scale});
+    .title + img{
+      width: calc(2.135vw * #{$scale});
+      margin-top: calc(4.0625vw * #{$scale});
+    }
+    .container {
+      .left{
+        .info{
+          margin-top: calc(2.917vw * #{$scale});
+        }
+      }
+      .right{
+        .img1{
+          width: calc(28.125vw * #{$scale});
+        }
+        .img2, .img3, .text {
+          width: calc(14.0625vw * #{$scale});
+        }
+        .text{
+          height: calc(21.875vw * #{$scale});
+          h3{
+            font-size: calc(1.5625vw * #{$scale});
+          }
+          p{
+            font-size: calc(1.042vw * #{$scale});
+          }
+        }
+      }
+    }
+  }
+  /*公司概况*/
 
-@media screen and (max-width: 500px) {}
+  /*企业文化*/
+  #culture{
+    padding: calc(5.3125vw * #{$scale}) 0;
+    .list{
+      margin-top: calc(1.875vw * #{$scale});
+      .item-wrap{
+        padding: calc(0.521vw * #{$scale});
+        .item{
+          padding: calc(1.875vw * #{$scale}) calc(1.71875vw * #{$scale});
+          .index{
+            font-size: calc(2.604vw * #{$fontScale});
+            & + img{
+              width: calc(2.1875vw * #{$scale});
+            }
+          }
+          h4{
+            font-size: calc(1.146vw * #{$fontScale});
+          }
+          .intro{
+            font-size: calc(0.833vw * #{$fontScale});
+            margin-top: calc(1.042vw * #{$scale});
+          }
+        }
+      }
+    }
+  }
+  /*企业文化*/
+}
+
+@media screen and (max-width: 500px) {
+  $scale: 2.2;
+  $fontScale: 3.2;
+  /*公司概况*/
+  #preview {
+    .title + img{
+      width: calc(2.135vw * #{$scale});
+      margin-top: calc(4.0625vw * #{$scale});
+    }
+    .container {
+      .right{
+        .img1{
+          width: calc(28.125vw * #{$scale});
+        }
+        .img2, .img3, .text {
+          width: calc(14.0625vw * #{$scale});
+        }
+        .text{
+          height: calc(21.875vw * #{$scale});
+          padding: 0 calc(2.03125vw * #{$scale});
+          h3{
+            font-size: calc(1.5625vw * #{$fontScale});
+            margin-top: calc(4.583vw * #{$scale});
+          }
+          p{
+            font-size: calc(1.042vw * #{$fontScale});
+          }
+        }
+      }
+    }
+  }
+  /*公司概况*/
+
+  /*企业文化*/
+  #culture{
+    .list{
+      margin-left: 0;
+      margin-right: 0;
+      .item-wrap{
+        width: calc(100% / 2);
+        padding: calc(0.521vw * #{$scale});
+        .item{
+          padding: calc(1.875vw * #{$scale}) calc(1.71875vw * #{$scale});
+          .index{
+            font-size: calc(2.604vw * #{$scale});
+            & + img{
+              width: calc(2.1875vw * #{$scale});
+            }
+          }
+          h4{
+            font-size: calc(1.146vw * #{$fontScale});
+          }
+          .intro{
+            font-size: calc(0.833vw * #{$fontScale});
+            margin-top: calc(1.042vw * #{$scale});
+          }
+        }
+      }
+    }
+  }
+  /*企业文化*/
+}

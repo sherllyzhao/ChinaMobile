@@ -1,0 +1,116 @@
+.honer {
+  margin-top: 2.81vw;
+
+  ul {
+    li {
+      float: left;
+      padding: 0 3.39vw;
+      position: relative;
+
+      &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 3.07vw;
+        right: 0;
+        top: 0.31vw;
+        background: #e0e0e0;
+      }
+
+      &:first-of-type {
+        padding-left: 0;
+      }
+
+      &:last-of-type {
+        padding-right: 0;
+
+        &::after {
+          display: none;
+        }
+      }
+
+      .value {
+        font-weight: bold;
+        font-size: 3.13vw;
+        color: #244f94;
+
+        span {
+          line-height: 1;
+          font-family: Poppins-Bold;
+        }
+
+        sup {
+          font-weight: 800;
+          font-size: 0.83vw;
+          color: #1e2838;
+          vertical-align: 1.72vw;
+          margin-left: 0.42vw;
+        }
+      }
+
+      .name {
+        font-weight: 800;
+        font-size: 0.83vw;
+        color: #1e2838;
+        margin-top: 0.94vw;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .honer {
+    margin-top: 6vw;
+
+    ul {
+      padding: 0 2vw;
+
+      li {
+        padding: 0 8vw;
+
+        &:first-of-type {
+          padding-left: 0;
+        }
+
+        .value {
+          span {
+            font-size: 6vw;
+          }
+
+          sup {
+            font-size: 1.6vw;
+            vertical-align: 3vw;
+          }
+        }
+
+        .name {
+          font-size: 2vw;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .honer {
+    ul {
+      li {
+        .value {
+          span {
+            font-size: 8vw;
+          }
+
+          sup {
+            font-size: 3vw;
+            vertical-align: 5vw;
+          }
+        }
+
+        .name {
+          font-size: 2.6vw;
+        }
+      }
+    }
+  }
+}

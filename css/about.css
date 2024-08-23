@@ -11,7 +11,7 @@ img {
   width: 2.135vw; }
 #preview .left .info {
   margin-top: 2.917vw;
-  padding-right: 1.302vw;
+  padding-right: 1.458vw;
   position: relative;
   line-height: 1.7; }
 #preview .left .info::after, #preview .left .info::before {
@@ -35,10 +35,9 @@ img {
   margin-left: 6.51vw; }
 #preview .right .img1 {
   width: 28.125vw; }
-#preview .right .img2, #preview .right .img3 {
+#preview .right .img2, #preview .right .img3, #preview .right .text {
   width: 14.0625vw; }
 #preview .right .text {
-  width: 14.0625vw;
   height: 21.875vw;
   background: url("../img/bg1.png") no-repeat center/cover;
   padding: 0 2.03125vw; }
@@ -54,5 +53,172 @@ img {
   color: rgba(255, 255, 255, 0.1); }
 
 /*公司概况*/
+/*企业文化*/
+#culture {
+  padding: 5.3125vw 0;
+  background: #F4F6F6; }
+#culture .list {
+  margin: 2.604vw -0.521vw 0; }
+#culture .list .item-wrap {
+  width: calc(100% / 4);
+  padding: 0.521vw; }
+#culture .list .item-wrap .item {
+  background: #FFFFFF;
+  padding: 1.875vw 1.71875vw;
+  height: 100%; }
+#culture .list .item-wrap .item .index {
+  font-weight: 800;
+  font-size: 2.604vw;
+  color: #E9EDF4; }
+#culture .list .item-wrap .item .index + img {
+  width: 2.1875vw; }
+#culture .list .item-wrap .item h4 {
+  margin-top: 2.24vw;
+  font-weight: 800;
+  font-size: 1.146vw;
+  color: #1E2838; }
+#culture .list .item-wrap .item .intro {
+  margin-top: 1.09375vw;
+  font-size: 0.833vw;
+  color: #8A8A8A; }
+
+/*企业文化*/
+/*企业荣誉*/
+#honor {
+  padding: 3.90625vw 0 5vw; }
+#honor .statistics {
+  margin-top: 6.5625vw; }
+
+/*企业荣誉*/
+@media screen and (max-width: 992px) {
+  /*公司概况*/
+  #preview .title + img {
+    width: calc(2.135vw * 1.6);
+    margin-top: calc(4.0625vw * 1.6); }
+  #preview .container {
+    display: block; }
+  #preview .container .left .info {
+    margin-top: calc(2.917vw * 1.6);
+    padding-bottom: 4vw; }
+  #preview .container .left .info::after, #preview .container .left .info::before {
+    bottom: 0;
+    left: 0;
+    width: 26.042vw;
+    height: 3px; }
+  #preview .container .left .info::before {
+    width: calc(26.042vw / 2); }
+  #preview .container .right {
+    margin-top: 5.208vw; }
+  #preview .container .right .img1 {
+    width: calc(28.125vw * 1.6); }
+  #preview .container .right .img2, #preview .container .right .img3, #preview .container .right .text {
+    width: calc(14.0625vw * 1.6); }
+  #preview .container .right .text {
+    height: calc(21.875vw * 1.6); }
+  #preview .container .right .text h3 {
+    font-size: calc(1.5625vw * 1.6); }
+  #preview .container .right .text p {
+    font-size: calc(1.042vw * 1.6); }
+
+  /*公司概况*/
+  /*企业文化*/
+  #culture .list {
+    margin-left: 0;
+    margin-right: 0; }
+  #culture .list .item-wrap {
+    width: calc(100% / 2);
+    padding: calc(0.521vw * 1.6); }
+  #culture .list .item-wrap .item {
+    padding: calc(1.875vw * 1.6) calc(1.71875vw * 1.6); }
+  #culture .list .item-wrap .item .index {
+    font-size: calc(2.604vw * 1.6); }
+  #culture .list .item-wrap .item .index + img {
+    width: calc(2.1875vw * 1.6); }
+  #culture .list .item-wrap .item h4 {
+    font-size: calc(1.146vw * 1.6); }
+  #culture .list .item-wrap .item .intro {
+    font-size: calc(0.833vw * 1.6); }
+
+  /*企业文化*/ }
+@media screen and (max-width: 768px) {
+  /*公司概况*/
+  #preview {
+    padding: calc(4.01vw * 1.8) 0 calc(3.125vw * 1.8); }
+  #preview .title + img {
+    width: calc(2.135vw * 1.8);
+    margin-top: calc(4.0625vw * 1.8); }
+  #preview .container .left .info {
+    margin-top: calc(2.917vw * 1.8); }
+  #preview .container .right .img1 {
+    width: calc(28.125vw * 1.8); }
+  #preview .container .right .img2, #preview .container .right .img3, #preview .container .right .text {
+    width: calc(14.0625vw * 1.8); }
+  #preview .container .right .text {
+    height: calc(21.875vw * 1.8); }
+  #preview .container .right .text h3 {
+    font-size: calc(1.5625vw * 1.8); }
+  #preview .container .right .text p {
+    font-size: calc(1.042vw * 1.8); }
+
+  /*公司概况*/
+  /*企业文化*/
+  #culture {
+    padding: calc(5.3125vw * 1.8) 0; }
+  #culture .list {
+    margin-top: calc(1.875vw * 1.8); }
+  #culture .list .item-wrap {
+    padding: calc(0.521vw * 1.8); }
+  #culture .list .item-wrap .item {
+    padding: calc(1.875vw * 1.8) calc(1.71875vw * 1.8); }
+  #culture .list .item-wrap .item .index {
+    font-size: calc(2.604vw * 2.2); }
+  #culture .list .item-wrap .item .index + img {
+    width: calc(2.1875vw * 1.8); }
+  #culture .list .item-wrap .item h4 {
+    font-size: calc(1.146vw * 2.2); }
+  #culture .list .item-wrap .item .intro {
+    font-size: calc(0.833vw * 2.2);
+    margin-top: calc(1.042vw * 1.8); }
+
+  /*企业文化*/ }
+@media screen and (max-width: 500px) {
+  /*公司概况*/
+  #preview .title + img {
+    width: calc(2.135vw * 2.2);
+    margin-top: calc(4.0625vw * 2.2); }
+  #preview .container .right .img1 {
+    width: calc(28.125vw * 2.2); }
+  #preview .container .right .img2, #preview .container .right .img3, #preview .container .right .text {
+    width: calc(14.0625vw * 2.2); }
+  #preview .container .right .text {
+    height: calc(21.875vw * 2.2);
+    padding: 0 calc(2.03125vw * 2.2); }
+  #preview .container .right .text h3 {
+    font-size: calc(1.5625vw * 3.2);
+    margin-top: calc(4.583vw * 2.2); }
+  #preview .container .right .text p {
+    font-size: calc(1.042vw * 3.2); }
+
+  /*公司概况*/
+  /*企业文化*/
+  #culture .list {
+    margin-left: 0;
+    margin-right: 0; }
+  #culture .list .item-wrap {
+    width: calc(100% / 2);
+    padding: calc(0.521vw * 2.2); }
+  #culture .list .item-wrap .item {
+    padding: calc(1.875vw * 2.2) calc(1.71875vw * 2.2); }
+  #culture .list .item-wrap .item .index {
+    font-size: calc(2.604vw * 2.2); }
+  #culture .list .item-wrap .item .index + img {
+    width: calc(2.1875vw * 2.2); }
+  #culture .list .item-wrap .item h4 {
+    font-size: calc(1.146vw * 3.2); }
+  #culture .list .item-wrap .item .intro {
+    font-size: calc(0.833vw * 3.2);
+    margin-top: calc(1.042vw * 2.2); }
+
+  /*企业文化*/ }
 
 /*# sourceMappingURL=about.css.map */

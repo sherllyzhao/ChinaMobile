@@ -34,8 +34,24 @@ let navApp = {
     /* logo */
 
     /* 导航 */
+    // 获取当前路径
+    const currentPath = Vue.ref(window.location.pathname);
+    const getPageName = () => {
+      //  使用正则获取最后一个/后面，.html前面的字符串
+      const reg = /\/([^\/]+)\.html/;
+      const match = currentPath.value.match(reg);
+      if (match) {
+        return match[1];
+      }else{
+        return 'index';
+      }
+    };
+    const pageName = Vue.ref(getPageName());
+
     const navs = Vue.ref([]);
-    const activeNav = Vue.ref(0);
+    const activeNav = Vue.computed(() => {
+      return navs.value.findIndex(v => v.link.includes(pageName.value));
+    })
     const getNavList = () => {
       requestData('navigation', {
         data_type: 'list',

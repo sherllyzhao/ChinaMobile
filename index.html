@@ -11,6 +11,7 @@
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
 	<link rel="stylesheet" href="css/common.css">
 	<link rel="stylesheet" href="css/contact.css">
+	<link rel="stylesheet" href="css/honer.css">
 	<link rel="stylesheet" href="css/index.css">
 </head>
 
@@ -42,18 +43,7 @@
 
 				<div class="intro" v-html="aboutUs.details"></div>
 
-				<div class="accomplishment">
-					<ul class="clearfix">
-						<li v-for="(item, index) in accomplishmentList" :key="index">
-							<div class="value">
-								<span>{{ item.intro }}</span>
-								<sup>{{ item.danwei }}</sup>
-							</div>
-
-							<div class="name">{{ item.title }}</div>
-						</li>
-					</ul>
-				</div>
+				<honer-app :list="accomplishmentList"></honer-app>
 			</div>
 		</div>
 	</div>
@@ -137,6 +127,7 @@
 <script src="components/banner.js"></script>
 <script src="components/contact.js"></script>
 <script src="components/empty.js"></script>
+<script src="components/honer.js"></script>
 <script src="components/footer.js"></script>
 <script type="text/javascript">
   window._AMapSecurityConfig = {
@@ -270,6 +261,9 @@
   ).component(
       'ContactApp',
       contactApp,
+  ).component(
+      'HonerApp',
+      honerApp,
   ).component(
       'FooterApp',
       footerApp,

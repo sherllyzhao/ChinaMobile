@@ -26,6 +26,13 @@ const contactApp = {
     /* 联系我们 */
     // 获取公司信息
     const addressBg = Vue.ref('');
+    const getAddressBg = () => {
+      requestData('image', {id: '66c82955ba74ef62fa31865f'}, res => {
+        res.total && (addressBg.value = res.data[0].bg_img);
+      })
+    }
+    getAddressBg();
+
     const addressInfo = Vue.ref([]);
     const getCompanyAddress = () => {
       requestData('text', {data_type: 'list', page: 1, limit: -1, category_id: '66c5ba222f12b068bf4c0156'}, res => {
@@ -33,8 +40,6 @@ const contactApp = {
         addressInfo.value = res;
         if (address) {
           if (address.category && address.category[0]) {
-            addressBg.value = address.category[0].image_intro;
-
             if (address.address) {
               AMapLoader.load({
                 key: "d4a544cbce82ad6bf23c00f0dace1546", //申请好的Web端开发者key，调用 load 时必填
