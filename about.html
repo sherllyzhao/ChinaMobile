@@ -94,7 +94,7 @@
 						</div>
 					</div>
 				</div>
-				<page-app :page="honerPage" :last="honerLastPage"></page-app>
+				<page-app :page.sync="honerPage" :last="honerLastPage"></page-app>
 			</div>
 			<div class="bottom" v-else>
 				<empty-app></empty-app>
@@ -173,6 +173,14 @@
         })
       }
       getHonerList();
+      Vue.watch(honerPage, val => {
+        console.log(val);
+        if (val < honerLastPage.value && val > 0) {
+          getHonerList();
+        }
+      }, {
+        immediate: true
+      })
       /* 企业荣誉 */
 
       return {
@@ -183,7 +191,8 @@
         honerImg,
         honerList,
         honerLastPage,
-        honerPage
+        honerPage,
+        getHonerList
       }
     }
   }).component(

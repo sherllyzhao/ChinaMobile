@@ -1,7 +1,7 @@
 const pageApp = {
   name: 'pageApp',
   template: `<div class="page flex-center">
-    <div :class="['prev page-btn flex-center', {active: page > 1}]">
+    <div :class="['prev page-btn flex-center', {active: page > 1}]" @click="prev">
         <img src="./img/arrow3.png" alt="">
     </div>
     <div class="pager">
@@ -9,12 +9,33 @@ const pageApp = {
        <span class="split">/</span>
        <span class="last">{{last}}</span>
     </div>
-    <div :class="['next page-btn flex-center', {active: page < last}]">
+    <div :class="['next page-btn flex-center', {active: page < last}]" @click="next">
         <img src="./img/arrow3.png" alt="">
     </div>
   </div>`,
   props: ['page', 'last'],
-  setup(props, emits) {
+  emits: ['update:page'],
+  setup(props, {emit}) {
+    const _page = Vue.computed({
+      get: () => props.page,
+      set: (val) => emit('update:page', val)
+    })
 
+    const prev = () => {
+      if (_page.value > 1) {
+        _page.value--
+      }
+    }
+    const next = () => {
+      if (_page.value < props.last) {
+        _page.value++
+      }
+    }
+
+    return {
+      _page,
+      prev,
+      next
+    }
   }
 }
