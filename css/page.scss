@@ -1,0 +1,110 @@
+$btn-size: 1.875vw;
+$btn-border-radius: 50%;
+$btn-img-size: 50%;
+$btn-img-transform: translateY(-20vw);
+$btn-img-filter: drop-shadow(0 20vw #D4D4D4);
+$pager-font-size: 0.833vw;
+$pager-now-font-size: 1.458vw;
+
+.page {
+  margin-top: 2.083vw;
+
+  .page-btn {
+    overflow: hidden;
+    border: 2px solid #D4D4D4;
+    width: $btn-size;
+    height: $btn-size;
+    border-radius: $btn-border-radius;
+    cursor: not-allowed;
+
+    img {
+      width: $btn-img-size;
+      transform: $btn-img-transform;
+      filter: $btn-img-filter;
+    }
+
+    &.prev {
+      img {
+        transform: translateY(20vw) rotate(180deg);
+      }
+    }
+
+    &:hover, &.active {
+      background: #244F94;
+      border-color: #244F94;
+      img {
+        filter: drop-shadow(0 20vw #fff);
+      }
+    }
+
+    &.active {
+      cursor: pointer;
+    }
+  }
+
+  .pager {
+    margin: 0 1.71875vw;
+    span {
+      font-size: $pager-font-size;
+      color: #8A8A8A;
+      font-weight: 800;
+      &.now {
+        font-size: $pager-now-font-size;
+        color: #1E2838;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 992px) {
+  $scale: 2;
+  .page {
+    margin-top: 2.083vw * $scale;
+    .page-btn {
+      width: $btn-size * $scale;
+      height: $btn-size * $scale;
+    }
+    .pager span {
+      font-size: $pager-font-size * $scale;
+      &.now {
+        font-size: $pager-now-font-size * $scale;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  $scale: 2.6;
+  $fontScale: 3;
+  .page {
+    margin-top: 2.083vw * $scale;
+    .page-btn {
+      width: $btn-size * $scale;
+      height: $btn-size * $scale;
+    }
+    .pager span {
+      font-size: $pager-font-size * $fontScale;
+      &.now {
+        font-size: $pager-now-font-size * $fontScale;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  $scale: 4;
+  $fontScale: 4.5;
+  .page {
+    margin-top: 2.083vw * $scale;
+    .page-btn {
+      width: $btn-size * $scale;
+      height: $btn-size * $scale;
+    }
+    .pager span {
+      font-size: $pager-font-size * $fontScale;
+      &.now {
+        font-size: $pager-now-font-size * $fontScale;
+      }
+    }
+  }
+}

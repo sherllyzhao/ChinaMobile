@@ -1,0 +1,188 @@
+img{
+  display: block;
+}
+
+/*公司概况*/
+#preview{
+  padding: 4.01vw 0 3.125vw;
+  background-color: #fff;
+  .title + img{
+    margin-top: 4.0625vw;
+    width: 2.135vw;
+  }
+  .left{
+    .info{
+      margin-top: 2.917vw;
+      padding-right: 1.458vw;
+      position: relative;
+      line-height: 1.7;
+      &::after, &::before{
+        position: absolute;
+        content: '';
+        display: block;
+        right: 0;
+        width: 3px;
+        border-radius: 2px;
+      }
+      &::after{
+        height: calc(100% - 1.823vw - 1.146vw);
+        background: #F4F6F6;
+        bottom: 0;
+        z-index: 1;
+      }
+      &::before{
+        height: calc((100% - 1.823vw - 1.146vw) / 2);
+        background: #244F94;
+        bottom: calc((100% - 1.823vw - 1.146vw) / 2);
+        z-index: 2;
+      }
+    }
+  }
+  .right{
+    margin-left: 6.51vw;
+    .img1{
+      width: 28.125vw;
+    }
+    .img2, .img3, .text {
+      width: 14.0625vw;
+    }
+    .text {
+      height: 21.875vw;
+      background: url("../img/bg1.png") no-repeat center/cover;
+      padding: 0 2.03125vw;
+      h3{
+        margin-top: 4.583vw;
+        font-weight: 800;
+        font-size: 1.5625vw;
+        color: #FFFFFF;
+      }
+      p{
+        margin-top: 1.979vw;
+        font-weight: 800;
+        font-size: 1.042vw;
+        color: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+}
+/*公司概况*/
+
+@media screen and (max-width: 992px) {
+  $scale: 1.6;
+  /*公司概况*/
+  #preview{
+    .title + img{
+      width: calc(2.135vw * #{$scale});
+      margin-top: calc(4.0625vw * #{$scale});
+    }
+    .container{
+      display: block;
+      .left{
+        .info{
+          margin-top: calc(2.917vw * #{$scale});
+          padding-bottom: 4vw;
+          &::after, &::before{
+            bottom: 0;
+            left: 0;
+            width: 26.042vw;
+            height: 3px;
+          }
+          &::before{
+            width: calc(26.042vw / 2);
+          }
+        }
+      }
+      .right{
+        margin-top: 5.208vw;
+        .img1{
+          width: calc(28.125vw * #{$scale});
+        }
+        .img2, .img3, .text {
+          width: calc(14.0625vw * #{$scale});
+        }
+        .text {
+          height: calc(21.875vw * #{$scale});
+          h3{
+            font-size: calc(1.5625vw * #{$scale});
+          }
+          p{
+            font-size: calc(1.042vw * #{$scale});
+          }
+        }
+      }
+    }
+  }
+  /*公司概况*/
+}
+
+@media screen and (max-width: 768px) {
+  $scale: 1.8;
+  $fontScale: 2.2;
+  /*公司概况*/
+  #preview {
+    padding: calc(4.01vw * #{$scale}) 0 calc(3.125vw * #{$scale});
+    .title + img{
+      width: calc(2.135vw * #{$scale});
+      margin-top: calc(4.0625vw * #{$scale});
+    }
+    .container {
+      .left{
+        .info{
+          margin-top: calc(2.917vw * #{$scale});
+        }
+      }
+      .right{
+        .img1{
+          width: calc(28.125vw * #{$scale});
+        }
+        .img2, .img3, .text {
+          width: calc(14.0625vw * #{$scale});
+        }
+        .text{
+          height: calc(21.875vw * #{$scale});
+          h3{
+            font-size: calc(1.5625vw * #{$scale});
+          }
+          p{
+            font-size: calc(1.042vw * #{$scale});
+          }
+        }
+      }
+    }
+  }
+  /*公司概况*/
+}
+
+@media screen and (max-width: 500px) {
+  $scale: 2.2;
+  $fontScale: 3.2;
+  /*公司概况*/
+  #preview {
+    .title + img{
+      width: calc(2.135vw * #{$scale});
+      margin-top: calc(4.0625vw * #{$scale});
+    }
+    .container {
+      .right{
+        .img1{
+          width: calc(28.125vw * #{$scale});
+        }
+        .img2, .img3, .text {
+          width: calc(14.0625vw * #{$scale});
+        }
+        .text{
+          height: calc(21.875vw * #{$scale});
+          padding: 0 calc(2.03125vw * #{$scale});
+          h3{
+            font-size: calc(1.5625vw * #{$fontScale});
+            margin-top: calc(4.583vw * #{$scale});
+          }
+          p{
+            font-size: calc(1.042vw * #{$fontScale});
+          }
+        }
+      }
+    }
+  }
+  /*公司概况*/
+}

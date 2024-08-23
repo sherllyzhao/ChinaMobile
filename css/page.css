@@ -1,0 +1,64 @@
+.page {
+  margin-top: 2.083vw; }
+.page .page-btn {
+  overflow: hidden;
+  border: 2px solid #D4D4D4;
+  width: 1.875vw;
+  height: 1.875vw;
+  border-radius: 50%;
+  cursor: not-allowed; }
+.page .page-btn img {
+  width: 50%;
+  transform: translateY(-20vw);
+  filter: drop-shadow(0 20vw #D4D4D4); }
+.page .page-btn.prev img {
+  transform: translateY(20vw) rotate(180deg); }
+.page .page-btn:hover, .page .page-btn.active {
+  background: #244F94;
+  border-color: #244F94; }
+.page .page-btn:hover img, .page .page-btn.active img {
+  filter: drop-shadow(0 20vw #fff); }
+.page .page-btn.active {
+  cursor: pointer; }
+.page .pager {
+  margin: 0 1.71875vw; }
+.page .pager span {
+  font-size: 0.833vw;
+  color: #8A8A8A;
+  font-weight: 800; }
+.page .pager span.now {
+  font-size: 1.458vw;
+  color: #1E2838; }
+
+@media screen and (max-width: 992px) {
+  .page {
+    margin-top: 4.166vw; }
+  .page .page-btn {
+    width: 3.75vw;
+    height: 3.75vw; }
+  .page .pager span {
+    font-size: 1.666vw; }
+  .page .pager span.now {
+    font-size: 2.916vw; } }
+@media screen and (max-width: 768px) {
+  .page {
+    margin-top: 5.4158vw; }
+  .page .page-btn {
+    width: 4.875vw;
+    height: 4.875vw; }
+  .page .pager span {
+    font-size: 2.499vw; }
+  .page .pager span.now {
+    font-size: 4.374vw; } }
+@media screen and (max-width: 500px) {
+  .page {
+    margin-top: 8.332vw; }
+  .page .page-btn {
+    width: 7.5vw;
+    height: 7.5vw; }
+  .page .pager span {
+    font-size: 3.7485vw; }
+  .page .pager span.now {
+    font-size: 6.561vw; } }
+
+/*# sourceMappingURL=page.css.map */

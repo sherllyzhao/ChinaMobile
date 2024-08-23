@@ -9,6 +9,8 @@
 	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
 	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/honer.css">
+	<link rel="stylesheet" href="css/page.css">
 	<link rel="stylesheet" href="css/about.css">
 </head>
 <body>
@@ -75,9 +77,27 @@
 						<h3>honor</h3>
 						<h2>企业荣誉</h2>
 					</hgroup>
-					<div class="statistics"></div>
+					<div class="statistics">
+						<honer-app :list="honerStatistics"></honer-app>
+					</div>
 				</div>
-
+				<img class="right" v-if="honerImg" :src="honerImg" alt="">
+			</div>
+			<div v-if="honerList.length">
+				<div class="bottom flex-wrap flex-align-stretch">
+					<div v-for="item in honerList" class="item-wrap">
+						<div class="item">
+							<div class="pic flex-center">
+								<img :src="item.bg_img" alt="">
+							</div>
+							<div class="title flex-center one-line-hidden flex-wrap">{{item.title}}</div>
+						</div>
+					</div>
+				</div>
+				<page-app :page="honerPage" :last="honerLastPage"></page-app>
+			</div>
+			<div class="bottom" v-else>
+				<empty-app></empty-app>
 			</div>
 		</div>
 	</div>
@@ -92,7 +112,9 @@
 <script src="js/jzt_common.js"></script>
 <script src="components/nav.js"></script>
 <script src="components/banner.js"></script>
+<script src="components/honer.js"></script>
 <script src="components/empty.js"></script>
+<script src="components/page.js"></script>
 <script src="components/footer.js"></script>
 <script>
   Vue.createApp({
@@ -126,10 +148,42 @@
       getCulture();
       /* 企业文化 */
 
+      /* 企业荣誉 */
+      const honerStatistics = Vue.ref([]);
+      const getHonerStatistics = () => {
+        requestData('text', {category_id: '66c43e38af45d343df6b0aa8', sort: 'sortAsc'}, res => {
+          res.total && (honerStatistics.value = res.data);
+        })
+      }
+      getHonerStatistics();
+      const honerImg = Vue.ref('');
+      const getHonerImg = () => {
+        requestData('image', {id: '66c84d439873ee53ec24d5e4'}, res => {
+          res.total && (honerImg.value = res.data[0].bg_img);
+        })
+      }
+      getHonerImg();
+      const honerList = Vue.ref([]);
+      const honerLastPage = Vue.ref(1);
+      const honerPage = Vue.ref(1);
+      const getHonerList = () => {
+        requestData('text', {category_id: '66c6f7cdd228f8191505da72', page: 1, limit: 4, sort: 'sortAsc'}, res => {
+          res.total && (honerLastPage.value = res.last_page);
+          res.total && (honerList.value = res.data);
+        })
+      }
+      getHonerList();
+      /* 企业荣誉 */
+
       return {
         preview,
         preViewImg,
-        culture
+        culture,
+        honerStatistics,
+        honerImg,
+        honerList,
+        honerLastPage,
+        honerPage
       }
     }
   }).component(
@@ -141,6 +195,12 @@
   ).component(
       'EmptyApp',
       emptyApp,
+  ).component(
+      'PageApp',
+      pageApp,
+  ).component(
+      'HonerApp',
+      honerApp,
   ).component(
       'FooterApp',
       footerApp,

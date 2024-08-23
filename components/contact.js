@@ -27,7 +27,7 @@ const contactApp = {
     // 获取公司信息
     const addressBg = Vue.ref('');
     const getAddressBg = () => {
-      requestData('image', {id: '66c82955ba74ef62fa31865f'}, res => {
+      requestData('image', {id: '66c84c64ceb5fc71657efd9f'}, res => {
         res.total && (addressBg.value = res.data[0].bg_img);
       })
     }
