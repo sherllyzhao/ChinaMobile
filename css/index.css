@@ -220,7 +220,7 @@
   margin-top: 2.083vw; }
 
 /*公司动态*/
-@media screen and (max-width: 996px) {
+@media screen and (max-width: 992px) {
   .about {
     padding: 8vw 0; }
   .about .container {

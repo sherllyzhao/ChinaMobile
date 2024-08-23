@@ -15,6 +15,7 @@ img{
       margin-top: 2.917vw;
       padding-right: 1.302vw;
       position: relative;
+      line-height: 1.7;
       &::after, &::before{
         position: absolute;
         content: '';
@@ -42,28 +43,35 @@ img{
     .img1{
       width: 28.125vw;
     }
-    .img2 + div{
+    .img2, .img3 {
+      width: 14.0625vw;
+    }
+    .text {
       width: 14.0625vw;
       height: 21.875vw;
       background: url("../img/bg1.png") no-repeat center/cover;
+      padding: 0 2.03125vw;
+      h3{
+        margin-top: 4.583vw;
+        font-weight: 800;
+        font-size: 1.5625vw;
+        color: #FFFFFF;
+      }
+      p{
+        margin-top: 1.979vw;
+        font-weight: 800;
+        font-size: 1.042vw;
+        color: rgba(255, 255, 255, 0.1);
+      }
     }
   }
 }
 /*公司概况*/
 
-@media screen and (max-width: 996px) {
+@media screen and (max-width: 992px) {
+
 }
 
 @media screen and (max-width: 768px) {}
 
-@media screen and (max-width: 500px) {
-  .banner {
-    height: 80vw;
-    .swiper-slide .banner-text{
-      margin-top: 30vw;
-      .banner-desc{
-        margin-top: 10vw;
-      }
-    }
-  }
-}
+@media screen and (max-width: 500px) {}

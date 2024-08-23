@@ -30,14 +30,23 @@
 				<img src="./img/img1.png" alt="">
 				<div class="info" v-html="preview.details"></div>
 			</div>
-			<div class="right">
+			<div class="right flex-column flex-align-end">
 				<img class="img1" v-if="preViewImg[0] && preViewImg[0].bg_img" :src="preViewImg[0].bg_img" alt="">
 				<div class="bottom flex flex-align-start">
 					<img class="img2" v-if="preViewImg[1] && preViewImg[1].bg_img" :src="preViewImg[1].bg_img" alt="">
-					<div></div>
+					<div class="text">
+						<h3>{{preview.title}}</h3>
+						<p>{{preview.intro}}</p>
+					</div>
+					<img class="img3" v-if="preViewImg[2] && preViewImg[2].bg_img" :src="preViewImg[2].bg_img" alt="">
 				</div>
 			</div>
 		</div>
+	</div>
+
+	<!-- 企业文化 -->
+	<div id="culture">
+
 	</div>
 
 	<!-- 底部 -->

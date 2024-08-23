@@ -38,7 +38,7 @@
 .contact .map .info .info-item + .info-item {
   margin-top: 2.4vw; }
 
-@media screen and (max-width: 996px) {
+@media screen and (max-width: 992px) {
   .contact {
     padding: 8vw 0; }
   .contact .map {

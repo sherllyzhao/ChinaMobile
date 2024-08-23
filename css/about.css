@@ -12,7 +12,8 @@ img {
 #preview .left .info {
   margin-top: 2.917vw;
   padding-right: 1.302vw;
-  position: relative; }
+  position: relative;
+  line-height: 1.7; }
 #preview .left .info::after, #preview .left .info::before {
   position: absolute;
   content: '';
@@ -34,18 +35,24 @@ img {
   margin-left: 6.51vw; }
 #preview .right .img1 {
   width: 28.125vw; }
-#preview .right .img2 + div {
+#preview .right .img2, #preview .right .img3 {
+  width: 14.0625vw; }
+#preview .right .text {
   width: 14.0625vw;
   height: 21.875vw;
-  background: url("../img/bg1.png") no-repeat center/cover; }
+  background: url("../img/bg1.png") no-repeat center/cover;
+  padding: 0 2.03125vw; }
+#preview .right .text h3 {
+  margin-top: 4.583vw;
+  font-weight: 800;
+  font-size: 1.5625vw;
+  color: #FFFFFF; }
+#preview .right .text p {
+  margin-top: 1.979vw;
+  font-weight: 800;
+  font-size: 1.042vw;
+  color: rgba(255, 255, 255, 0.1); }
 
 /*公司概况*/
-@media screen and (max-width: 500px) {
-  .banner {
-    height: 80vw; }
-  .banner .swiper-slide .banner-text {
-    margin-top: 30vw; }
-  .banner .swiper-slide .banner-text .banner-desc {
-    margin-top: 10vw; } }
 
 /*# sourceMappingURL=about.css.map */
