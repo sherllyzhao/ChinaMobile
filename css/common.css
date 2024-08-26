@@ -474,6 +474,9 @@ footer .copyright {
   .banner .swiper-slide .banner-text .banner-desc {
     font-size: 2.8vw;
   }
+  .container {
+    width: calc(100% - 8vw);
+  }
   footer .info {
     flex-direction: column-reverse;
     padding: 8vw 0;
@@ -530,6 +533,9 @@ footer .copyright {
   .title h2 {
     font-size: 4.5vw;
   }
+  .container {
+    width: calc(100% - 6vw);
+  }
 }
 @media screen and (max-width: 500px) {
   .title h3 {
@@ -569,9 +575,15 @@ footer .copyright {
   .banner.show-text .swiper-slide .banner-text .banner-desc {
     margin-top: 10vw;
   }
+  footer .info {
+    padding-top: 12vw;
+  }
   footer .info .left, footer .info .right {
     width: 90%;
     margin: 0 auto;
+  }
+  footer .info .left {
+    margin-top: 10vw;
   }
   footer .info .left .logo {
     width: 24vw;
@@ -583,10 +595,10 @@ footer .copyright {
     font-size: 14px;
   }
   footer .info .right .second a {
-    font-size: 12px;
+    font-size: 13px;
   }
   footer .copyright {
     font-size: 12px;
-    padding: 12px;
+    padding: 20px 12px;
   }
 }/*# sourceMappingURL=common.css.map */

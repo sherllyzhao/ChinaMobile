@@ -88,7 +88,7 @@
     height: 16.68vw;
   }
   .tab-wrap .container .tab-item {
-    min-width: 50vw;
+    min-width: 0;
     padding: 4.1668vw 6.25vw;
   }
   .tab-wrap .container .tab-item img {

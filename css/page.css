@@ -166,12 +166,14 @@
   .page {
     margin-top: 8.332vw;
   }
-  .page .page-btn button.btn-prev,
+  .page .page-btn,
+  .page button.btn-prev,
   .page button.btn-next {
     width: 7.5vw;
     height: 7.5vw;
   }
-  .page .page-btn button.btn-prev .el-icon,
+  .page .page-btn .el-icon,
+  .page button.btn-prev .el-icon,
   .page button.btn-next .el-icon {
     font-size: 3.7485vw;
   }

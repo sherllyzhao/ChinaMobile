@@ -112,7 +112,7 @@ $tab-item-font-size: 0.94vw;
     height: $tab-wrap-height * $scale;
     .container{
       .tab-item{
-        min-width: $tab-item-min-width * $scale;
+        min-width: 0;
         padding: $tab-item-padding-y * $scale $tab-item-padding-x * $scale;
         img{
           width: $tab-item-img-width * $scale;

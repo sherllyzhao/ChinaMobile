@@ -87,7 +87,7 @@
 			<div class="trends-list flex" v-if="trendsList.length">
 				<div v-for="(item, index) in trendsList" :key="index" :class="{active: index === activeTrend}"
 				     @mouseenter="toggleTrend(index)">
-					<a :href="'./news_detail.html?id=' + item.id">
+					<a :href="`news_detail.html?id=${item.id}&cateId=${item.category_id}`">
 						<div class="content">
 							<div class="tag">公司动态</div>
 							<h3 class="multi-line-hidden">{{item.title}}</h3>
@@ -208,7 +208,7 @@
       // 获取分类作为标签
       const getTrendTags = (item) => {
         if (!item.category || !item.category.length) return '';
-        return item.category.map(i => i.title).join(' / ');
+        return item.category.find(v => v.id === item.category_id).title;
       }
 
       // 格式化时间

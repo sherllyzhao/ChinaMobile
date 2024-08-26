@@ -39,7 +39,7 @@
           <div v-if="list.length">
             <el-row v-if="list.length" :gutter="27">
               <el-col :lg="6" :md="12" :sm="12" :xs="24" v-for="(item, index) in list" :key="index">
-                <a :href="`news_detail.html?id=${item.id}`" class="list-item">
+                <a :href="`news_detail.html?id=${item.id}&cateId=${tabList[activeTab].id}`" class="list-item">
                   <div class="cover-img">
                     <img :src="item.bg_img" alt="">
                   </div>
@@ -89,7 +89,7 @@
       setup() {
         /* 文章分类 */
         const tabList = Vue.ref([]);
-        const activeTab = Vue.ref(0);
+        const activeTab = Vue.ref(+getUrlParam('tab') || 0);
         const changeTab = (index) => {
           activeTab.value = index;
           getList();

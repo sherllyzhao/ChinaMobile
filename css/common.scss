@@ -586,6 +586,10 @@ footer {
     }
   }
 
+  .container{
+    width: calc(100% - 8vw);
+  }
+
   footer {
     .info {
       flex-direction: column-reverse;
@@ -664,6 +668,9 @@ footer {
       font-size: 4.5vw;
     }
   }
+  .container{
+    width: calc(100% - 6vw);
+  }
 }
 
 @media screen and (max-width: 500px) {
@@ -726,12 +733,14 @@ footer {
   }
   footer {
     .info {
+      padding-top: 12vw;
       .left, .right {
         width: 90%;
         margin: 0 auto;
       }
 
       .left {
+        margin-top: 10vw;
         .logo {
           width: 24vw;
         }
@@ -750,7 +759,7 @@ footer {
 
         .second {
           a {
-            font-size: 12px;
+            font-size: 13px;
           }
         }
       }
@@ -758,7 +767,7 @@ footer {
 
     .copyright {
       font-size: 12px;
-      padding: 12px;
+      padding: 20px 12px;
     }
   }
 }

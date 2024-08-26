@@ -5,9 +5,117 @@
   <meta name="viewport"
     content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Document</title>
+  <title>公司动态-详情</title>
+  <link rel="stylesheet" href="font/Poppins-Bold-embed.css">
+  <link rel="stylesheet" href="css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/tab.css">
+  <link rel="stylesheet" href="css/news_detail.css">
 </head>
 <body>
+  <div id="news-app" v-cloak>
+    <!-- 导航 -->
+    <nav-app></nav-app>
 
+    <!-- banner -->
+    <banner-app cate="66cbe2f96e55fd6b4b471039" class="show-text"></banner-app>
+
+    <!-- tab -->
+    <tab-app v-if="tabList.length" :list="tabList" :active="activeTab" @change="changeTab"></tab-app>
+
+    <!-- 文章详情 -->
+    <div class="news-detail">
+      <div class="container">
+        <div class="content">
+          <h2 class="title">{{newsDetail.title}}</h2>
+          <div class="time">发布时间：{{formatTime(newsDetail.create_time)}}</div>
+          <div class="detail" v-html="newsDetail.details"></div>
+          <div class="page flex-align-center flex-space-between">
+            <a :href="up && up.id ? `news_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
+              上一篇：{{up ? up.title : '暂无'}}
+            </a>
+            <a :href="down && down.id ? `news_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
+              下一篇：{{down ? down.title : '暂无'}}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer-app></footer-app>
+  </div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/vue.global.js"></script>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/jzt_common.js"></script>
+  <script src="components/nav.js"></script>
+  <script src="components/banner.js"></script>
+  <script src="components/tab.js"></script>
+  <script src="components/footer.js"></script>
+  <script>
+    const tab = getUrlParam('cateId');
+    const id = getUrlParam('id');
+    Vue.createApp({
+      name: 'newsApp',
+      setup() {
+        /* 文章分类 */
+        const tabList = Vue.ref([]);
+        const activeTab = Vue.ref(0);
+        const changeTab = (index) => {
+          activeTab.value = index;
+          window.location.href = `news.html?tab=${index}`;
+        }
+        const getTabList = () => {
+          requestData('category', { page: 1, limit: -1, category_id: '66cbec657ad53c1c3a7fd70e', sort: 'sortAsc' }, res => {
+            res.total && (tabList.value = res.data);
+            activeTab.value = tabList.value.findIndex(item => item.id === tab) || 0;
+          });
+        }
+        getTabList();
+        /* 文章分类 */
+
+        /* 文章详情 */
+        const newsDetail = Vue.ref({});
+        const up = Vue.ref({});
+        const down = Vue.ref({});
+        const getNewsDetail = () => {
+          requestData('content', { id, data_type: 'show' }, res => {
+            newsDetail.value = res.info;
+            up.value = res.up;
+            down.value = res.down;
+          });
+        };
+        getNewsDetail();
+        formatTime = (time) => {
+          return time ? timeStamp2String(time, 'Y.m.d') : '';
+        }
+        /* 文章详情 */
+
+        return {
+          tabList,
+          activeTab,
+          changeTab,
+          newsDetail,
+          up,
+          down,
+          formatTime
+        }
+      },
+    }).component(
+      'NavApp',
+      navApp,
+    ).component(
+      'BannerApp',
+      bannerApp,
+    ).component(
+      'TabApp',
+      tabApp,
+    ).component(
+      'FooterApp',
+      footerApp,
+    ).mount('#news-app');
+  </script>
 </body>
 </html>

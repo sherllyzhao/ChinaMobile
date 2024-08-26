@@ -1,0 +1,205 @@
+$news-padding-top: 2.0833vw;
+$news-padding-bottom: 2.5521vw;
+$news-padding: 2.9167vw;
+$time-margin-top: 1.8229vw;
+$detail-margin-top: 1.7188vw;
+$detain-padding-top: 1.82vw;
+$detain-padding-bottom: 5vw;
+$h2-font-size: 1.88vw;
+$time-font-size: 0.8333vw;
+$page-padding-top: 1.5625vw;
+$page-a-padding: 1.0417vw;
+
+.news-detail {
+  background-color: #f4f6f6;
+  padding: $news-padding-top 0 $news-padding-bottom;
+  .container {
+    background-color: #fff;
+    padding: $news-padding;
+    .content {
+      h2 {
+        text-align: center;
+        font-weight: 800;
+        font-size: $h2-font-size;
+        color: #1e2838;
+      }
+      .time {
+        text-align: center;
+        font-size: $time-font-size;
+        color: #8a8a8a;
+        margin-top: $time-margin-top;
+      }
+      .detail {
+        margin-top: $detail-margin-top;
+        padding: $detain-padding-top 0 $detain-padding-bottom;
+        line-height: 2;
+        border-top: 1px solid #e0e0e0;
+        border-bottom: 1px solid #e0e0e0;
+      }
+    }
+    .page {
+      padding: $page-padding-top 0;
+      a {
+        display: block;
+        max-width: 50%;
+        padding-right: $page-a-padding;
+        font-size: $time-font-size;
+        color: #1e2838;
+        &[data-disabled="false"]:hover {
+          color: #244f94;
+        }
+        &[data-disabled="true"]:hover {
+          cursor: not-allowed;
+        }
+        & + a {
+          padding-left: $page-a-padding;
+          padding-right: 0;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 992px) {
+  $scale: 2;
+  $titleScale: 1.8;
+  .news-detail {
+    background-color: #f4f6f6;
+    padding: $news-padding-top * $scale 0 $news-padding-bottom * $scale;
+    .container {
+      padding: $news-padding * $scale;
+      .content {
+        h2 {
+          font-size: $h2-font-size * $titleScale;
+        }
+        .time {
+          font-size: $time-font-size * $scale;
+          margin-top: $time-margin-top * $scale;
+        }
+        .detail {
+          margin-top: $detail-margin-top * $scale;
+          padding: $detain-padding-top * $scale 0 $detain-padding-bottom * $scale;
+        }
+      }
+      .page {
+        padding: $page-padding-top * $scale 0;
+        a {
+          padding-right: $page-a-padding * $scale;
+          font-size: $time-font-size * $scale;
+          & + a {
+            padding-left: $page-a-padding;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  $scale: 1.8;
+  $fontScale: 2.2;
+  .news-detail {
+    background-color: #f4f6f6;
+    padding: $news-padding-top * $scale 0 $news-padding-bottom * $scale;
+    .container {
+      padding: $news-padding * $scale;
+      .content {
+        h2 {
+          font-size: $h2-font-size * $scale;
+        }
+        .time {
+          font-size: $time-font-size * $fontScale;
+          margin-top: $time-margin-top * $scale;
+        }
+        .detail {
+          margin-top: $detail-margin-top * $scale;
+          padding: $detain-padding-top * $scale 0 $detain-padding-bottom * $scale;
+        }
+      }
+      .page {
+        padding: $page-padding-top * $scale 0;
+        a {
+          padding-right: $page-a-padding * $scale;
+          font-size: $time-font-size * $fontScale;
+          & + a {
+            padding-left: $page-a-padding;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  $scale: 2.6;
+  $fontScale: 3;
+  $titleScale: 2.5;
+  $detailPaddingScale: 1.5;
+  .news-detail {
+    background-color: #f4f6f6;
+    padding: $news-padding-top * $scale 0 $news-padding-bottom * $scale;
+    .container {
+      padding: $news-padding * $scale $news-padding * $detailPaddingScale;
+      .content {
+        h2 {
+          font-size: $h2-font-size * $titleScale;
+        }
+        .time {
+          font-size: $time-font-size * $fontScale;
+          margin-top: $time-margin-top * $scale;
+        }
+        .detail {
+          margin-top: $detail-margin-top * $scale;
+          padding: $detain-padding-top * $scale 0 $detain-padding-bottom * $scale;
+        }
+      }
+      .page {
+        padding: $page-padding-top * $scale 0;
+        a {
+          padding-right: $page-a-padding * $scale;
+          font-size: $time-font-size * $fontScale;
+          & + a {
+            padding-left: $page-a-padding;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  $scale: 4;
+  $fontScale: 4.5;
+  $titleScale: 3.2;
+  $detailPaddingScale: 1.5;
+  .news-detail {
+    background-color: #f4f6f6;
+    padding: $news-padding-top * $scale 0 $news-padding-bottom * $scale;
+    .container {
+      padding: $news-padding * $scale $news-padding * $detailPaddingScale;
+      .content {
+        h2 {
+          font-size: $h2-font-size * $titleScale;
+        }
+        .time {
+          font-size: $time-font-size * $fontScale;
+          margin-top: $time-margin-top * $scale;
+        }
+        .detail {
+          margin-top: $detail-margin-top * $scale;
+          padding: $detain-padding-top * $scale 0 $detain-padding-bottom * $scale;
+        }
+      }
+      .page {
+        padding: $page-padding-top * $scale 0;
+        a {
+          padding-right: $page-a-padding * $scale;
+          font-size: $time-font-size * $fontScale;
+          & + a {
+            padding-left: $page-a-padding;
+          }
+        }
+      }
+    }
+  }
+}

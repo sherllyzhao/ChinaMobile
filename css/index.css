@@ -212,6 +212,9 @@
 .trends .trends-list > div + div {
   margin-left: 2.083vw;
 }
+.trends .trends-list > div.active {
+  background-color: #005A99;
+}
 .trends .trends-list > div.active a .content .tag, .trends .trends-list > div.active a .content h3, .trends .trends-list > div.active a .content .button {
   color: #fff;
 }

@@ -154,7 +154,7 @@ $pager-now-font-size: 1.458vw;
   $fontScale: 4.5;
   .page {
     margin-top: 2.083vw * $scale;
-    .page-btn
+    .page-btn,
     button.btn-prev,
     button.btn-next {
       width: $btn-size * $scale;
