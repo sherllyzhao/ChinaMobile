@@ -30,16 +30,16 @@
     <!-- 新闻列表 -->
     <div class="list-wrap">
       <div class="container">
-        <hgroup class="title">
+        <hgroup class="title" v-if="tabList.length">
           <h3>information</h3>
-          <h2>最新资讯</h2>
+          <h2>{{tabList[activeTab].title}}</h2>
         </hgroup>
 
         <div class="list">
           <div v-if="list.length">
             <el-row v-if="list.length" :gutter="27">
               <el-col :lg="6" :md="12" :sm="12" :xs="24" v-for="(item, index) in list" :key="index">
-                <a :href="`news_detail.html?id=${item._id}`" class="list-item">
+                <a :href="`news_detail.html?id=${item.id}`" class="list-item">
                   <div class="cover-img">
                     <img :src="item.bg_img" alt="">
                   </div>
