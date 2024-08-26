@@ -9,17 +9,17 @@
 	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
 	<link rel="stylesheet" href="css/common.css">
-	<link rel="stylesheet" href="css/contact.css">
-	<link rel="stylesheet" href="css/honer.css">
+  <link rel="stylesheet" href="css/tab.css">
+  <link rel="stylesheet" href="css/products.css">
 </head>
 <body>
 
-  <div id="news-app" v-cloak>
+  <div id="products-app" v-cloak>
     <!-- 导航 -->
     <nav-app></nav-app>
 
     <!-- banner -->
-    <banner-app cate="66cbe2f96e55fd6b4b471039" class="show-text"></banner-app>
+    <banner-app cate="66cc542bc92c0d7e5b4d75a7" class="show-text"></banner-app>
 
     <!-- tab -->
     <tab-app v-if="tabList.length" :list="tabList" :active="activeTab" @change="changeTab"></tab-app>
@@ -40,8 +40,29 @@
     const tab = getUrlParam('cateId');
     const id = getUrlParam('id');
     Vue.createApp({
-      name: 'newsApp',
+      name: 'productsApp',
       setup() {
+        /* 产品分类 */
+        const tabList = Vue.ref([]);
+        const activeTab = Vue.ref(0);
+        const changeTab = (index) => {
+          activeTab.value = index;
+        }
+        const getTabList = () => {
+          requestData('category', { page: 1, limit: -1, category_id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
+            res.total && (tabList.value = res.data);
+            const index = tabList.value.findIndex(item => item.id === tab);
+            activeTab.value = index > 0 ? index : 0;
+          });
+        }
+        getTabList();
+        /* 产品分类 */
+
+        return{
+          tabList,
+          activeTab,
+          changeTab
+        }
       }
     }).component(
       'NavApp',
@@ -55,7 +76,7 @@
     ).component(
       'FooterApp',
       footerApp,
-    ).mount('#news-app');
+    ).mount('#products-app');
   </script>
 </body>
 </html>

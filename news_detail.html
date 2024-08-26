@@ -70,7 +70,8 @@
         const getTabList = () => {
           requestData('category', { page: 1, limit: -1, category_id: '66cbec657ad53c1c3a7fd70e', sort: 'sortAsc' }, res => {
             res.total && (tabList.value = res.data);
-            activeTab.value = tabList.value.findIndex(item => item.id === tab) || 0;
+            const index = tabList.value.findIndex(item => item.id === tab);
+            activeTab.value = index > 0 ? index : 0;
           });
         }
         getTabList();
