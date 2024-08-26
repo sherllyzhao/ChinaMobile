@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+	<meta name="viewport"
+	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>主营业务</title>
+	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/contact.css">
+	<link rel="stylesheet" href="css/honer.css">
+</head>
+<body>
+
+  <div id="news-app" v-cloak>
+    <!-- 导航 -->
+    <nav-app></nav-app>
+
+    <!-- banner -->
+    <banner-app cate="66cbe2f96e55fd6b4b471039" class="show-text"></banner-app>
+
+    <!-- tab -->
+    <tab-app v-if="tabList.length" :list="tabList" :active="activeTab" @change="changeTab"></tab-app>
+
+    <!-- 底部 -->
+    <footer-app></footer-app>
+  </div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/vue.global.js"></script>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/jzt_common.js"></script>
+  <script src="components/nav.js"></script>
+  <script src="components/banner.js"></script>
+  <script src="components/tab.js"></script>
+  <script src="components/footer.js"></script>
+  <script>
+    const tab = getUrlParam('cateId');
+    const id = getUrlParam('id');
+    Vue.createApp({
+      name: 'newsApp',
+      setup() {
+      }
+    }).component(
+      'NavApp',
+      navApp,
+    ).component(
+      'BannerApp',
+      bannerApp,
+    ).component(
+      'TabApp',
+      tabApp,
+    ).component(
+      'FooterApp',
+      footerApp,
+    ).mount('#news-app');
+  </script>
+</body>
+</html>

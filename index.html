@@ -59,15 +59,17 @@
 			<ul class="list flex flex-align-stretch">
 				<li v-for="(item, index) in productsList" :key="index" :class="{active: index === activeProduct}"
 				    @mouseenter="toggleProduct(index)">
-					<img class="icon" :src="index === activeProduct ? item.activeIcon : item.normalIcon" alt="">
+            <a :href="`products.html?cateId=${item.id}`">
+              <img class="icon" :src="index === activeProduct ? item.activeIcon : item.normalIcon" alt="">
 
-					<h4 class="product-title">{{item.title}}</h4>
+              <h4 class="product-title">{{item.title}}</h4>
 
-					<div class="product-desc one-line-hidden">{{item.desc}}</div>
+              <div class="product-desc one-line-hidden">{{item.intro}}</div>
 
-					<div class="arrow flex-center">
-						<img src="img/arrow.png" alt="">
-					</div>
+              <div class="arrow flex-center">
+                <img src="img/arrow.png" alt="">
+              </div>
+            </a>
 				</li>
 			</ul>
 		</div>

@@ -8,7 +8,7 @@ let navApp = {
         <a :href="'.' + item.link">{{item.title}}</a>
       </li>
     </ul>
-    
+
     <div class="nav-list-wrap mobile">
       <div class="nav-list-button flex-column flex-center" @click="toggleMobileNav">
         <div class="nav-list-button-line"></div>
@@ -36,12 +36,15 @@ let navApp = {
     /* 导航 */
     // 获取当前路径
     const currentPath = Vue.ref(window.location.pathname);
+    const routeMap = {
+      news_detail: 'news',
+    }
     const getPageName = () => {
       //  使用正则获取最后一个/后面，.html前面的字符串
       const reg = /\/([^\/]+)\.html/;
       const match = currentPath.value.match(reg);
       if (match) {
-        return match[1];
+        return routeMap[match[1]] || match[1];
       }else{
         return 'index';
       }
