@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>公司动态</title>
+  <link rel="stylesheet" href="css/element.css">
+  <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="font/Poppins-Bold-embed.css">
+  <link rel="stylesheet" href="css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/tab.css">
+  <link rel="stylesheet" href="css/news.css">
+</head>
+
+<body>
+  <div id="news-app" v-cloak>
+    <!-- 导航 -->
+    <nav-app></nav-app>
+
+    <!-- banner -->
+    <banner-app cate="66cbe2f96e55fd6b4b471039" class="show-text"></banner-app>
+
+    <!-- tab -->
+    <tab-app v-if="tabList.length" :list="tabList" :active="activeTab" @change="changeTab"></tab-app>
+
+    <!-- 新闻列表 -->
+    <div class="list-wrap">
+      <div class="container">
+        <hgroup class="title">
+          <h3>information</h3>
+          <h2>最新资讯</h2>
+        </hgroup>
+
+        <div class="list">
+          <div v-if="list.length">
+            <el-row v-if="list.length" :gutter="27">
+              <el-col :lg="6" :md="12" :sm="12" :xs="24" v-for="(item, index) in list" :key="index">
+                <a :href="`news_detail.html?id=${item._id}`" class="list-item">
+                  <div class="cover-img">
+                    <img :src="item.bg_img" alt="">
+                  </div>
+
+                  <div class="intro">
+                    <h3 class="multi-line-hidden">{{ item.title }}</h3>
+                    <div class="tags flex-align-center">
+                      <span class="first">公司动态</span>
+                      <div class="second">{{tabList[activeTab].title}}</div>
+                    </div>
+                    <div class="time flex-align-center">
+                      {{formatTime(item.create_time)}}
+                    </div>
+                  </div>
+                </a>
+              </el-col>
+            </el-row>
+
+            <el-pagination layout="prev, pager, next" :total="total" :page-size="pageSize" :current-page="currentPage" prev-icon="Back" next-icon="Right" class="flex-center page">
+            </el-pagination>
+          </div>
+
+          <empty-app v-else></empty-app>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer-app></footer-app>
+  </div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/vue.global.js"></script>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/jzt_common.js"></script>
+  <script src="font/index.iife.min.js"></script>
+  <script src="js/element.js"></script>
+  <script src="components/nav.js"></script>
+  <script src="components/banner.js"></script>
+  <script src="components/tab.js"></script>
+  <script src="components/empty.js"></script>
+  <script src="components/footer.js"></script>
+
+  <script>
+    Vue.createApp({
+      name: 'newsApp',
+      setup() {
+        /* 文章分类 */
+        const tabList = Vue.ref([]);
+        const activeTab = Vue.ref(0);
+        const changeTab = (index) => {
+          activeTab.value = index;
+          getList();
+        }
+        const getTabList = () => {
+          requestData('category', { page: 1, limit: -1, category_id: '66cbec657ad53c1c3a7fd70e', sort: 'sortAsc' }, res => {
+            res.total && (tabList.value = res.data);
+            getList();
+          });
+        }
+        getTabList();
+        /* 文章分类 */
+
+        /* 文章列表 */
+        const list = Vue.ref([]);
+        const total = Vue.ref(0);
+        const pageSize = Vue.ref(8);
+        const currentPage = Vue.ref(1);
+        const getList = () => {
+          requestData('content', { page: currentPage.value, limit: pageSize.value, category_id: tabList.value[activeTab.value].id }, res => {
+            res.total && (total.value = res.total);
+            res.total && (list.value = res.data);
+          })
+        }
+        // 格式化日期
+        formatTime = (time) => {
+          return timeStamp2String(time, 'Y.m.d');
+        }
+        /* 文章列表 */
+
+        return {
+          tabList,
+          activeTab,
+          changeTab,
+          list,
+          formatTime,
+          total,
+          pageSize
+        }
+      },
+    }).use(ElementPlus).component(
+      'NavApp',
+      navApp,
+    ).component(
+      'BannerApp',
+      bannerApp,
+    ).component(
+      'TabApp',
+      tabApp,
+    ).component(
+      'EmptyApp',
+      emptyApp,
+    ).component(
+      'FooterApp',
+      footerApp,
+    ).component(
+      'Back',
+      ElementPlusIconsVue['Back'],
+    ).component(
+      'Right',
+      ElementPlusIconsVue['Right'],
+    ).mount('#news-app');
+  </script>
+</body>
+
+</html>

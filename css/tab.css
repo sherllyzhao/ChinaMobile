@@ -1,0 +1,102 @@
+.tab-wrap {
+  width: 100%;
+  height: 4.17vw;
+  background: #ffffff;
+}
+.tab-wrap .container {
+  height: 100%;
+  overflow: auto;
+}
+.tab-wrap .container .tab-item {
+  min-width: 12.5vw;
+  height: 100%;
+  padding: 1.0417vw 1.5625vw;
+  cursor: pointer;
+}
+.tab-wrap .container .tab-item img {
+  width: 0.8854vw;
+  height: auto;
+  margin-right: 0.625vw;
+  display: block;
+}
+.tab-wrap .container .tab-item span {
+  transform: translateY(-0.1em);
+  font-weight: 800;
+  font-size: 0.94vw;
+  color: #1E2838;
+}
+.tab-wrap .container .tab-item.active {
+  background: #244F94;
+}
+.tab-wrap .container .tab-item.active span {
+  color: #fff;
+}
+
+@media screen and (max-width: 992px) {
+  .tab-wrap {
+    height: 8.34vw;
+  }
+  .tab-wrap .container .tab-item {
+    min-width: 25vw;
+    padding: 2.0834vw 3.125vw;
+  }
+  .tab-wrap .container .tab-item img {
+    width: 1.7708vw;
+    margin-right: 1.25vw;
+  }
+  .tab-wrap .container .tab-item span {
+    transform: translateY(-0.1em);
+    font-size: 1.88vw;
+  }
+}
+@media screen and (max-width: 768px) {
+  .tab-wrap {
+    height: 7.506vw;
+  }
+  .tab-wrap .container .tab-item {
+    min-width: 22.5vw;
+    padding: 1.87506vw 2.8125vw;
+  }
+  .tab-wrap .container .tab-item img {
+    width: 1.59372vw;
+    margin-right: 1.125vw;
+  }
+  .tab-wrap .container .tab-item span {
+    transform: translateY(-0.1em);
+    font-size: 2.068vw;
+  }
+}
+@media screen and (max-width: 600px) {
+  .tab-wrap {
+    height: 10.842vw;
+  }
+  .tab-wrap .container .tab-item {
+    min-width: 32.5vw;
+    padding: 2.70842vw 4.0625vw;
+  }
+  .tab-wrap .container .tab-item img {
+    width: 2.30204vw;
+    margin-right: 1.625vw;
+  }
+  .tab-wrap .container .tab-item span {
+    transform: translateY(-0.1em);
+    font-size: 2.82vw;
+  }
+}
+@media screen and (max-width: 500px) {
+  .tab-wrap {
+    height: 16.68vw;
+  }
+  .tab-wrap .container .tab-item {
+    min-width: 50vw;
+    padding: 4.1668vw 6.25vw;
+  }
+  .tab-wrap .container .tab-item img {
+    width: 3.5416vw;
+    margin-right: 2.5vw;
+  }
+  .tab-wrap .container .tab-item span {
+    transform: translateY(-0.1em);
+    font-size: 3.76vw;
+  }
+}/*# sourceMappingURL=tab.css.map */

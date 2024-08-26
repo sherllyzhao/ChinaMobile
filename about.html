@@ -94,7 +94,7 @@
 						</div>
 					</div>
 				</div>
-				<page-app :page.sync="honerPage" :last="honerLastPage"></page-app>
+				<page-app v-model:page="honerPage" :last="honerLastPage"></page-app>
 			</div>
 			<div class="bottom" v-else>
 				<empty-app></empty-app>
@@ -167,15 +167,14 @@
       const honerLastPage = Vue.ref(1);
       const honerPage = Vue.ref(1);
       const getHonerList = () => {
-        requestData('text', {category_id: '66c6f7cdd228f8191505da72', page: 1, limit: 4, sort: 'sortAsc'}, res => {
+        requestData('text', {category_id: '66c6f7cdd228f8191505da72', page: honerPage.value, limit: 4, sort: 'sortAsc'}, res => {
           res.total && (honerLastPage.value = res.last_page);
           res.total && (honerList.value = res.data);
         })
       }
       getHonerList();
       Vue.watch(honerPage, val => {
-        console.log(val);
-        if (val < honerLastPage.value && val > 0) {
+        if (val <= honerLastPage.value && val > 0) {
           getHonerList();
         }
       }, {

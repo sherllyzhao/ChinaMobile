@@ -16,24 +16,26 @@ const pageApp = {
   props: ['page', 'last'],
   emits: ['update:page'],
   setup(props, {emit}) {
-    const _page = Vue.computed({
+    const cPage = Vue.computed({
       get: () => props.page,
-      set: (val) => emit('update:page', val)
+      set: (val) => {
+        emit('update:page', val)
+      }
     })
 
     const prev = () => {
-      if (_page.value > 1) {
-        _page.value--
+      if (cPage.value > 1) {
+        cPage.value--
       }
     }
     const next = () => {
-      if (_page.value < props.last) {
-        _page.value++
+      if (cPage.value < props.last) {
+        cPage.value++
       }
     }
 
     return {
-      _page,
+      cPage,
       prev,
       next
     }

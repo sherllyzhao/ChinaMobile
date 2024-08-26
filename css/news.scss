@@ -1,0 +1,294 @@
+$list-wrap-padding-top: 4.1667vw;
+$list-wrap-padding-bottom: 4.6875vw;
+$list-margin-top: 2.5521vw;
+$list-item-margin-bottom: 1.5625vw;
+$list-item-background: #ffffff;
+$cover-img-height: 13.0208vw;
+$intro-padding: 1.6146vw;
+$intro-padding-bottom: 0.1563vw;
+$h3-font-size: 1.04vw;
+$h3-color: #1e2838;
+$tags-margin-top: 0.8854vw;
+$first-font-size: 0.94vw;
+$first-color: #8a8a8a;
+$second-background: #ffffff;
+$second-border-radius: 3vw;
+$second-padding-y: 0.52vw;
+$second-padding-x: 0.83vw;
+$second-font-size: 0.63vw;
+$second-margin-left: 0.9375vw;
+$time-margin-top: 1.3542vw;
+$time-height: 3.8021vw;
+$page-top: 0.5208vw;
+
+.list-wrap {
+  padding-top: $list-wrap-padding-top;
+  padding-bottom: $list-wrap-padding-bottom;
+  background: #f4f6f6;
+  .list {
+    margin-top: $list-margin-top;
+    .list-item {
+      margin-bottom: $list-item-margin-bottom;
+      background: #ffffff;
+      transition: all 0.3s ease-in-out;
+      display: block;
+      .cover-img {
+        height: $cover-img-height;
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+      .intro {
+        height: calc(100% - #{$cover-img-height} - $time-height);
+        padding: $intro-padding;
+        padding-bottom: $intro-padding-bottom;
+        h3 {
+          font-weight: 800;
+          font-size: $h3-font-size;
+          color: #1e2838;
+          -webkit-line-clamp: 2;
+        }
+        .tags {
+          margin-top: $tags-margin-top;
+          .first {
+            font-weight: bold;
+            font-size: $first-font-size;
+            color: #8a8a8a;
+          }
+          .second {
+            background: #ffffff;
+            border-radius: $second-border-radius;
+            border: 1px solid #e0e0e0;
+            padding: $second-padding-y $second-padding-x;
+            font-weight: bold;
+            font-size: $second-font-size;
+            color: #1e2838;
+            margin-left: $second-margin-left;
+          }
+        }
+      }
+      .time {
+        margin-top: $time-margin-top;
+        border-top: 1px solid #e0e0e0;
+        height: $time-height;
+        box-sizing: border-box;
+        font-size: $second-font-size;
+        color: #8a8a8a;
+        padding: 0 2px;
+      }
+      &:hover{
+        background: #244F94;
+        .intro{
+          h3{
+            color: #fff;
+          }
+          .tags{
+            .first{
+              color: #fff;
+            }
+            .second{
+              color: #fff;
+              background: rgba(255,255,255,0.1);
+              border: 1px solid #fff;
+            }
+          }
+        }
+        .time{
+          color: #fff;
+        }
+      }
+    }
+  }
+  .el-pagination{
+    margin-top: $page-top;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  $scale: 2;
+
+  .list-wrap {
+    padding-top: $list-wrap-padding-top * $scale;
+    padding-bottom: $list-wrap-padding-bottom * $scale;
+    .list {
+      margin-top: $list-margin-top * $scale;
+      .list-item {
+        margin-bottom: $list-item-margin-bottom * $scale;
+        .cover-img {
+          height: $cover-img-height * $scale;
+        }
+        .intro {
+          height: calc(100% - #{$cover-img-height  * $scale} - #{$time-height * $scale});
+          padding: $intro-padding * $scale;
+          padding-bottom: $intro-padding-bottom * $scale;
+          h3 {
+            font-size: $h3-font-size * $scale;
+          }
+          .tags {
+            margin-top: $tags-margin-top * $scale;
+            .first {
+              font-size: $first-font-size * $scale;
+            }
+            .second {
+              border-radius: $second-border-radius * $scale;
+              padding: $second-padding-y * $scale $second-padding-x * $scale;
+              font-size: $second-font-size * $scale;
+              margin-left: $second-margin-left * $scale;
+            }
+          }
+        }
+        .time {
+          margin-top: $time-margin-top * $scale;
+          height: $time-height * $scale;
+          font-size: $second-font-size * $scale;
+        }
+      }
+    }
+    .el-pagination{
+      margin-top: $page-top * $scale;
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  $scale: 1.8;
+  $fontScale: 2.2;
+
+  .list-wrap {
+    padding-top: $list-wrap-padding-top * $scale;
+    padding-bottom: $list-wrap-padding-bottom * $scale;
+    .list {
+      margin-top: $list-margin-top * $scale;
+      .list-item {
+        margin-bottom: $list-item-margin-bottom * $scale;
+        .cover-img {
+          height: $cover-img-height * $scale;
+        }
+        .intro {
+          height: calc(100% - #{$cover-img-height  * $scale} - #{$time-height * $scale});
+          padding: $intro-padding * $scale;
+          padding-bottom: $intro-padding-bottom * $scale;
+          h3 {
+            font-size: $h3-font-size * $fontScale;
+          }
+          .tags {
+            margin-top: $tags-margin-top * $scale;
+            .first {
+              font-size: $first-font-size * $fontScale;
+            }
+            .second {
+              border-radius: $second-border-radius * $scale;
+              padding: $second-padding-y * $scale $second-padding-x * $scale;
+              font-size: $second-font-size * $fontScale;
+              margin-left: $second-margin-left * $scale;
+            }
+          }
+        }
+        .time {
+          margin-top: $time-margin-top * $scale;
+          height: $time-height * $scale;
+          font-size: $second-font-size * $fontScale;
+        }
+      }
+    }
+    .el-pagination{
+      margin-top: $page-top * $scale;
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  $scale: 2.6;
+  $fontScale: 3;
+
+  .list-wrap {
+    padding-top: $list-wrap-padding-top * $scale;
+    padding-bottom: $list-wrap-padding-bottom * $scale;
+    .list {
+      margin-top: $list-margin-top * $scale;
+      .list-item {
+        margin-bottom: $list-item-margin-bottom * $scale;
+        .cover-img {
+          height: $cover-img-height * $scale;
+        }
+        .intro {
+          height: calc(100% - #{$cover-img-height  * $scale} - #{$time-height * $scale});
+          padding: $intro-padding * $scale;
+          padding-bottom: $intro-padding-bottom * $scale;
+          h3 {
+            font-size: $h3-font-size * $fontScale;
+          }
+          .tags {
+            margin-top: $tags-margin-top * $scale;
+            .first {
+              font-size: $first-font-size * $fontScale;
+            }
+            .second {
+              border-radius: $second-border-radius * $scale;
+              padding: $second-padding-y * $scale $second-padding-x * $scale;
+              font-size: $second-font-size * $fontScale;
+              margin-left: $second-margin-left * $scale;
+            }
+          }
+        }
+        .time {
+          margin-top: $time-margin-top * $scale;
+          height: $time-height * $scale;
+          font-size: $second-font-size * $fontScale;
+        }
+      }
+    }
+    .el-pagination{
+      margin-top: $page-top * $scale;
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  $scale: 4;
+  $fontScale: 4.5;
+
+  .list-wrap {
+    padding-top: $list-wrap-padding-top * $scale;
+    padding-bottom: $list-wrap-padding-bottom * $scale;
+    .list {
+      margin-top: $list-margin-top * $scale;
+      .list-item {
+        margin-bottom: $list-item-margin-bottom * $scale;
+        .cover-img {
+          height: $cover-img-height * $scale;
+        }
+        .intro {
+          height: calc(100% - #{$cover-img-height  * $scale} - #{$time-height * $scale});
+          padding: $intro-padding * $scale;
+          padding-bottom: $intro-padding-bottom * $scale;
+          h3 {
+            font-size: $h3-font-size * $fontScale;
+          }
+          .tags {
+            margin-top: $tags-margin-top * $scale;
+            .first {
+              font-size: $first-font-size * $fontScale;
+            }
+            .second {
+              border-radius: $second-border-radius * $scale;
+              padding: $second-padding-y * $scale $second-padding-x * $scale;
+              font-size: $second-font-size * $fontScale;
+              margin-left: $second-margin-left * $scale;
+            }
+          }
+        }
+        .time {
+          margin-top: $time-margin-top * $scale;
+          height: $time-height * $scale;
+          font-size: $second-font-size * $fontScale;
+        }
+      }
+    }
+    .el-pagination{
+      margin-top: $page-top * $scale;
+    }
+  }
+}

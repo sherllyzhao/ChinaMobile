@@ -1,64 +1,190 @@
 .page {
-  margin-top: 2.083vw; }
-.page .page-btn {
+  margin-top: 2.083vw;
+}
+.page .page-btn,
+.page button.btn-prev,
+.page button.btn-next {
   overflow: hidden;
-  border: 2px solid #D4D4D4;
+  border: 2px solid #d4d4d4;
   width: 1.875vw;
   height: 1.875vw;
   border-radius: 50%;
-  cursor: not-allowed; }
-.page .page-btn img {
+  min-width: 0;
+}
+.page .page-btn.page-btn,
+.page button.btn-prev.page-btn,
+.page button.btn-next.page-btn {
+  cursor: not-allowed;
+}
+.page .page-btn img,
+.page button.btn-prev img,
+.page button.btn-next img {
   width: 50%;
   transform: translateY(-20vw);
-  filter: drop-shadow(0 20vw #D4D4D4); }
-.page .page-btn.prev img {
-  transform: translateY(20vw) rotate(180deg); }
-.page .page-btn:hover, .page .page-btn.active {
-  background: #244F94;
-  border-color: #244F94; }
-.page .page-btn:hover img, .page .page-btn.active img {
-  filter: drop-shadow(0 20vw #fff); }
-.page .page-btn.active {
-  cursor: pointer; }
+  filter: drop-shadow(0 20vw #d4d4d4);
+}
+.page .page-btn .el-icon,
+.page button.btn-prev .el-icon,
+.page button.btn-next .el-icon {
+  font-size: 1.0417vw;
+}
+.page .page-btn.prev img,
+.page button.btn-prev.prev img,
+.page button.btn-next.prev img {
+  transform: translateY(20vw) rotate(180deg);
+}
+.page .page-btn:hover, .page .page-btn.active,
+.page button.btn-prev:hover,
+.page button.btn-prev.active,
+.page button.btn-next:hover,
+.page button.btn-next.active {
+  background: #244f94;
+  border-color: #244f94;
+}
+.page .page-btn:hover img, .page .page-btn.active img,
+.page button.btn-prev:hover img,
+.page button.btn-prev.active img,
+.page button.btn-next:hover img,
+.page button.btn-next.active img {
+  filter: drop-shadow(0 20vw #fff);
+}
+.page .page-btn:hover .el-icon, .page .page-btn.active .el-icon,
+.page button.btn-prev:hover .el-icon,
+.page button.btn-prev.active .el-icon,
+.page button.btn-next:hover .el-icon,
+.page button.btn-next.active .el-icon {
+  color: #fff;
+}
+.page .page-btn.active,
+.page button.btn-prev.active,
+.page button.btn-next.active {
+  cursor: pointer;
+}
 .page .pager {
-  margin: 0 1.71875vw; }
+  margin: 0 1.71875vw;
+}
 .page .pager span {
   font-size: 0.833vw;
-  color: #8A8A8A;
-  font-weight: 800; }
+  color: #8a8a8a;
+  font-weight: 800;
+}
 .page .pager span.now {
   font-size: 1.458vw;
-  color: #1E2838; }
+  color: #1e2838;
+}
+
+.el-pagination button:not(.is-disabled),
+.el-pagination button:not(disabled) {
+  background: #244f94;
+  border-color: #244f94;
+}
+.el-pagination button:not(.is-disabled) .el-icon,
+.el-pagination button:not(disabled) .el-icon {
+  color: #fff;
+}
+
+.el-pagination button.is-disabled,
+.el-pagination button:disabled {
+  border: 2px solid #d4d4d4;
+  background: transparent;
+}
+.el-pagination button.is-disabled .el-icon,
+.el-pagination button:disabled .el-icon {
+  color: #d4d4d4;
+}
+
+.el-pager {
+  margin: 0 1.0417vw;
+}
+.el-pager li {
+  background: transparent;
+  font-weight: 800;
+  font-size: 1.04vw;
+  color: #d4d4d4;
+}
+.el-pager li.active, .el-pager li.is-active, .el-pager li:hover {
+  color: #244f94;
+}
 
 @media screen and (max-width: 992px) {
   .page {
-    margin-top: 4.166vw; }
-  .page .page-btn {
+    margin-top: 4.166vw;
+  }
+  .page .page-btn,
+  .page button.btn-prev,
+  .page button.btn-next {
     width: 3.75vw;
-    height: 3.75vw; }
+    height: 3.75vw;
+  }
+  .page .page-btn .el-icon,
+  .page button.btn-prev .el-icon,
+  .page button.btn-next .el-icon {
+    font-size: 1.666vw;
+  }
   .page .pager span {
-    font-size: 1.666vw; }
+    font-size: 1.666vw;
+  }
   .page .pager span.now {
-    font-size: 2.916vw; } }
+    font-size: 2.916vw;
+  }
+  .el-pager {
+    margin: 0 2.0834vw;
+  }
+  .el-pager li {
+    font-size: 2.08vw;
+  }
+}
 @media screen and (max-width: 768px) {
   .page {
-    margin-top: 5.4158vw; }
-  .page .page-btn {
+    margin-top: 5.4158vw;
+  }
+  .page .page-btn,
+  .page button.btn-prev,
+  .page button.btn-next {
     width: 4.875vw;
-    height: 4.875vw; }
+    height: 4.875vw;
+  }
+  .page .page-btn .el-icon,
+  .page button.btn-prev .el-icon,
+  .page button.btn-next .el-icon {
+    font-size: 2.499vw;
+  }
   .page .pager span {
-    font-size: 2.499vw; }
+    font-size: 2.499vw;
+  }
   .page .pager span.now {
-    font-size: 4.374vw; } }
+    font-size: 4.374vw;
+  }
+  .el-pager {
+    margin: 0 3.1251vw;
+  }
+  .el-pager li {
+    font-size: 2.704vw;
+  }
+}
 @media screen and (max-width: 500px) {
   .page {
-    margin-top: 8.332vw; }
-  .page .page-btn {
+    margin-top: 8.332vw;
+  }
+  .page .page-btn button.btn-prev,
+  .page button.btn-next {
     width: 7.5vw;
-    height: 7.5vw; }
+    height: 7.5vw;
+  }
+  .page .page-btn button.btn-prev .el-icon,
+  .page button.btn-next .el-icon {
+    font-size: 3.7485vw;
+  }
   .page .pager span {
-    font-size: 3.7485vw; }
+    font-size: 3.7485vw;
+  }
   .page .pager span.now {
-    font-size: 6.561vw; } }
-
-/*# sourceMappingURL=page.css.map */
+    font-size: 6.561vw;
+  }
+  .el-pager {
+    margin: 0 4.68765vw;
+  }
+  .el-pager li {
+    font-size: 4.16vw;
+  }
+}/*# sourceMappingURL=page.css.map */

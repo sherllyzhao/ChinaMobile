@@ -13,6 +13,10 @@ a {
   color: inherit;
 }
 
+img{
+  display: block;
+}
+
 /* 标题 */
 .title {
   h3,
@@ -476,6 +480,15 @@ footer {
     .swiper-slide {
       img.mobile {
         display: block;
+      }
+      .banner-text{
+        margin-top: 22vw;
+        .banner-title{
+          font-size: 4.4vw;
+        }
+        .banner-desc{
+          font-size: 2vw;
+        }
       }
     }
 

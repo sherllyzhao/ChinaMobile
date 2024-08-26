@@ -1,9 +1,11 @@
 .honer {
-  margin-top: 2.81vw; }
+  margin-top: 2.81vw;
+}
 .honer ul li {
   float: left;
   padding: 0 3.39vw;
-  position: relative; }
+  position: relative;
+}
 .honer ul li::after {
   content: "";
   display: block;
@@ -12,55 +14,73 @@
   height: 3.07vw;
   right: 0;
   top: 0.31vw;
-  background: #e0e0e0; }
+  background: #e0e0e0;
+}
 .honer ul li:first-of-type {
-  padding-left: 0; }
+  padding-left: 0;
+}
 .honer ul li:last-of-type {
-  padding-right: 0; }
+  padding-right: 0;
+}
 .honer ul li:last-of-type::after {
-  display: none; }
+  display: none;
+}
 .honer ul li .value {
   font-weight: bold;
   font-size: 3.13vw;
-  color: #244f94; }
+  color: #244f94;
+}
 .honer ul li .value span {
   line-height: 1;
-  font-family: Poppins-Bold; }
+  font-family: Poppins-Bold;
+}
 .honer ul li .value sup {
   font-weight: 800;
   font-size: 0.83vw;
   color: #1e2838;
   vertical-align: 1.72vw;
-  margin-left: 0.42vw; }
+  margin-left: 0.42vw;
+}
 .honer ul li .name {
   font-weight: 800;
   font-size: 0.83vw;
   color: #1e2838;
-  margin-top: 0.94vw; }
+  margin-top: 0.94vw;
+}
 
 @media screen and (max-width: 992px) {
   .honer {
-    margin-top: 6vw; }
+    margin-top: 6vw;
+  }
   .honer ul {
-    padding: 0 2vw; }
+    padding: 0 2vw;
+  }
   .honer ul li {
-    padding: 0 8vw; }
+    padding: 0 8vw;
+  }
   .honer ul li:first-of-type {
-    padding-left: 0; }
+    padding-left: 0;
+  }
   .honer ul li .value span {
-    font-size: 6vw; }
+    font-size: 6vw;
+  }
   .honer ul li .value sup {
     font-size: 1.6vw;
-    vertical-align: 3vw; }
+    vertical-align: 3vw;
+  }
   .honer ul li .name {
-    font-size: 2vw; } }
+    font-size: 2vw;
+  }
+}
 @media screen and (max-width: 768px) {
   .honer ul li .value span {
-    font-size: 8vw; }
+    font-size: 8vw;
+  }
   .honer ul li .value sup {
     font-size: 3vw;
-    vertical-align: 5vw; }
+    vertical-align: 5vw;
+  }
   .honer ul li .name {
-    font-size: 2.6vw; } }
-
-/*# sourceMappingURL=honer.css.map */
+    font-size: 2.6vw;
+  }
+}/*# sourceMappingURL=honer.css.map */

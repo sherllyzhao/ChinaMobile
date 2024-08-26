@@ -89,9 +89,11 @@
 				     @mouseenter="toggleTrend(index)">
 					<a :href="'./news_detail.html?id=' + item.id">
 						<div class="content">
-							<div class="tag">{{getTrendTags(item)}}</div>
+							<div class="tag">公司动态</div>
 							<h3 class="multi-line-hidden">{{item.title}}</h3>
-							<div class="button flex-center">沟通研讨</div>
+							<div class="button flex-center" v-if="getTrendTags(item)">
+                {{getTrendTags(item)}}
+              </div>
 						</div>
 
 						<div class="time flex-space-between flex-align-center">
@@ -191,13 +193,11 @@
       const trendsList = Vue.ref([]);
       const getTrendsList = () => {
         requestData('content', {
-          data_type: 'list',
           page: 1,
-          limit: 10,
-          category_id: '66c59f6783e5a45d1b734b63',
+          limit: -1,
           sort: 'sortDesc'
         }, res => {
-          trendsList.value = res;
+          res.total && res.data && (trendsList.value = res.data.filter(item => !!item.top).slice(0, 4));
           setTimeout(() => {
             $('.trends-list > div').eq(0).css({backgroundImage: 'url(' + getActiveTrendBg.value + ')'}).siblings().css({backgroundImage: 'none'});
           }, 100)
@@ -207,6 +207,7 @@
 
       // 获取分类作为标签
       const getTrendTags = (item) => {
+        if (!item.category || !item.category.length) return '';
         return item.category.map(i => i.title).join(' / ');
       }
 
