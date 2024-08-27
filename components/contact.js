@@ -1,14 +1,14 @@
 const contactApp = {
   name: 'contactApp',
   template: `<!-- 联系我们 -->
-	<div class="contact">
+	<div class="contact hidden">
 		<div class="container">
-			<hgroup class="title">
+			<hgroup class="title ani" data-animation="bounceInDown">
 				<h3>contact</h3>
 				<h2>联系我们</h2>
 			</hgroup>
 
-			<div class="flex-align-stretch map">
+			<div class="flex-align-stretch map ani animate__delay-1s" data-animation="fadeInUp">
 				<div id="container"></div>
 				<div class="info" :style="bgStyle">
 					<div v-for="(item, index) in addressInfo" :key="index" class="info-item">

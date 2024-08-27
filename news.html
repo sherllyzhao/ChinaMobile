@@ -87,11 +87,17 @@
     Vue.createApp({
       name: 'newsApp',
       setup() {
+        const list = Vue.ref([]);
+        const total = Vue.ref(0);
+        const pageSize = Vue.ref(8);
+        const currentPage = Vue.ref(1);
+
         /* 文章分类 */
         const tabList = Vue.ref([]);
         const activeTab = Vue.ref(+getUrlParam('tab') || 0);
         const changeTab = (index) => {
           activeTab.value = index;
+          currentPage.value = 1;
           getList();
         }
         const getTabList = () => {
@@ -104,10 +110,6 @@
         /* 文章分类 */
 
         /* 文章列表 */
-        const list = Vue.ref([]);
-        const total = Vue.ref(0);
-        const pageSize = Vue.ref(8);
-        const currentPage = Vue.ref(1);
         const getList = () => {
           requestData('content', { page: currentPage.value, limit: pageSize.value, category_id: tabList.value[activeTab.value].id }, res => {
             res.total && (total.value = res.total);

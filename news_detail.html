@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/news_detail.css">
 </head>
 <body>
-  <div id="news-app" v-cloak>
+  <div id="news-detail-app" v-cloak>
     <!-- 导航 -->
     <nav-app></nav-app>
 
@@ -58,7 +58,7 @@
     const tab = getUrlParam('cateId');
     const id = getUrlParam('id');
     Vue.createApp({
-      name: 'newsApp',
+      name: 'newsDetailApp',
       setup() {
         /* 文章分类 */
         const tabList = Vue.ref([]);
@@ -82,14 +82,14 @@
         const up = Vue.ref({});
         const down = Vue.ref({});
         const getNewsDetail = () => {
-          requestData('content', { id, data_type: 'show' }, res => {
+          id && requestData('content', { id, data_type: 'show' }, res => {
             newsDetail.value = res.info;
             up.value = res.up;
             down.value = res.down;
           });
         };
         getNewsDetail();
-        formatTime = (time) => {
+        const formatTime = (time) => {
           return time ? timeStamp2String(time, 'Y.m.d') : '';
         }
         /* 文章详情 */
@@ -116,7 +116,7 @@
     ).component(
       'FooterApp',
       footerApp,
-    ).mount('#news-app');
+    ).mount('#news-detail-app');
   </script>
 </body>
 </html>

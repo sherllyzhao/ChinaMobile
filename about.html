@@ -6,6 +6,7 @@
 	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>关于我们</title>
+  <link rel="stylesheet" href="css/animate.min.css">
 	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
 	<link rel="stylesheet" href="css/common.css">
@@ -22,17 +23,17 @@
 	<banner-app cate="66c6f52cc82483255404f9a8" class="show-text"></banner-app>
 
 	<!-- 企业概况 -->
-	<div id="preview">
+	<div id="preview" class="hidden">
 		<div class="container flex-space-between flex-align-center">
 			<div class="left">
-				<hgroup class="title">
+				<hgroup class="title ani" data-animation="bounceInDown">
 					<h3>overview</h3>
 					<h2>企业概况</h2>
 				</hgroup>
 				<img src="./img/img1.png" alt="">
-				<div class="info" v-html="preview.details"></div>
+				<div class="info ani animate__delay-1s" data-animation="heartBeat" v-html="preview.details"></div>
 			</div>
-			<div class="right flex-column flex-align-end">
+			<div class="right flex-column flex-align-end ani animate__delay-2s" data-animation="fadeInRight">
 				<img class="img1" v-if="preViewImg[0] && preViewImg[0].bg_img" :src="preViewImg[0].bg_img" alt="">
 				<div class="bottom flex flex-align-start">
 					<img class="img2" v-if="preViewImg[1] && preViewImg[1].bg_img" :src="preViewImg[1].bg_img" alt="">
@@ -47,14 +48,14 @@
 	</div>
 
 	<!-- 企业文化 -->
-	<div id="culture">
+	<div id="culture" class="hidden">
 		<div class="container">
-			<hgroup class="title">
+			<hgroup class="title ani" data-animation="bounceInDown">
 				<h3>culture</h3>
 				<h2>企业文化</h2>
 			</hgroup>
 			<div class="list flex-align-stretch flex-wrap">
-				<div v-for="(item, index) in culture" :key="item.id" class="item-wrap">
+				<div v-for="(item, index) in culture" :key="item.id" :class="'item-wrap ani ' + `animate__delay-${index + 2}s`" data-animation="flipInY">
 					<div class="item">
 						<div class="flex-align-center flex-space-between">
 							<span class="index">{{(index + 1).toString().padStart(2, '0')}}</span>
@@ -69,23 +70,23 @@
 	</div>
 
 	<!-- 企业荣誉 -->
-	<div id="honor">
+	<div id="honor" class="hidden">
 		<div class="container">
 			<div class="top flex-space-between">
 				<div class="left">
-					<hgroup class="title">
+					<hgroup class="title ani" data-animation="bounceInDown">
 						<h3>honor</h3>
 						<h2>企业荣誉</h2>
 					</hgroup>
-					<div class="statistics">
+					<div class="statistics ani animate__delay-1s" data-animation="heartBeat">
 						<honer-app :list="honerStatistics"></honer-app>
 					</div>
 				</div>
-				<img class="right" v-if="honerImg" :src="honerImg" alt="">
+				<img class="right ani animate__delay-3s" data-animation="fadeIn" v-if="honerImg" :src="honerImg" alt="">
 			</div>
 			<div v-if="honerList.length">
 				<div class="bottom flex-wrap flex-align-stretch">
-					<div v-for="item in honerList" class="item-wrap">
+					<div v-for="(item, index) in honerList" :class="`item-wrap ani animate__delay-${index + 2}s`" data-animation="flipInY">
 						<div class="item">
 							<div class="pic flex-center">
 								<img :src="item.bg_img" alt="">
@@ -109,6 +110,7 @@
 <script src="js/jquery-3.7.1.min.js"></script>
 <script src="js/vue.global.js"></script>
 <script src="js/swiper-bundle.min.js"></script>
+<script src="js/animate.js"></script>
 <script src="js/jzt_common.js"></script>
 <script src="components/nav.js"></script>
 <script src="components/banner.js"></script>

@@ -8,6 +8,8 @@
   overflow: auto;
 }
 .tab-wrap .container .tab-item {
+  white-space: nowrap;
+  flex-shrink: 0;
   min-width: 12.5vw;
   height: 100%;
   padding: 1.0417vw 1.5625vw;

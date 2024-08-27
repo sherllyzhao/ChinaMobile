@@ -15,6 +15,8 @@ a {
 
 img{
   display: block;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 /* 标题 */
@@ -384,6 +386,11 @@ footer {
   }
 }
 
+// 超出隐藏
+.hidden {
+  overflow: hidden;
+}
+
 /*多行文本溢出隐藏*/
 .multi-line-hidden {
   display: -webkit-box;
@@ -408,7 +415,7 @@ footer {
   }
 
   nav {
-    padding: 2vw 3vw;
+    padding: 4vw 3vw;
 
     &.blue, .blue {
       background: #265297;
@@ -444,7 +451,7 @@ footer {
 
     .nav-list {
       position: fixed;
-      top: 13vw;
+      top: 12vw;
       left: 0;
       right: 0;
       flex-direction: column;
@@ -454,7 +461,7 @@ footer {
       transition: all 0.5s ease-in-out;
 
       &.show-mobile-nav {
-        height: calc(100vh - 13vw);
+        height: calc(100vh - 12vw);
         padding: 5vw 4vw;
       }
 

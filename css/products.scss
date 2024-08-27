@@ -1,0 +1,337 @@
+$preview-padding-top: 5.3646vw;
+$preview-padding-bottom: 6.5625vw;
+$h2-font-size: 2.08vw;
+$h2-before-width: 2.08vw;
+$h2-before-bottom: -1.56vw;
+$content-margin-top: 5.1563vw;
+$content-img-width: 36.4583vw;
+$content-img-margin-left: 7.2917vw;
+$content-img-margin-top: 6vw;
+$goods-list-padding-y: 4.5833vw;
+$goods-list-min-height: 31.25vw;
+$goods-cate-font-size: 0.83vw;
+$goods-cate-list-margin-top: 1.1979vw;
+$goods-cate-list-margin-bottom: 2.5521vw;
+$goods-list-margin-top: 1.3021vw;
+$goods-list-font-size: 0.73vw;
+$goods-cate-padding-right: 2.6042vw;
+$content-wrap-width: 54.6875vw;
+$content-wrap-padding-y: 2.66vw;
+$content-wrap-padding-x: 3.13vw;
+$content-wrap-h4-font-size: 1.15vw;
+$content-wrap-content-margin-top: 1.7188vw;
+$cate-padding-left: 13px;
+$goods-list-container-padding: 5vw;
+$goods-list-padding: 10vw;
+
+.preview {
+  padding: $preview-padding-top 0 $preview-padding-bottom;
+  background: #f4f6f6;
+  h2 {
+    font-weight: 800;
+    font-size: $h2-font-size;
+    color: #1e2838;
+    position: relative;
+    &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      width: $h2-before-width;
+      height: 3px;
+      background: #244f94;
+      bottom: $h2-before-bottom;
+    }
+  }
+  .content {
+    margin-top: $content-margin-top;
+    & + img {
+      width: $content-img-width;
+      margin-left: $content-img-margin-left;
+    }
+  }
+}
+.goods-list {
+  background: #fff;
+  .container {
+    border-left: 1px solid #e0e0e0;
+    padding: $goods-list-padding-y 0;
+    min-height: $goods-list-min-height;
+    .cate-wrap {
+      padding-right: $goods-cate-padding-right;
+      .cate {
+        position: relative;
+        padding-left: $cate-padding-left;
+        font-size: $goods-cate-font-size;
+        color: #1e2838;
+        &::after {
+          content: "";
+          display: block;
+          position: absolute;
+          width: 5px;
+          height: 5px;
+          background: #1e2838;
+          border-radius: 50%;
+          top: 50%;
+          left: 0;
+          transform: translate(-50%);
+        }
+      }
+      .list {
+        padding-left: $cate-padding-left;
+        margin-top: $goods-cate-list-margin-top;
+        margin-bottom: $goods-cate-list-margin-bottom;
+        cursor: pointer;
+        li {
+          a{
+            display: none;
+          }
+          h4 {
+            font-size: $goods-list-font-size;
+            color: #8a8a8a;
+          }
+          &:hover,
+          &.active {
+            h4 {
+              color: #244f94;
+            }
+          }
+          & + li {
+            margin-top: $goods-list-margin-top;
+          }
+        }
+      }
+    }
+    .content-wrap {
+      width: $content-wrap-width;
+      background: #f4f6f6;
+      padding: $content-wrap-padding-y $content-wrap-padding-x;
+      h4 {
+        font-weight: 800;
+        font-size: $content-wrap-h4-font-size;
+        color: #1e2838;
+      }
+      .content{
+        margin-top: $content-wrap-content-margin-top;
+        line-height: 2;
+      }
+    }
+  }
+}
+.empty-wrap{
+  padding: $goods-list-padding-y 0;
+}
+
+@media screen and (max-width: 992px) {
+  $scale: 2;
+  .preview{
+    padding: $goods-list-container-padding * $scale 0;
+    h2{
+      font-size: $h2-font-size * $scale;
+      &::before{
+        width: $h2-before-width * $scale;
+        bottom: $h2-before-bottom * $scale;
+      }
+      & + div{
+        flex-direction: column;
+      }
+    }
+    .content{
+      margin-top: $content-margin-top * $scale;
+      & + img{
+        width: $content-img-width * $scale;
+        margin-left: $content-img-margin-left * $scale;
+        margin: $content-img-margin-top auto;
+      }
+    }
+  }
+  .goods-list{
+    .container{
+      display: block;
+      padding: padding 0;
+      .cate-wrap{
+        padding-right: $goods-cate-padding-right * $scale;
+        .cate{
+          padding-left: $cate-padding-left * $scale;
+          font-size: $goods-cate-font-size * $scale;
+        }
+        .list{
+          padding-left: $cate-padding-left * $scale;
+          margin-top: $goods-cate-list-margin-top * $scale * 1.2;
+          margin-bottom: $goods-cate-list-margin-bottom * $scale * 1.2;
+          li{
+            a{
+              display: block;
+              & + h4{
+                display: none;
+              }
+            }
+            h4{
+              font-size: $goods-list-font-size * $scale;
+            }
+            & + li{
+              margin-top: $goods-list-margin-top * $scale;
+            }
+          }
+        }
+      }
+      .content-wrap{
+        display: none;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  $scale: 2;
+  $fontScale: 3;
+  .preview{
+    padding: $goods-list-container-padding * $scale 0;
+    h2{
+      font-size: $h2-font-size * $fontScale * 0.8;
+      &::before{
+        width: $h2-before-width * $scale;
+        bottom: $h2-before-bottom * $scale;
+      }
+      & + div{
+        flex-direction: column;
+      }
+    }
+    .content{
+      margin-top: $content-margin-top * $scale;
+      & + img{
+        width: $content-img-width * $scale;
+        margin-left: $content-img-margin-left * $scale;
+        margin: $content-img-margin-top auto;
+      }
+    }
+  }
+  .goods-list{
+    .container{
+      display: block;
+      padding: $goods-list-container-padding * $scale 0;
+      .cate-wrap{
+        padding-right: $goods-cate-padding-right * $scale;
+        .cate{
+          padding-left: $cate-padding-left * $scale;
+          font-size: $goods-cate-font-size * $fontScale;
+        }
+        .list{
+          padding-left: $cate-padding-left * $scale;
+          margin-top: $goods-cate-list-margin-top * $fontScale;
+          margin-bottom: $goods-cate-list-margin-bottom * $fontScale;
+          li{
+            h4{
+              font-size: $goods-list-font-size * $fontScale;
+            }
+            & + li{
+              margin-top: $goods-list-margin-top * $scale;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  $scale: 3;
+  $fontScale: 4;
+  .preview{
+    h2{
+      font-size: $h2-font-size * $fontScale * 0.8;
+      &::before{
+        width: $h2-before-width * $scale;
+        bottom: $h2-before-bottom * $scale;
+      }
+      & + div{
+        flex-direction: column;
+      }
+    }
+    .content{
+      margin-top: $content-margin-top * $scale;
+      & + img{
+        width: $content-img-width * $scale;
+        margin-left: $content-img-margin-left * $scale;
+        margin: $content-img-margin-top auto;
+      }
+    }
+  }
+  .goods-list{
+    .container{
+      display: block;
+      padding: $goods-list-container-padding * $scale 0;
+      .cate-wrap{
+        padding-right: $goods-cate-padding-right * $scale;
+        .cate{
+          padding-left: $cate-padding-left * $scale;
+          font-size: $goods-cate-font-size * $fontScale;
+        }
+        .list{
+          padding-left: $cate-padding-left * $scale;
+          margin-top: $goods-cate-list-margin-top * $fontScale;
+          margin-bottom: $goods-cate-list-margin-bottom * $fontScale;
+          li{
+            h4{
+              font-size: $goods-list-font-size * $fontScale;
+            }
+            & + li{
+              margin-top: $goods-list-margin-top * $scale;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  $scale: 4;
+  $fontScale: 5;
+  .preview{
+    h2{
+      font-size: $h2-font-size * $fontScale * 0.8;
+      &::before{
+        width: $h2-before-width * $scale;
+        bottom: $h2-before-bottom * $scale;
+      }
+      & + div{
+        flex-direction: column;
+      }
+    }
+    .content{
+      margin-top: $content-margin-top * $scale;
+      & + img{
+        width: $content-img-width * $scale;
+        margin-left: $content-img-margin-left * $scale;
+        margin: $content-img-margin-top auto;
+      }
+    }
+  }
+  .goods-list{
+    $cate-padding-left: 0.7813vw;
+    .container{
+      display: block;
+      padding: $goods-list-container-padding * $scale 0;
+      .cate-wrap{
+        padding-right: $goods-cate-padding-right * $scale;
+        .cate{
+          padding-left: $cate-padding-left * $scale;
+          font-size: $goods-cate-font-size * $fontScale;
+        }
+        .list{
+          padding-left: $cate-padding-left * $scale;
+          margin-top: $goods-cate-list-margin-top * $fontScale;
+          margin-bottom: $goods-cate-list-margin-bottom * $fontScale;
+          li{
+            h4{
+              font-size: $goods-list-font-size * $fontScale;
+            }
+            & + li{
+              margin-top: $goods-list-margin-top * $scale;
+            }
+          }
+        }
+      }
+    }
+  }
+}

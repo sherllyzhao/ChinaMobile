@@ -7,6 +7,7 @@
 	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>中国移动</title>
+  <link rel="stylesheet" href="css/animate.min.css">
 	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
 	<link rel="stylesheet" href="css/common.css">
@@ -24,18 +25,18 @@
 	<banner-app cate="66c3134e556d7729db11ea37"></banner-app>
 
 	<!-- 关于我们 -->
-	<div class="about">
+	<div class="about hidden">
 		<div class="container flex-center">
 			<div class="left">
-				<hgroup class="title black">
+				<hgroup class="title black ani" data-animation="bounceInDown">
 					<h3>about</h3>
 					<h2>关于我们</h2>
 				</hgroup>
 
-				<img :src="aboutUs.bg_img" alt="关于我们">
+				<img class="ani animate__delay-2s" data-animation="headShake" :src="aboutUs.bg_img" alt="关于我们">
 			</div>
 
-			<div class="right">
+			<div class="right ani animate__delay-3s" data-animation="heartBeat">
 				<hgroup class="company-title">
 					<h3 class="company">{{aboutUs.title}}</h3>
 					<p class="company-en">{{aboutUs.intro}}</p>
@@ -49,23 +50,19 @@
 	</div>
 
 	<!-- 主营业务 -->
-	<div class="main-products" :style="`background: url('${productBg}') no-repeat center/cover`">
+	<div class="main-products hidden" :style="`background: url('${productBg}') no-repeat center/cover`">
 		<div class="container">
-			<hgroup class="title white">
+			<hgroup class="title white ani" data-animation="bounceInDown">
 				<h3>Main products</h3>
 				<h2>主营业务</h2>
 			</hgroup>
 
 			<ul class="list flex flex-align-stretch">
-				<li v-for="(item, index) in productsList" :key="index" :class="{active: index === activeProduct}"
-				    @mouseenter="toggleProduct(index)">
+				<li v-for="(item, index) in productsList" :key="index" :class="[{active: index === activeProduct}, 'ani', `animate__delay-${index + 1}s`]" data-animation="flipInY" @mouseenter="toggleProduct(index)">
             <a :href="`products.html?cateId=${item.id}`">
               <img class="icon" :src="index === activeProduct ? item.activeIcon : item.normalIcon" alt="">
-
               <h4 class="product-title">{{item.title}}</h4>
-
               <div class="product-desc one-line-hidden">{{item.intro}}</div>
-
               <div class="arrow flex-center">
                 <img src="img/arrow.png" alt="">
               </div>
@@ -76,17 +73,17 @@
 	</div>
 
 	<!-- 公司动态 -->
-	<div class="trends">
+	<div class="trends hidden">
 		<div class="container">
 			<div class="flex-space-between flex-align-end">
-				<hgroup class="title">
+				<hgroup class="title ani" data-animation="bounceInDown">
 					<h3>trends</h3>
 					<h2>公司动态</h2>
 				</hgroup>
 				<a href="./news.html" class="more flex-align-center">查看全部新闻<img src="img/arrow2.png" alt=""></a>
 			</div>
 
-			<div class="trends-list flex" v-if="trendsList.length">
+			<div class="trends-list flex ani animate__delay-1s" data-animation="lightSpeedInRight"v-if="trendsList.length">
 				<div v-for="(item, index) in trendsList" :key="index" :class="{active: index === activeTrend}"
 				     @mouseenter="toggleTrend(index)">
 					<a :href="`news_detail.html?id=${item.id}&cateId=${item.category_id}`">
@@ -126,6 +123,7 @@
 <script src="js/jquery-3.7.1.min.js"></script>
 <script src="js/vue.global.js"></script>
 <script src="js/swiper-bundle.min.js"></script>
+<script src="js/animate.js"></script>
 <script src="js/jzt_common.js"></script>
 <script src="components/nav.js"></script>
 <script src="components/banner.js"></script>

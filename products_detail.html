@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>主营业务</title>
+  <link rel="stylesheet" href="font/Poppins-Bold-embed.css">
+  <link rel="stylesheet" href="css/swiper-bundle.min.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/tab.css">
+  <link rel="stylesheet" href="css/news_detail.css">
+</head>
+
+<body>
+
+  <div id="products-detail-app" v-cloak>
+    <!-- 导航 -->
+    <nav-app></nav-app>
+
+    <!-- banner -->
+    <banner-app cate="66cc542bc92c0d7e5b4d75a7" class="show-text"></banner-app>
+
+    <!-- tab -->
+    <tab-app v-if="tabList.length" :list="tabList" :active="activeTab" @change="changeTab"></tab-app>
+
+    <!-- 文章详情 -->
+    <div class="news-detail">
+      <div class="container">
+        <div class="content">
+          <h2 class="title">{{detail.title}}</h2>
+          <div class="time">发布时间：{{formatTime(detail.create_time)}}</div>
+          <div class="detail" v-html="detail.details"></div>
+          <div class="page flex-align-center flex-space-between">
+            <a :href="up && up.id ? `news_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
+              上一篇：{{up ? up.title : '暂无'}}
+            </a>
+            <a :href="down && down.id ? `news_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
+              下一篇：{{down ? down.title : '暂无'}}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer-app></footer-app>
+  </div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/vue.global.js"></script>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/jzt_common.js"></script>
+  <script src="components/nav.js"></script>
+  <script src="components/banner.js"></script>
+  <script src="components/tab.js"></script>
+  <script src="components/empty.js"></script>
+  <script src="components/footer.js"></script>
+  <script>
+    const tab = getUrlParam('cateId');
+    const id = getUrlParam('id');
+    Vue.createApp({
+      name: 'productsDetailApp',
+      setup() {
+        /* 产品分类 */
+        const tabList = Vue.ref([]);
+        const activeTab = Vue.ref(+getUrlParam('tab') || 0);
+        const changeTab = (index) => {
+          activeTab.value = index;
+        }
+        const getTabList = () => {
+          requestData('category', { page: 1, limit: -1, category_id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
+            res.total && (tabList.value = res.data);
+            const index = tabList.value.findIndex(item => item.id === tab);
+            activeTab.value = index > 0 ? index : 0;
+          });
+        }
+        getTabList();
+        /* 产品分类 */
+
+        /* 产品详情 */
+        const detail = Vue.ref({});
+        const up = Vue.ref({});
+        const down = Vue.ref({});
+        const getDetail = () => {
+          id && requestData('goods', { id, data_type: 'show' }, res => {
+            detail.value = res.info;
+            up.value = res.up;
+            down.value = res.down;
+          });
+        };
+        getDetail();
+        const formatTime = (time) => {
+          return time ? timeStamp2String(time, 'Y.m.d') : '';
+        }
+        /* 产品详情 */
+
+        return {
+          tabList,
+          activeTab,
+          changeTab,
+          detail,
+          up,
+          down,
+          formatTime
+        }
+      }
+    }).component(
+      'NavApp',
+      navApp,
+    ).component(
+      'BannerApp',
+      bannerApp,
+    ).component(
+      'TabApp',
+      tabApp,
+    ).component(
+      'EmptyApp',
+      emptyApp,
+    ).component(
+      'FooterApp',
+      footerApp,
+    ).mount('#products-detail-app');
+  </script>
+</body>
+
+</html>
