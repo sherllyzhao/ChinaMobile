@@ -164,5 +164,6 @@
   }
   .news-detail .container .page a + a {
     padding-left: 1.0417vw;
+    text-align: right;
   }
 }/*# sourceMappingURL=news_detail.css.map */

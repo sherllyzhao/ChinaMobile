@@ -61,6 +61,12 @@
   .honer ul li:first-of-type {
     padding-left: 0;
   }
+  .honer ul li::after {
+    height: 5vw;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+  }
   .honer ul li .value span {
     font-size: 6vw;
   }
@@ -73,6 +79,12 @@
   }
 }
 @media screen and (max-width: 768px) {
+  .honer ul li::after {
+    height: 7vw;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+  }
   .honer ul li .value span {
     font-size: 8vw;
   }

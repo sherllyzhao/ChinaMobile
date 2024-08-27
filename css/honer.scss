@@ -73,6 +73,13 @@
           padding-left: 0;
         }
 
+        &::after {
+          height: 5vw;
+          top: 0;
+          bottom: 0;
+          margin: auto;;
+        }
+
         .value {
           span {
             font-size: 6vw;
@@ -96,6 +103,13 @@
   .honer {
     ul {
       li {
+        &::after {
+          height: 7vw;
+          top: 0;
+          bottom: 0;
+          margin: auto;;
+        }
+
         .value {
           span {
             font-size: 8vw;

@@ -179,6 +179,9 @@ $goods-list-padding: 10vw;
       }
     }
   }
+  .empty-wrap{
+    padding: $goods-list-padding-y * $scale 0;
+  }
 }
 
 @media screen and (max-width: 768px) {
@@ -231,6 +234,9 @@ $goods-list-padding: 10vw;
       }
     }
   }
+  .empty-wrap{
+    padding: $goods-list-padding-y * $scale 0;
+  }
 }
 
 @media screen and (max-width: 600px) {
@@ -281,6 +287,9 @@ $goods-list-padding: 10vw;
         }
       }
     }
+  }
+  .empty-wrap{
+    padding: $goods-list-padding-y * $scale 0;
   }
 }
 

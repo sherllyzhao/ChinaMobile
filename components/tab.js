@@ -14,5 +14,14 @@ const tabApp = {
     changeTab(index) {
       this.$emit('change', index)
     }
+  },
+  watch: {
+    active: {
+      handler(){
+        console.log(this.active)
+      },
+      immediate: true
+    }
+
   }
 }

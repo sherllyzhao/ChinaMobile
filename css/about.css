@@ -352,11 +352,11 @@
     padding: 0 calc(2.03125vw * 2.2);
   }
   #preview .container .right .text h3 {
-    font-size: calc(1.5625vw * 3.2);
+    font-size: calc(1.5625vw * 3.4);
     margin-top: calc(4.583vw * 2.2);
   }
   #preview .container .right .text p {
-    font-size: calc(1.042vw * 3.2);
+    font-size: calc(1.042vw * 3.4);
   }
   /*公司概况*/
   /*企业文化*/
@@ -378,10 +378,10 @@
     width: calc(2.1875vw * 2.2);
   }
   #culture .list .item-wrap .item h4 {
-    font-size: calc(1.146vw * 3.2);
+    font-size: calc(1.146vw * 3.4);
   }
   #culture .list .item-wrap .item .intro {
-    font-size: calc(0.833vw * 3.2);
+    font-size: calc(0.833vw * 3.4);
     margin-top: calc(1.042vw * 2.2);
   }
   /*企业文化*/
@@ -406,7 +406,7 @@
     height: calc(17.8125vw * 2.2);
   }
   #honor .bottom .item-wrap .item .title {
-    font-size: calc(1.042vw * 3.2);
+    font-size: calc(1.042vw * 3.4);
     height: calc(100% - 17.8125vw * 2.2);
   }
   /*企业荣誉*/

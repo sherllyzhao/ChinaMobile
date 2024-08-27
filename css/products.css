@@ -145,6 +145,9 @@
   .goods-list .container .content-wrap {
     display: none;
   }
+  .empty-wrap {
+    padding: 9.1666vw 0;
+  }
 }
 @media screen and (max-width: 768px) {
   .preview {
@@ -190,6 +193,9 @@
   .goods-list .container .cate-wrap .list li + li {
     margin-top: 2.6042vw;
   }
+  .empty-wrap {
+    padding: 9.1666vw 0;
+  }
 }
 @media screen and (max-width: 600px) {
   .preview h2 {
@@ -231,6 +237,9 @@
   }
   .goods-list .container .cate-wrap .list li + li {
     margin-top: 3.9063vw;
+  }
+  .empty-wrap {
+    padding: 13.7499vw 0;
   }
 }
 @media screen and (max-width: 500px) {

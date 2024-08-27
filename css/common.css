@@ -542,6 +542,19 @@ footer .copyright {
   .container {
     width: calc(100% - 6vw);
   }
+  nav .nav-list.show-mobile-nav {
+    padding-top: 12vw;
+  }
+  nav .nav-list.show-mobile-nav li a {
+    font-size: 4vw;
+  }
+  footer .info .right .second div a {
+    font-size: 3vw;
+  }
+  footer .copyright {
+    font-size: 2.4vw;
+    padding: 4vw 8vw;
+  }
 }
 @media screen and (max-width: 500px) {
   .title h3 {
@@ -559,8 +572,11 @@ footer .copyright {
   nav .logo {
     height: 8vw;
   }
-  nav .nav-list li a {
-    font-size: 3vw;
+  nav .nav-list.show-mobile-nav {
+    padding-top: 12vw;
+  }
+  nav .nav-list.show-mobile-nav li a {
+    font-size: 4vw;
   }
   nav .nav-list-button .nav-list-button-line {
     width: 6vw;

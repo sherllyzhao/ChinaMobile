@@ -65,7 +65,7 @@
         const activeTab = Vue.ref(0);
         const changeTab = (index) => {
           activeTab.value = index;
-          window.location.href = `news.html?tab=${index}`;
+          window.location.href = `news.html?cateId=${tabList.value[index].id}`;
         }
         const getTabList = () => {
           requestData('category', { page: 1, limit: -1, category_id: '66cbec657ad53c1c3a7fd70e', sort: 'sortAsc' }, res => {
@@ -101,7 +101,9 @@
           newsDetail,
           up,
           down,
-          formatTime
+          formatTime,
+          tab,
+          id
         }
       },
     }).component(

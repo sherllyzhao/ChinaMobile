@@ -34,10 +34,10 @@
           <div class="time">发布时间：{{formatTime(detail.create_time)}}</div>
           <div class="detail" v-html="detail.details"></div>
           <div class="page flex-align-center flex-space-between">
-            <a :href="up && up.id ? `news_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
+            <a :href="up && up.id ? `products_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
               上一篇：{{up ? up.title : '暂无'}}
             </a>
-            <a :href="down && down.id ? `news_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
+            <a :href="down && down.id ? `products_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
               下一篇：{{down ? down.title : '暂无'}}
             </a>
           </div>
@@ -59,16 +59,17 @@
   <script src="components/empty.js"></script>
   <script src="components/footer.js"></script>
   <script>
-    const tab = getUrlParam('cateId');
-    const id = getUrlParam('id');
     Vue.createApp({
       name: 'productsDetailApp',
       setup() {
+        const tab = getUrlParam('tab');
+        const id = getUrlParam('id');
         /* 产品分类 */
         const tabList = Vue.ref([]);
-        const activeTab = Vue.ref(+getUrlParam('tab') || 0);
+        const activeTab = Vue.ref(+tab || 0);
         const changeTab = (index) => {
           activeTab.value = index;
+          window.location.href = `products.html?tab=${index}`;
         }
         const getTabList = () => {
           requestData('category', { page: 1, limit: -1, category_id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
@@ -86,6 +87,7 @@
         const down = Vue.ref({});
         const getDetail = () => {
           id && requestData('goods', { id, data_type: 'show' }, res => {
+            console.log(res)
             detail.value = res.info;
             up.value = res.up;
             down.value = res.down;
@@ -104,7 +106,9 @@
           detail,
           up,
           down,
-          formatTime
+          formatTime,
+          tab,
+          id
         }
       }
     }).component(

@@ -92,7 +92,7 @@
       setup() {
         /* 产品分类 */
         const tabList = Vue.ref([]);
-        const activeTab = Vue.ref(+getUrlParam('tab') || 0);
+        const activeTab = Vue.ref(+getUrlParam('cateId') || 0);
         const changeTab = (index) => {
           activeTab.value = index;
           selectedGoods.value = {};

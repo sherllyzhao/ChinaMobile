@@ -197,6 +197,7 @@ $page-a-padding: 1.0417vw;
           font-size: $time-font-size * $fontScale;
           & + a {
             padding-left: $page-a-padding;
+            text-align: right;
           }
         }
       }
