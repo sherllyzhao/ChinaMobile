@@ -577,8 +577,9 @@ function statistics() {
 
 statistics();
 
-
-
 (function(){
-	requestData('')
+	requestData('site', null, res => {
+	  console.log('[ res ] >', res)
+		changeWebInfo(res)
+	})
 })();
