@@ -418,7 +418,6 @@ function getUrlParam(key) {
 	return result ? decodeURIComponent(result[2]) : null;
 }
 
-
 // 动态修改网站信息
 function changeWebInfo(siteInfo) {
 	/* 修改网站标题 */
@@ -577,3 +576,9 @@ function statistics() {
 }
 
 statistics();
+
+
+
+(function(){
+	requestData('')
+})();
