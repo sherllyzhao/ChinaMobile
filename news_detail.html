@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport"
@@ -14,6 +15,7 @@
   <link rel="stylesheet" href="css/tab.css">
   <link rel="stylesheet" href="css/news_detail.css">
 </head>
+
 <body>
   <div id="news-detail-app" v-cloak>
     <!-- 导航 -->
@@ -33,10 +35,12 @@
           <div class="time">发布时间：{{formatTime(newsDetail.create_time)}}</div>
           <div class="detail" v-html="newsDetail.details"></div>
           <div class="page flex-align-center flex-space-between">
-            <a :href="up && up.id ? `news_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
+            <a :href="up && up.id ? `news_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'"
+              class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
               上一篇：{{up ? up.title : '暂无'}}
             </a>
-            <a :href="down && down.id ? `news_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
+            <a :href="down && down.id ? `news_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'"
+              class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
               下一篇：{{down ? down.title : '暂无'}}
             </a>
           </div>
@@ -84,14 +88,21 @@
         const up = Vue.ref({});
         const down = Vue.ref({});
         const getNewsDetail = () => {
-          id && requestData('content', { id, data_type: 'show' }, res => {
-            newsDetail.value = res.info;
+          if (!id) return;
+          requestData('content', { id, data_type: 'show' }, res => {
             up.value = res.up;
             down.value = res.down;
           });
+          requestData(`content/${id}`, null, res => {
+            newsDetail.value = res;
+          })
         };
         getNewsDetail();
         const formatTime = (time) => {
+          // 如果time是字符串，则转成时间戳
+          if (typeof time === 'string') {
+            time = new Date(time).getTime();
+          }
           return time ? timeStamp2String(time, 'Y.m.d') : '';
         }
         /* 文章详情 */
@@ -123,4 +134,5 @@
     ).mount('#news-detail-app');
   </script>
 </body>
+
 </html>

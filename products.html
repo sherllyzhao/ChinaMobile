@@ -92,25 +92,6 @@
     Vue.createApp({
       name: 'productsApp',
       setup() {
-        /* 产品分类 */
-        const tabList = Vue.ref([]);
-        const activeTab = Vue.ref(+getUrlParam('cateId') || 0);
-        const changeTab = (index) => {
-          activeTab.value = index;
-          selectedGoods.value = {};
-          getIntroCateBySelectedCate();
-        }
-        const getTabList = () => {
-          requestData('category', { page: 1, limit: -1, category_id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
-            res.total && (tabList.value = res.data);
-            const index = tabList.value.findIndex(item => item.id === tab);
-            activeTab.value = index > 0 ? index : 0;
-            getIntroCateBySelectedCate();
-          });
-        }
-        getTabList();
-        /* 产品分类 */
-
         /* 介绍 */
         // 获取选中分类下的介绍和产品分类
         const intro = Vue.ref({});
@@ -137,9 +118,14 @@
         // 获取介绍详情
         const introDeatil = Vue.ref({});
         const getIntroDetail = () => {
-          console.log('[ intro.value.id ] >', intro.value.id)
           requestData('goods', { page: 1, limit: 1, category_id: intro.value.id, sort: 'sortAsc' }, res => {
-            res.total ? (introDeatil.value = res.data[0]) : (introDeatil.value = {});
+            if(res.total){
+              requestData(`goods/${res.data[0].id}`, null, res2 => {
+                introDeatil.value = res2
+              })
+            }else{
+              introDeatil.value = {};
+            }
           })
         };
         // 获取产品分类
@@ -160,6 +146,13 @@
             }
           })
         }
+        // 获取产品详情
+        const goodsDetail = (goods) => {
+          goods && requestData(`goods/${goods.id}`, null, res => {
+            goods.goods = res;
+            selectedGoods.value = res;
+          })
+        };
         // 获取产品
         const selectedGoods = Vue.ref({});
         const getGoodsList = () => {
@@ -170,7 +163,10 @@
               requestData('goods', { page: 1, limit: -1, category_id: id, sort: 'sortAsc' }, res => {
                 if (res.total) {
                   element.goods = res.data.map((item, index) => {
-                    selectedGoods.value = element.active && index === 0 ? item : selectedGoods.value;
+                    if(element.active && index === 0){
+                      selectedGoods.value = item;
+                      goodsDetail(item);
+                    }
                     return {
                       ...item,
                       active: element.active && index === 0
@@ -187,6 +183,7 @@
         const toggleActive = (goods) => {
           goods.active = !goods.active;
           selectedGoods.value = goods.active ? goods : {};
+          goodsDetail(goods);
           // 获取goodsType里的goods
           const goodsList = goodsType.value.map(item => item.goods).flat();
           // 切换goodsType里的goods的active
@@ -201,6 +198,25 @@
           }
         }
         /* 介绍 */
+
+        /* 产品分类 */
+        const tabList = Vue.ref([]);
+        const activeTab = Vue.ref(+getUrlParam('cateId') || 0);
+        const changeTab = (index) => {
+          activeTab.value = index;
+          selectedGoods.value = {};
+          getIntroCateBySelectedCate();
+        }
+        const getTabList = () => {
+          requestData('category', { page: 1, limit: -1, category_id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
+            res.total && (tabList.value = res.data);
+            const index = tabList.value.findIndex(item => item.id === tab);
+            activeTab.value = index > 0 ? index : 0;
+            getIntroCateBySelectedCate();
+          });
+        }
+        getTabList();
+        /* 产品分类 */
 
         return {
           tabList,
