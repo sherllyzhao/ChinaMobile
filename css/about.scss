@@ -9,28 +9,32 @@
   .left{
     .info{
       margin-top: 2.917vw;
-      padding-right: 1.458vw;
       position: relative;
-      line-height: 1.7;
-      &::after, &::before{
-        position: absolute;
-        content: '';
-        display: block;
-        right: 0;
-        width: 3px;
-        border-radius: 2px;
+      h3{
+        font-weight: 800;
+        font-size: 22px;
+        color: #1E2838;
       }
-      &::after{
-        height: calc(100% - 1.823vw - 1.146vw);
-        background: #F4F6F6;
-        bottom: 0;
-        z-index: 1;
-      }
-      &::before{
-        height: calc((100% - 1.823vw - 1.146vw) / 2);
-        background: #244F94;
-        bottom: calc((100% - 1.823vw - 1.146vw) / 2);
-        z-index: 2;
+      .info-content{
+        margin-top: 1.823vw;
+        max-height: 20.833vw;
+        overflow: auto;
+        line-height: 1.7;
+        padding-right: 1.458vw;
+        /*定义整个滚动条高宽及背景：高宽分别对应横竖滚动条的尺寸*/
+        &::-webkit-scrollbar{
+          width: 3px;
+          background-color: #F4F6F6;
+        }
+        /*定义滚动条轨道：内阴影+圆角*/
+        &::-webkit-scrollbar-track{
+          background-color: #F4F6F6;
+        }
+        /*定义滑块：内阴影+圆角*/
+        &::-webkit-scrollbar-thumb{
+          border-radius: 3px;
+          background-color: #244F94;
+        }
       }
     }
   }
@@ -162,14 +166,10 @@
         .info{
           margin-top: calc(2.917vw * #{$scale});
           padding-bottom: 4vw;
-          &::after, &::before{
-            bottom: 0;
-            left: 0;
-            width: 26.042vw;
-            height: 3px;
-          }
-          &::before{
-            width: calc(26.042vw / 2);
+          .info-content {
+            margin-top: 1.823vw * $scale;
+            max-height: 60vw;
+            padding-right: 1.458vw * $scale;
           }
         }
       }
@@ -279,6 +279,11 @@
       .left{
         .info{
           margin-top: calc(2.917vw * #{$scale});
+          .info-content {
+            margin-top: 5vw;
+            max-height: none;
+            padding-right: 1.458vw * $scale;
+          }
         }
       }
       .right{
@@ -374,6 +379,13 @@
       margin-top: calc(4.0625vw * #{$scale});
     }
     .container {
+      .left{
+        .info{
+          .info-content {
+            margin-top: 8vw;
+          }
+        }
+      }
       .right{
         .img1{
           width: calc(28.125vw * #{$scale});

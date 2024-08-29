@@ -170,6 +170,7 @@
       /* 主营业务 */
       const activeProduct = Vue.ref(0);
       const productsList = Vue.ref([]);
+      const productBg = Vue.ref('');
       const getProductsList = () => {
         requestData('category', {
           data_type: 'list',
@@ -179,19 +180,14 @@
           sort: 'sortAsc'
         }, res => {
           productsList.value = res;
+          productBg.value = productsList.value[0].image_intro;
         })
       };
       getProductsList();
       const toggleProduct = (index) => {
         activeProduct.value = index;
+        productBg.value = productsList.value[index].image_intro;
       }
-      const productBg = Vue.ref('');
-      const getProductBg = () => {
-        requestData('image', {data_type: 'list', page: 1, limit: 1, id: '66c6f416af031c61113a1df5'}, res => {
-          res[0] && (productBg.value = res[0].bg_img);
-        })
-      }
-      getProductBg();
       /* 主营业务 */
 
       /* 公司动态 */

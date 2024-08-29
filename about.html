@@ -34,15 +34,18 @@
 					<h2>企业概况</h2>
 				</hgroup>
 				<img src="./img/img1.png" alt="">
-				<div class="info ani animate__delay-1s" data-animation="heartBeat" v-html="preview.details"></div>
+				<div class="info ani animate__delay-1s" data-animation="heartBeat">
+					<h3>{{preview.title}}</h3>
+					<div class="info-content" v-html="preview.details"></div>
+				</div>
 			</div>
 			<div class="right flex-column flex-align-end ani animate__delay-2s" data-animation="fadeInRight">
 				<img class="img1" v-if="preViewImg[0] && preViewImg[0].bg_img" :src="preViewImg[0].bg_img" alt="">
 				<div class="bottom flex flex-align-start">
 					<img class="img2" v-if="preViewImg[1] && preViewImg[1].bg_img" :src="preViewImg[1].bg_img" alt="">
 					<div class="text">
-						<h3>{{preview.title}}</h3>
-						<p>{{preview.intro}}</p>
+						<h3>{{preview.intro}}</h3>
+						<p>{{preview.en}}</p>
 					</div>
 					<img class="img3" v-if="preViewImg[2] && preViewImg[2].bg_img" :src="preViewImg[2].bg_img" alt="">
 				</div>
