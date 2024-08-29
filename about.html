@@ -6,9 +6,9 @@
 	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>关于我们</title>
-  <meta name="description" content="中国移动 中移园区 中移园区建设">
-  <meta name="keywords" content="中国移动 中移园区 中移园区建设">
-  <link rel="stylesheet" href="css/animate.min.css">
+	<meta name="description" content="中国移动 中移园区 中移园区建设">
+	<meta name="keywords" content="中国移动 中移园区 中移园区建设">
+	<link rel="stylesheet" href="css/animate.min.css">
 	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
 	<link rel="stylesheet" href="css/common.css">
@@ -57,7 +57,8 @@
 				<h2>企业文化</h2>
 			</hgroup>
 			<div class="list flex-align-stretch flex-wrap">
-				<div v-for="(item, index) in culture" :key="item.id" :class="'item-wrap ani ' + `animate__delay-${index + 2}s`" data-animation="flipInY">
+				<div v-for="(item, index) in culture" :key="item.id"
+				     :class="'item-wrap ani ' + `animate__delay-${index + 2}s`" data-animation="flipInY">
 					<div class="item">
 						<div class="flex-align-center flex-space-between">
 							<span class="index">{{(index + 1).toString().padStart(2, '0')}}</span>
@@ -88,7 +89,8 @@
 			</div>
 			<div v-if="honerList.length">
 				<div class="bottom flex-wrap flex-align-stretch">
-					<div v-for="(item, index) in honerList" :class="`item-wrap ani animate__delay-${index + 2}s`" data-animation="flipInY">
+					<div v-for="(item, index) in honerList" :class="`item-wrap ani animate__delay-${index + 2}s`"
+					     data-animation="flipInY">
 						<div class="item">
 							<div class="pic flex-center">
 								<img :src="item.bg_img" alt="">
@@ -171,7 +173,12 @@
       const honerLastPage = Vue.ref(1);
       const honerPage = Vue.ref(1);
       const getHonerList = () => {
-        requestData('text', {category_id: '66c6f7cdd228f8191505da72', page: honerPage.value, limit: 4, sort: 'sortAsc'}, res => {
+        requestData('text', {
+          category_id: '66c6f7cdd228f8191505da72',
+          page: honerPage.value,
+          limit: 4,
+          sort: 'sortAsc'
+        }, res => {
           res.total && (honerLastPage.value = res.last_page);
           res.total && (honerList.value = res.data);
         })
