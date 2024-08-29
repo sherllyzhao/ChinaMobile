@@ -7,9 +7,10 @@
 	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<title>中国移动</title>
-  <meta name="description" content="中国移动 中移园区 中移园区建设">
-  <meta name="keywords" content="中国移动 中移园区 中移园区建设">
-  <link rel="stylesheet" href="css/animate.min.css">
+	<meta name="description" content="中国移动 中移园区 中移园区建设">
+	<meta name="keywords" content="中国移动 中移园区 中移园区建设">
+	<link rel="icon" href="./favicon.ico">
+	<link rel="stylesheet" href="css/animate.min.css">
 	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
 	<link rel="stylesheet" href="css/swiper-bundle.min.css">
 	<link rel="stylesheet" href="css/common.css">
@@ -60,15 +61,17 @@
 			</hgroup>
 
 			<ul class="list flex flex-align-stretch">
-				<li v-for="(item, index) in productsList" :key="index" :class="[{active: index === activeProduct}, 'ani', `animate__delay-${index + 1}s`]" data-animation="flipInY" @mouseenter="toggleProduct(index)">
-            <a :href="`products.html?cateId=${item.id}`">
-              <img class="icon" :src="index === activeProduct ? item.activeIcon : item.normalIcon" alt="">
-              <h4 class="product-title">{{item.title}}</h4>
-              <div class="product-desc one-line-hidden">{{item.intro}}</div>
-              <div class="arrow flex-center">
-                <img src="img/arrow.png" alt="">
-              </div>
-            </a>
+				<li v-for="(item, index) in productsList" :key="index"
+				    :class="[{active: index === activeProduct}, 'ani', `animate__delay-${index + 1}s`]"
+				    data-animation="flipInY" @mouseenter="toggleProduct(index)">
+					<a :href="`products.html?cateId=${item.id}`">
+						<img class="icon" :src="index === activeProduct ? item.activeIcon : item.normalIcon" alt="">
+						<h4 class="product-title">{{item.title}}</h4>
+						<div class="product-desc one-line-hidden">{{item.intro}}</div>
+						<div class="arrow flex-center">
+							<img src="img/arrow.png" alt="">
+						</div>
+					</a>
 				</li>
 			</ul>
 		</div>
@@ -85,7 +88,8 @@
 				<a href="./news.html" class="more flex-align-center">查看全部新闻<img src="img/arrow2.png" alt=""></a>
 			</div>
 
-			<div class="trends-list flex ani animate__delay-1s" data-animation="lightSpeedInRight"v-if="trendsList.length">
+			<div class="trends-list flex ani animate__delay-1s" data-animation="lightSpeedInRight"
+			     v-if="trendsList.length">
 				<div v-for="(item, index) in trendsList" :key="index" :class="{active: index === activeTrend}"
 				     @mouseenter="toggleTrend(index)">
 					<a :href="`news_detail.html?id=${item.id}&cateId=${item.category_id}`">
@@ -93,8 +97,8 @@
 							<div class="tag">公司动态</div>
 							<h3 class="multi-line-hidden">{{item.title}}</h3>
 							<div class="button flex-center" v-if="getTrendTags(item)">
-                {{getTrendTags(item)}}
-              </div>
+								{{getTrendTags(item)}}
+							</div>
 						</div>
 
 						<div class="time flex-space-between flex-align-center">
