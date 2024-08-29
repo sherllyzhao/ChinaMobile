@@ -155,7 +155,7 @@
       /* 企业荣誉 */
       const honerStatistics = Vue.ref([]);
       const getHonerStatistics = () => {
-        requestData('text', {category_id: '66c43e38af45d343df6b0aa8', sort: 'sortAsc'}, res => {
+        requestData('text', {category_id: '66c6f804e42f2230f745a694', sort: 'sortAsc'}, res => {
           res.total && (honerStatistics.value = res.data);
         })
       }
