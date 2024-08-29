@@ -95,6 +95,19 @@
         const pageSize = Vue.ref(8);
         const currentPage = Vue.ref(1);
 
+        /* 文章列表 */
+        const getList = () => {
+          requestData('content', { page: currentPage.value, limit: pageSize.value, category_id: tabList.value[activeTab.value].id }, res => {
+            res.total && (total.value = res.total);
+            res.total && (list.value = res.data);
+          })
+        }
+        // 格式化日期
+        const formatTime = (time) => {
+          return timeStamp2String(time, 'Y.m.d');
+        }
+        /* 文章列表 */
+
         /* 文章分类 */
         const tabList = Vue.ref([]);
         const activeTab = Vue.ref(+getUrlParam('cateId') || 0);
@@ -114,19 +127,6 @@
         }
         getTabList();
         /* 文章分类 */
-
-        /* 文章列表 */
-        const getList = () => {
-          requestData('content', { page: currentPage.value, limit: pageSize.value, category_id: tabList.value[activeTab.value].id }, res => {
-            res.total && (total.value = res.total);
-            res.total && (list.value = res.data);
-          })
-        }
-        // 格式化日期
-        formatTime = (time) => {
-          return timeStamp2String(time, 'Y.m.d');
-        }
-        /* 文章列表 */
 
         return {
           tabList,
