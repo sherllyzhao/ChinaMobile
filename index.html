@@ -54,7 +54,8 @@
 
 	<!-- 主营业务 -->
 	<div class="main-products hidden">
-		<img  v-for="(item, index) in productsList" :key="index" :class="['ani bg', {active: index === activeProduct}]" data-animation="fadeIn" :src="item.image_intro" alt="">
+		<img v-if="productsList.length"  v-for="(item, index) in productsList" :key="index" :class="['bg', {active: index === activeProduct}]" :style="{display: index === activeProduct ? 'block' : 'none'}" :src="item.image_intro" alt="">
+
 		<div class="container">
 			<hgroup class="title white ani" data-animation="bounceInDown">
 				<h3>Main products</h3>
