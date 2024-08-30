@@ -53,7 +53,8 @@
 	</div>
 
 	<!-- 主营业务 -->
-	<div class="main-products hidden" :style="`background: url('${productBg}') no-repeat center/cover`">
+	<div class="main-products hidden">
+		<img  v-for="(item, index) in productsList" :key="index" :class="['ani bg', {active: index === activeProduct}]" data-animation="fadeIn" :src="item.image_intro" alt="">
 		<div class="container">
 			<hgroup class="title white ani" data-animation="bounceInDown">
 				<h3>Main products</h3>
@@ -170,7 +171,6 @@
       /* 主营业务 */
       const activeProduct = Vue.ref(0);
       const productsList = Vue.ref([]);
-      const productBg = Vue.ref('');
       const getProductsList = () => {
         requestData('category', {
           data_type: 'list',
@@ -180,13 +180,11 @@
           sort: 'sortAsc'
         }, res => {
           productsList.value = res;
-          productBg.value = productsList.value[0].image_intro;
         })
       };
       getProductsList();
       const toggleProduct = (index) => {
         activeProduct.value = index;
-        productBg.value = productsList.value[index].image_intro;
       }
       /* 主营业务 */
 
@@ -249,7 +247,6 @@
         activeTrend,
         toggleTrend,
         getActiveTrendBg,
-        productBg
       }
     }
   }).component(

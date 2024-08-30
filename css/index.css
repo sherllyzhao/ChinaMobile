@@ -42,9 +42,26 @@
 /* 主营业务 */
 .main-products {
   height: 46.88vw;
-  background: url("../img/product-bg.png") no-repeat center/cover; }
+  position: relative; }
+.main-products .bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: all 1s ease; }
+.main-products .bg.active {
+  opacity: 1;
+  z-index: 1; }
 .main-products .container {
-  padding: 5.73vw 0 4.06vw 0; }
+  padding: 5.73vw 0 4.06vw 0;
+  position: relative;
+  z-index: 2; }
 .main-products .container .list {
   margin-top: 24.32vw;
   width: 100%;
