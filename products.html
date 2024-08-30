@@ -32,10 +32,10 @@
     <!-- 介绍 -->
     <div class="preview">
       <div class="container">
-        <h2>中移园区 {{introDeatil.title}}</h2>
-        <div class="flex-space-between flex-align-center" v-if="introDeatil.details">
-          <div class="content" v-html="introDeatil.details"></div>
-          <img :src="introDeatil.bg_img" alt="">
+        <h2>中移园区 {{introDetail.title}}</h2>
+        <div class="flex-space-between flex-align-start" v-if="introDetail.details">
+          <div class="content" v-html="introDetail.details"></div>
+          <img :src="introDetail.bg_img" alt="">
         </div>
         <div v-else class="empty-wrap">
           <empty-app></empty-app>
@@ -98,6 +98,8 @@
         const intro = Vue.ref({});
         const goodsTypeParentInfo = Vue.ref({});
         const getIntroCateBySelectedCate = () => {
+          intro.value = {};
+          goodsTypeParentInfo.value = {};
           requestData('category', { page: 1, limit: -1, category_id: tabList.value[activeTab.value].id, sort: 'sortAsc' }, res => {
             if (res.total) {
               intro.value = res.data.find(item => item.title === '介绍');
@@ -112,26 +114,27 @@
             }
             if (goodsTypeParentInfo.value && goodsTypeParentInfo.value.id) {
               // 获取产品分类
-              getgoodsType();
+              getGoodsType();
             }
           })
         }
         // 获取介绍详情
-        const introDeatil = Vue.ref({});
+        const introDetail = Vue.ref({});
         const getIntroDetail = () => {
+          introDetail.value = {};
           requestData('goods', { page: 1, limit: 1, category_id: intro.value.id, sort: 'sortAsc' }, res => {
             if(res.total){
               requestData(`goods/${res.data[0].id}`, null, res2 => {
-                introDeatil.value = res2
+                introDetail.value = res2
               })
             }else{
-              introDeatil.value = {};
+              introDetail.value = {};
             }
           })
         };
         // 获取产品分类
         const goodsType = Vue.ref([]);
-        const getgoodsType = () => {
+        const getGoodsType = () => {
           requestData('category', { page: 1, limit: -1, category_id: goodsTypeParentInfo.value.id, sort: 'sortAsc' }, res => {
             if (res.total) {
               goodsType.value = res.data.map((item, index) => {
@@ -149,6 +152,7 @@
         }
         // 获取产品详情
         const goodsDetail = (goods) => {
+          selectedGoods.value = {};
           goods && requestData(`goods/${goods.id}`, null, res => {
             goods.goods = res;
             selectedGoods.value = res;
@@ -223,7 +227,7 @@
           tabList,
           activeTab,
           changeTab,
-          introDeatil,
+          introDetail,
           goodsType,
           toggleActive,
           selectedGoods

@@ -97,6 +97,8 @@
 
         /* 文章列表 */
         const getList = () => {
+          total.value = 0;
+          list.value = [];
           requestData('content', { page: currentPage.value, limit: pageSize.value, category_id: tabList.value[activeTab.value].id }, res => {
             res.total && (total.value = res.total);
             res.total && (list.value = res.data);

@@ -2,30 +2,24 @@
 /* 关于我们 */
 .about {
   background: #f4f6f6;
-  padding: 3.85vw 0;
-}
+  padding: 3.85vw 0; }
 .about .left img {
   width: 46.86vw;
   height: auto;
-  margin-top: 1.56vw;
-}
+  margin-top: 1.56vw; }
 .about .right {
   width: 32.24vw;
   padding: 4.22vw;
   background-color: #fff;
-  border-top: 0.31vw solid #244f94;
-}
+  border-top: 0.31vw solid #244f94; }
 .about .right .company-title {
-  position: relative;
-}
+  position: relative; }
 .about .right .company-title .company {
   font-weight: 800;
   font-size: 1.67vw;
-  color: #1e2838;
-}
+  color: #1e2838; }
 .about .right .company-title .company-en {
-  margin-top: 0.94vw;
-}
+  margin-top: 0.94vw; }
 .about .right .company-title::after {
   content: "";
   display: block;
@@ -34,158 +28,126 @@
   height: 3px;
   background: #244f94;
   left: 0;
-  top: 5.36vw;
-}
+  top: 5.36vw; }
 .about .right p {
   font-size: 0.73vw;
-  color: #8a8a8a;
-}
+  color: #8a8a8a; }
 .about .right .intro {
   margin-top: 6.46vw;
   line-height: 1.8;
   padding: 0 2px 3.33vw;
-  border-bottom: 1px solid #e0e0e0;
-}
+  border-bottom: 1px solid #e0e0e0; }
 
 /* 关于我们 */
 /* 主营业务 */
 .main-products {
   height: 46.88vw;
-  background: url("../img/product-bg.png") no-repeat center/cover;
-}
+  background: url("../img/product-bg.png") no-repeat center/cover; }
 .main-products .container {
-  padding: 5.73vw 0 4.06vw 0;
-}
+  padding: 5.73vw 0 4.06vw 0; }
 .main-products .container .list {
   margin-top: 24.32vw;
   width: 100%;
-  overflow: hidden;
-}
+  overflow: hidden; }
 .main-products .container .list li {
   background-color: #fff;
   padding: 1.51vw 1.15vw 1.35vw;
   overflow: hidden;
   width: 8.22vw;
-  transition: all 0.5s ease;
-}
+  transition: all 0.5s ease; }
 .main-products .container .list li a {
   display: block;
   width: 100%;
-  height: 100%;
-}
+  height: 100%; }
 .main-products .container .list li img.icon {
   width: 1.25vw;
-  height: 1.25vw;
-}
+  height: 1.25vw; }
 .main-products .container .list li h4.product-title {
   font-size: 0.83vw;
   font-weight: 800;
   color: #1e2838;
-  margin-top: 0.26vw;
-}
+  margin-top: 0.26vw; }
 .main-products .container .list li div.product-desc {
   font-size: 0.63vw;
   font-weight: 500;
   color: #424e60;
   margin-top: 0.68vw;
   display: none;
-  -webkit-line-clamp: 2;
-}
+  -webkit-line-clamp: 2; }
 .main-products .container .list li .arrow {
   width: 1.56vw;
   height: 1.56vw;
   background: #1e2838;
   border-radius: 50%;
   overflow: hidden;
-  margin-top: 1.4vw;
-  transition: all 0.5s ease 0.3s;
-}
+  margin-top: 1.40vw; }
 .main-products .container .list li .arrow img {
   display: block;
   transform-origin: center;
   transform: translateY(-5vw) scaleX(1.2);
   filter: drop-shadow(0 5vw #fff);
   width: 0.52vw;
-  height: 0.52vw;
-  transition: all 0.4s ease;
-}
+  height: 0.52vw; }
 .main-products .container .list li + li {
-  margin-left: 0.52vw;
-}
+  margin-left: 0.52vw; }
 .main-products .container .list li.active {
   background: #244f94;
-  width: 26.04vw;
-}
+  width: 26.04vw; }
 .main-products .container .list li.active img.icon {
-  display: none;
-}
+  display: none; }
 .main-products .container .list li.active h4.product-title {
-  color: #ffffff;
-}
+  color: #ffffff; }
 .main-products .container .list li.active div.product-desc {
   color: #c3daff;
-  display: block;
-}
+  display: block; }
 .main-products .container .list li.active .arrow {
   background: #fff;
-  transform: rotate(-45deg);
-}
+  transform: rotate(-45deg); }
 .main-products .container .list li.active .arrow img {
-  filter: drop-shadow(0 5vw #244F94);
-}
+  filter: drop-shadow(0 5vw #244F94); }
 
 /* 主营业务 */
 /*公司动态*/
 .trends {
   padding: 5.47vw 0;
-  background: #F4F6F6;
-}
+  background: #F4F6F6; }
 .trends .more {
   font-size: 0.83vw;
-  color: #1E2838;
-}
+  color: #1E2838; }
 .trends .more img {
   width: 0.26vw;
   margin-left: 0.47vw;
-  transform: translateY(1px);
-}
+  transform: translateY(1px); }
 .trends .more:hover {
-  color: #244F94;
-}
+  color: #244F94; }
 .trends .trends-list {
   margin-top: 3.07vw;
-  width: 88vw;
+  width: calc(100vw - 24vw / 2);
   overflow: auto;
-  padding-bottom: 2.604vw;
-}
+  padding-bottom: 2.604vw; }
 .trends .trends-list > div {
   width: 22.1875vw;
   height: 28.542vw;
-  background: #FFFFFF no-repeat center/cover;
+  background: #FFFFFF no-repeat center / cover;
   padding: 2.865vw 2.448vw;
   flex-shrink: 0;
-  transition: all 0.5s ease;
-}
+  transition: all 0.5s ease; }
 .trends .trends-list > div a {
   display: block;
-  height: 100%;
-}
+  height: 100%; }
 .trends .trends-list > div a .content {
   height: calc(100% - 7.604vw);
-  border-bottom: 1px solid #E0E0E0;
-}
+  border-bottom: 1px solid #E0E0E0; }
 .trends .trends-list > div a .content .tag {
   font-weight: bold;
   font-size: 0.94vw;
-  color: #8A8A8A;
-}
+  color: #8A8A8A; }
 .trends .trends-list > div a .content h3 {
   margin-top: 1.042vw;
   font-weight: 800;
   font-size: 1.25vw;
   color: #1E2838;
-  -webkit-line-clamp: 3;
-}
+  -webkit-line-clamp: 3; }
 .trends .trends-list > div a .content .button {
   display: inline-block;
   padding: 0.521vw 0.833vw;
@@ -195,246 +157,185 @@
   margin-top: 1.72vw;
   font-weight: bold;
   font-size: 0.625vw;
-  color: #1E2838;
-}
+  color: #1E2838; }
 .trends .trends-list > div a .time {
-  margin-top: 2.34vw;
-}
+  margin-top: 2.34vw; }
 .trends .trends-list > div a .time .date {
   font-family: Poppins-Bold;
   font-size: 2.917vw;
-  color: #244F94;
-}
+  color: #244F94; }
 .trends .trends-list > div a .time .year-month {
   font-family: Poppins-Bold;
   font-size: 0.833vw;
-  color: #1E2838;
-}
+  color: #1E2838; }
 .trends .trends-list > div a .time .year-month + img {
   display: block;
-  margin-top: 1.146vw;
-}
+  margin-top: 1.146vw; }
 .trends .trends-list > div + div {
-  margin-left: 2.083vw;
-}
+  margin-left: 2.083vw; }
 .trends .trends-list > div.active {
-  background-color: #005A99;
-}
+  background-color: #005A99; }
 .trends .trends-list > div.active a .content .tag, .trends .trends-list > div.active a .content h3, .trends .trends-list > div.active a .content .button {
-  color: #fff;
-}
+  color: #fff; }
 .trends .trends-list > div.active a .content .button {
   border-color: #E0E0E0;
-  background: rgba(255, 255, 255, 0.15);
-}
+  background: rgba(255, 255, 255, 0.15); }
 .trends .trends-list > div.active a .time .date, .trends .trends-list > div.active a .time .year-month {
-  color: #fff;
-}
+  color: #fff; }
 .trends .empty {
-  margin-top: 2.083vw;
-}
+  margin-top: 2.083vw; }
 
 /*公司动态*/
 @media screen and (max-width: 992px) {
   .about {
-    padding: 8vw 0;
-  }
+    padding: 8vw 0; }
   .about .container {
-    display: block;
-  }
+    display: block; }
   .about .container .left img {
     width: 100%;
-    margin-top: 6vw;
-  }
+    margin-top: 6vw; }
   .about .container .right {
     width: 100%;
-    padding: 6vw;
-  }
+    padding: 6vw; }
   .about .container .right .company-title .company {
-    font-size: 3.125vw;
-  }
+    font-size: 3.125vw; }
   .about .container .right .company-title .company-en {
-    font-size: 2.083vw;
-  }
+    font-size: 2.083vw; }
   .about .container .right .company-title::after {
-    top: 10vw;
-  }
+    top: 10vw; }
   .about .container .right .intro {
     margin-top: 10vw;
-    padding-bottom: 10vw;
-  }
+    padding-bottom: 10vw; }
+
   .main-products {
     height: auto;
-    padding: 8vw 0;
-  }
+    padding: 8vw 0; }
   .main-products .container .list {
     flex-wrap: wrap;
     margin-top: 10vw;
-    padding: 0 4vw;
-  }
+    padding: 0 4vw; }
   .main-products .container .list li {
     width: calc(50% - 1vw);
     height: auto;
     margin-bottom: 2vw;
     margin-left: 0;
     padding: 4vw;
-    position: relative;
-  }
+    position: relative; }
   .main-products .container .list li img.icon {
     width: 2vw;
-    height: 2vw;
-  }
+    height: 2vw; }
   .main-products .container .list li h4.product-title {
     font-size: 2vw;
-    margin-top: 2vw;
-  }
+    margin-top: 2vw; }
   .main-products .container .list li .arrow {
     position: absolute;
     right: 4vw;
     bottom: 5vw;
     width: 4vw;
-    height: 4vw;
-  }
+    height: 4vw; }
   .main-products .container .list li .arrow img {
     width: 2vw;
     height: auto;
-    transform: translateY(-5vw) scaleX(1);
-  }
+    transform: translateY(-5vw) scaleX(1); }
   .main-products .container .list li + li {
-    margin-left: 0;
-  }
+    margin-left: 0; }
   .main-products .container .list li:nth-of-type(2n) {
-    margin-left: 2vw;
-  }
+    margin-left: 2vw; }
   .main-products .container .list li.active {
     width: calc(50% - 1vw);
-    padding: 4vw;
-  }
+    padding: 4vw; }
   .main-products .container .list li.active img.icon {
-    display: inline-block;
-  }
+    display: inline-block; }
+
   .trends {
-    padding: 5vw 0;
-  }
+    padding: 5vw 0; }
   .trends .trends-list {
-    margin-top: 6vw;
-  }
+    margin-top: 6vw; }
   .trends .trends-list > div {
     width: 40vw;
     height: 60vw;
-    padding: 6vw 4vw 4vw;
-  }
+    padding: 6vw 4vw 4vw; }
   .trends .trends-list > div a .content .tag {
-    font-size: 1.8vw;
-  }
+    font-size: 1.8vw; }
   .trends .trends-list > div a .content h3 {
     font-size: 2.2vw;
-    margin-top: 2vw;
-  }
+    margin-top: 2vw; }
   .trends .trends-list > div a .content .button {
     margin-top: 6vw;
     font-size: 1.4vw;
     padding: 1vw 2vw;
-    border-radius: 6vw;
-  }
+    border-radius: 6vw; }
   .trends .trends-list > div a .time .date {
-    font-size: 4vw;
-  }
+    font-size: 4vw; }
   .trends .trends-list > div a .time .year-month {
-    font-size: 2.5vw;
-  }
+    font-size: 2.5vw; }
   .trends .more {
-    font-size: 1.8vw;
-  }
+    font-size: 1.8vw; }
   .trends .more img {
     width: 0.8vw;
-    margin-left: 1vw;
-  }
-}
+    margin-left: 1vw; } }
 @media screen and (max-width: 768px) {
   .about .container .right .company-title .company {
-    font-size: 4.6vw;
-  }
+    font-size: 4.6vw; }
   .about .container .right .company-title .company-en {
-    font-size: 2.5vw;
-  }
+    font-size: 2.5vw; }
   .about .container .right .company-title::after {
-    top: 20vw;
-  }
+    top: 20vw; }
   .about .container .right .intro {
-    margin-top: 14vw;
-  }
+    margin-top: 14vw; }
+
   .main-products .container .list li img.icon {
     width: 4vw;
-    height: 4vw;
-  }
+    height: 4vw; }
   .main-products .container .list li h4.product-title {
-    font-size: 3vw;
-  }
+    font-size: 3vw; }
+
   .trends {
-    padding: 8vw 0;
-  }
+    padding: 8vw 0; }
   .trends .trends-list {
-    margin-top: 8vw;
-  }
+    margin-top: 8vw; }
   .trends .trends-list > div {
     width: 50vw;
-    padding: 6vw 4vw 8vw;
-  }
+    padding: 6vw 4vw 8vw; }
   .trends .trends-list > div a .content .tag {
-    font-size: 2.5vw;
-  }
+    font-size: 2.5vw; }
   .trends .trends-list > div a .content h3 {
-    font-size: 3.5vw;
-  }
+    font-size: 3.5vw; }
   .trends .trends-list > div a .content .button {
-    font-size: 2.5vw;
-  }
+    font-size: 2.5vw; }
   .trends .more {
-    font-size: 2.5vw;
-  }
+    font-size: 2.5vw; }
   .trends .more img {
     width: 1.2vw;
-    margin-left: 1vw;
-  }
-}
+    margin-left: 1vw; } }
 @media screen and (max-width: 500px) {
   .about .container .right .company-title .company {
-    font-size: 5vw;
-  }
+    font-size: 5vw; }
   .about .container .right .company-title .company-en {
-    font-size: 3vw;
-  }
+    font-size: 3vw; }
+
   .trends {
-    padding: 8vw 0;
-  }
+    padding: 8vw 0; }
   .trends .trends-list > div {
     height: 300px;
     width: 240px;
-    padding-bottom: 60px;
-  }
+    padding-bottom: 60px; }
   .trends .trends-list > div a .content .tag {
-    font-size: 12px;
-  }
+    font-size: 12px; }
   .trends .trends-list > div a .content h3 {
     font-size: 16px;
     margin-top: 20px;
-    line-height: 1.5;
-  }
+    line-height: 1.5; }
   .trends .trends-list > div a .content .button {
     font-size: 12px;
-    padding: 8px 16px;
-  }
+    padding: 8px 16px; }
   .trends .trends-list > div a .time {
-    margin-top: 20px;
-  }
+    margin-top: 20px; }
   .trends .trends-list > div a .time .date {
-    font-size: 20px;
-  }
+    font-size: 20px; }
   .trends .trends-list > div a .time .year-month {
-    font-size: 16px;
-  }
+    font-size: 16px; }
   .trends .more {
-    font-size: 12px;
-  }
-}/*# sourceMappingURL=index.css.map */
+    font-size: 12px; } }
+
+/*# sourceMappingURL=index.css.map */
