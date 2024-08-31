@@ -32,6 +32,7 @@ $page-top: 0.5208vw;
       background: #ffffff;
       transition: all 0.3s ease-in-out;
       display: block;
+      height: calc(100% - #{$list-item-margin-bottom});
       .cover-img {
         height: $cover-img-height;
         img {
@@ -116,6 +117,7 @@ $page-top: 0.5208vw;
       margin-top: $list-margin-top * $scale;
       .list-item {
         margin-bottom: $list-item-margin-bottom * $scale;
+        height: calc(100% - #{$list-item-margin-bottom * $scale});
         .cover-img {
           height: $cover-img-height * $scale;
         }
@@ -163,6 +165,7 @@ $page-top: 0.5208vw;
       margin-top: $list-margin-top * $scale;
       .list-item {
         margin-bottom: $list-item-margin-bottom * $scale;
+        height: calc(100% - #{$list-item-margin-bottom * $scale});
         .cover-img {
           height: $cover-img-height * $scale;
         }

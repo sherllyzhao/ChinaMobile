@@ -54,6 +54,8 @@ $page-a-padding: 1.0417vw;
         & + a {
           padding-left: $page-a-padding;
           padding-right: 0;
+          display: flex;
+          justify-content: end;
         }
       }
     }

@@ -112,7 +112,8 @@
 
         /* 文章分类 */
         const tabList = Vue.ref([]);
-        const activeTab = Vue.ref(+getUrlParam('cateId') || 0);
+        const tab = Vue.ref(getUrlParam('cateId'));
+        const activeTab = Vue.ref(0);
         const changeTab = (index) => {
           activeTab.value = index;
           currentPage.value = 1;
@@ -122,7 +123,11 @@
           requestData('category', { page: 1, limit: -1, category_id: '66cbec657ad53c1c3a7fd70e', sort: 'sortAsc' }, res => {
             if(res.total){
               tabList.value = res.data
-              activeTab.value = tabList.value.findIndex(item => item.id === tabList.value[activeTab.value].id) > 0 ? tabList.value[activeTab.value].id : 0;
+              if (tab.value) {
+                activeTab.value = tabList.value.findIndex(item => item.id === tab.value)
+              }else{
+                activeTab.value = tabList.value.findIndex(item => item.id === tabList.value[activeTab.value].id) > 0 ? tabList.value[activeTab.value].id : 0;
+              }
             }
             getList();
           });
