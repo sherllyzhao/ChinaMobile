@@ -5,11 +5,15 @@ $tab-item-min-width: 12.5vw;
 $tab-item-img-width: 0.8854vw;
 $tab-item-img-margin-right: 0.625vw;
 $tab-item-font-size: 0.94vw;
+$tap-wrap-top: 4.635vw;
 
 .tab-wrap {
   width: 100%;
   height: $tab-wrap-height;
   background: #ffffff;
+  position: sticky;
+  top: $tap-wrap-top;
+  z-index: 9;
   .container{
     height: 100%;
     overflow: auto;
@@ -43,9 +47,10 @@ $tab-item-font-size: 0.94vw;
 }
 
 @media screen and (max-width: 992px) {
-  $scale: 2;
+  $scale: 1.6;
   .tab-wrap{
     height: $tab-wrap-height * $scale;
+    top: 10vw;
     .container{
       .tab-item{
         min-width: $tab-item-min-width * $scale;
@@ -68,6 +73,7 @@ $tab-item-font-size: 0.94vw;
   $fontScale: 2.2;
   .tab-wrap{
     height: $tab-wrap-height * $scale;
+    top: 9.8vw;
     .container{
       .tab-item{
         min-width: $tab-item-min-width * $scale;
@@ -86,7 +92,7 @@ $tab-item-font-size: 0.94vw;
 }
 
 @media screen and (max-width: 600px) {
-  $scale: 2.6;
+  $scale: 2.2;
   $fontScale: 3;
   .tab-wrap{
     height: $tab-wrap-height * $scale;
@@ -108,10 +114,11 @@ $tab-item-font-size: 0.94vw;
 }
 
 @media screen and (max-width: 500px) {
-  $scale: 4;
-  $fontScale: 4.5;
+  $scale: 3.6;
+  $fontScale: 4;
   .tab-wrap{
     height: $tab-wrap-height * $scale;
+    top: 13vw;
     .container{
       .tab-item{
         min-width: 0;
@@ -122,7 +129,7 @@ $tab-item-font-size: 0.94vw;
         }
         span{
           transform: translateY(-0.1em);
-          font-size: $tab-item-font-size * $scale;
+          font-size: $tab-item-font-size * $fontScale;
         }
       }
     }

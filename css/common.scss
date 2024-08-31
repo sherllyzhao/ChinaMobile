@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+body{
+  height: 100vh;
+  overflow: auto;
+}
+
 li {
   list-style: none;
 }
@@ -187,7 +192,7 @@ nav {
   width: 100%;
   z-index: 9999999;
   background-color: transparent;
-  transition: background 1s ease;
+  transition: all 1s ease;
   @extend .flex-space-between;
   @extend .flex-align-stretch;
 
@@ -210,6 +215,7 @@ nav {
         color: #fff;
         display: block;
         height: 100%;
+        line-height: 3;
       }
 
       &.active {
@@ -237,6 +243,8 @@ nav {
   &.bg-blue {
     // #265297到#3A72B1的渐变
     background: linear-gradient(to bottom, #265297, #3A72B1);
+    padding-top: 1vw;
+    padding-bottom: 1vw;
   }
 }
 
@@ -344,11 +352,17 @@ footer {
       }
 
       .second {
-        margin-top: 1vw;
+        margin-top: 1.2vw;
+        div{
+          margin-top: 0.8vw;
+          &:first-child{
+            margin-top: 0;
+          }
 
-        a {
-          font-size: 0.729vw;
-          color: #979A9F;
+          a {
+            font-size: 0.729vw;
+            color: #979A9F;
+          }
         }
       }
     }
@@ -415,7 +429,10 @@ footer {
   }
 
   nav {
-    padding: 4vw 3vw;
+    padding: 3vw;
+    &.bg-blue{
+      padding: 3vw;
+    }
 
     &.blue, .blue {
       background: #265297;
