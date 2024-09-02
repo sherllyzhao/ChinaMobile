@@ -32,7 +32,7 @@
     <!-- 介绍 -->
     <div class="preview">
       <div class="container">
-        <h2>中移园区 {{introDetail.title}}</h2>
+        <h2>{{tabTitle}} {{introDetail.title}}</h2>
         <div class="flex-space-between flex-align-start" v-if="introDetail.details">
           <div class="content" v-html="introDetail.details"></div>
           <img :src="introDetail.bg_img" alt="">
@@ -221,6 +221,14 @@
           });
         }
         getTabList();
+        // 获取分类的公共标题
+        const tabTitle = Vue.ref('');
+        const getTabTitle = () => {
+          requestData('category', { page: 1, limit: -1, id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
+            res.total && (tabTitle.value = res.data[0].intro);
+          });
+        }
+        getTabTitle();
         /* 产品分类 */
 
         return {
@@ -230,7 +238,8 @@
           introDetail,
           goodsType,
           toggleActive,
-          selectedGoods
+          selectedGoods,
+          tabTitle
         }
       }
     }).component(

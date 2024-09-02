@@ -10,7 +10,7 @@ const contactApp = {
 
 			<div class="flex-align-stretch map ani animate__delay-1s" data-animation="fadeInUp">
 				<div id="container"></div>
-				<div class="info" :style="bgStyle">
+				<div class="info flex-column flex-space-around" :style="bgStyle">
 					<div v-for="(item, index) in addressInfo" :key="index" class="info-item">
 						<div class="info-title flex-align-center">
 							<img :src="item.bg_img" alt="">
