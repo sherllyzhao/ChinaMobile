@@ -61,7 +61,7 @@
 				<h2>企业文化</h2>
 			</hgroup>
 			<div class="list flex-align-stretch flex-wrap">
-				<div v-for="(item, index) in culture" :key="item.id"
+				<a :href="`./culture.html?id=${item.id}`" v-for="(item, index) in culture" :key="item.id"
 				     :class="'item-wrap ani ' + `animate__delay-${index + 2}s`" data-animation="flipInY">
 					<div class="item">
 						<div class="flex-align-center flex-space-between">
@@ -71,7 +71,7 @@
 						<h4>{{item.title}}</h4>
 						<p class="intro">{{item.intro}}</p>
 					</div>
-				</div>
+				</a>
 			</div>
 		</div>
 	</div>

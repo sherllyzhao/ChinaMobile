@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport"
+	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>企业文化-详情</title>
+	<meta name="description" content="中国移动 中移园区 中移园区建设">
+	<meta name="keywords" content="中国移动 中移园区 中移园区建设">
+	<link rel="icon" href="favicon.ico">
+	<link rel="stylesheet" href="font/Poppins-Bold-embed.css">
+	<link rel="stylesheet" href="css/swiper-bundle.min.css">
+	<link rel="stylesheet" href="css/common.css">
+	<link rel="stylesheet" href="css/tab.css">
+	<link rel="stylesheet" href="css/news_detail.css">
+</head>
+
+<body>
+<div id="news-detail-app" v-cloak>
+	<!-- 导航 -->
+	<nav-app></nav-app>
+
+	<!-- banner -->
+	<banner-app cate="66dfa6c69e00a10612066502" class="show-text"></banner-app>
+
+	<!-- 文章详情 -->
+	<div class="news-detail">
+		<div class="container">
+			<div class="content">
+				<h2 class="title">{{newsDetail.title}}</h2>
+				<div class="detail" v-html="newsDetail.details"></div>
+				<div class="page flex-align-center flex-space-between">
+					<a :href="up && up.id ? `news_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'"
+					   class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
+						上一篇：{{up ? up.title : '暂无'}}
+					</a>
+					<a :href="down && down.id ? `news_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'"
+					   class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
+						下一篇：{{down ? down.title : '暂无'}}
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 底部 -->
+	<footer-app></footer-app>
+</div>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+<script src="js/vue.global.js"></script>
+<script src="js/swiper-bundle.min.js"></script>
+<script src="js/jzt_common.js"></script>
+<script src="components/nav.js"></script>
+<script src="components/banner.js"></script>
+<script src="components/tab.js"></script>
+<script src="components/footer.js"></script>
+<script>
+  const tab = getUrlParam('cateId');
+  const id = getUrlParam('id');
+  Vue.createApp({
+    name: 'newsDetailApp',
+    setup() {
+      /* 文章详情 */
+      const newsDetail = Vue.ref({});
+      const up = Vue.ref({});
+      const down = Vue.ref({});
+      const getNewsDetail = () => {
+        if (!id) return;
+        requestData('text', { id, data_type: 'show' }, res => {
+          newsDetail.value = res.info;
+          up.value = res.up;
+          down.value = res.down;
+        });
+      };
+      getNewsDetail();
+      /* 文章详情 */
+
+      return {
+        newsDetail,
+        up,
+        down,
+        tab,
+        id
+      }
+    },
+  }).component(
+      'NavApp',
+      navApp,
+  ).component(
+      'BannerApp',
+      bannerApp,
+  ).component(
+      'TabApp',
+      tabApp,
+  ).component(
+      'FooterApp',
+      footerApp,
+  ).mount('#news-detail-app');
+</script>
+</body>
+
+</html>
