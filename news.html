@@ -94,6 +94,7 @@
         const total = Vue.ref(0);
         const pageSize = Vue.ref(8);
         const currentPage = Vue.ref(1);
+        const activeTab = Vue.ref(0);
 
         /* 文章列表 */
         const getList = () => {
@@ -113,7 +114,6 @@
         /* 文章分类 */
         const tabList = Vue.ref([]);
         const tab = Vue.ref(getUrlParam('cateId'));
-        const activeTab = Vue.ref(0);
         const changeTab = (index) => {
           activeTab.value = index;
           currentPage.value = 1;
