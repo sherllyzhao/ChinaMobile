@@ -39,7 +39,7 @@
         </hgroup>
 
         <div class="list">
-          <div v-if="list.length">
+          <div v-if="list.length && tabList.length">
             <el-row v-if="list.length" :gutter="27">
               <el-col :lg="6" :md="12" :sm="12" :xs="24" v-for="(item, index) in list" :key="index">
                 <a :href="`news_detail.html?id=${item.id}&cateId=${tabList[activeTab].id}`" class="list-item">
@@ -95,12 +95,13 @@
         const pageSize = Vue.ref(8);
         const currentPage = Vue.ref(1);
         const activeTab = Vue.ref(0);
+        const tabList = Vue.ref([]);
 
         /* 文章列表 */
         const getList = () => {
           total.value = 0;
           list.value = [];
-          requestData('content', { page: currentPage.value, limit: pageSize.value, category_id: tabList.value[activeTab.value].id }, res => {
+          requestData('content', { page: currentPage.value, limit: pageSize.value, category_id: tabList.value && tabList.value[activeTab.value] ? tabList.value[activeTab.value].id : '' }, res => {
             res.total && (total.value = res.total);
             res.total && (list.value = res.data);
           })
@@ -112,8 +113,7 @@
         /* 文章列表 */
 
         /* 文章分类 */
-        const tabList = Vue.ref([]);
-        const tab = Vue.ref(getUrlParam('cateId'));
+        const tab = Vue.ref(getUrlParam('cateId') || '');
         const changeTab = (index) => {
           activeTab.value = index;
           currentPage.value = 1;
