@@ -69,6 +69,10 @@
 .goods-list .container .content-wrap .content {
   margin-top: 1.7188vw;
   line-height: 2; }
+.goods-list .container .content-wrap .content video {
+  width: calc(50% - 20px + 20px / 2);
+  height: auto;
+  margin-bottom: 20px; }
 .goods-list .container .content-wrap .content video + video {
   margin-left: 20px; }
 
@@ -102,7 +106,7 @@
   left: 50%;
   transform: translate(-50%, -50%); }
 
-@media screen and (max-width: 992px) {
+@media screen and (max-width: 1024px) {
   .preview {
     padding: 10vw 0; }
   .preview h2 {
@@ -121,7 +125,7 @@
 
   .goods-list .container {
     display: block;
-    padding: padding 0; }
+    padding: 60px 0 0; }
   .goods-list .container .cate-wrap {
     padding-right: 5.2084vw; }
   .goods-list .container .cate-wrap .cate {

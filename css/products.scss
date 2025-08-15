@@ -113,8 +113,13 @@ $goods-list-padding: 10vw;
       .content{
         margin-top: $content-wrap-content-margin-top;
         line-height: 2;
-        video + video{
-          margin-left: 20px;
+        video {
+          width: calc(50% - 20px + 20px / 2);
+          height: auto;
+          margin-bottom: 20px;
+          & + video {
+            margin-left: 20px;
+          }
         }
       }
     }
@@ -154,7 +159,7 @@ $goods-list-padding: 10vw;
   }
 }
 
-@media screen and (max-width: 992px) {
+@media screen and (max-width: 1024px) {
   $scale: 2;
   .preview{
     padding: $goods-list-container-padding * $scale 0;
@@ -180,7 +185,7 @@ $goods-list-padding: 10vw;
   .goods-list{
     .container{
       display: block;
-      padding: padding 0;
+      padding: 60px 0 0;
       .cate-wrap{
         padding-right: $goods-cate-padding-right * $scale;
         .cate{

@@ -33,7 +33,7 @@
       <div class="container">
         <div class="content">
           <h2 class="title">{{newsDetail.title}}</h2>
-          <div class="time">发布时间：{{formatTime(newsDetail.create_time)}}</div>
+          <div class="time">发布时间：{{newsDetail.create_time}}</div>
           <div class="detail" v-html="newsDetail.details"></div>
           <div class="page flex-align-center flex-space-between">
             <a :href="up && up.id ? `news_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'"
