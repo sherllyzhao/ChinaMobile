@@ -88,7 +88,7 @@ function ajaxData(api, data, async, waitCallBack, resultCallBack) {
 	if (!requestList.includes(api)) {
 		requestList.push(api)
 		$.ajax({
-			url: baseUrl + api + '.json', async,
+			url: baseUrl + api + '.json?v=' + new Date().getTime(), async, dataType: 'json',
 			success: function (result) {
 				try {
 					if (data && data.method == 'session') window.sessionStorage.setItem(api, JSON.stringify(result))
@@ -180,7 +180,7 @@ function filterDataList(api, condition, data) {
 	// 指定数据处理
 	var topList = newData.filter(item => item.is_top == 1)
 	topList = dataSort(sort, topList)
-	var dataList = newData.filter(item => item.is_top == 0)
+	var dataList = newData.filter(item => item.is_top != 1)
 	dataList = dataSort(sort, dataList)
 	if (topList.length || dataList.length) newData = topList.concat(dataList)
 	else newData = dataSort(sort, newData)
@@ -198,7 +198,11 @@ function filterDataList(api, condition, data) {
 	if (category_id && (list_type == 'all' || list_type == 'children')) {
 		var cateList = [], cateList_ = [];
 
-		cateList = filterDataList('category', { column_id, sort: sort, limit: -1, data_type: 'list' }, cateJson)
+		var type_category = condition.type || api
+		if (api == 'category' || type == 'navigation') type_category = type
+		if (api == 'navigation') type_category = 'navigation'
+
+		cateList = filterDataList('category', { type: type_category, column_id, sort: sort, limit: -1, data_type: 'list' }, cateJson)
 		// if(api === 'navigation') console.log(cateList, 'cateList')
 		cateList_ = cateList.filter(item => {
 			return item.id == category_id
@@ -241,10 +245,12 @@ function filterDataList(api, condition, data) {
 			return tree
 		}
 	}
-	// if (type) {
-	// 	newData = newData.filter(item => item.type == type)
-	// }
+	if (type) {
+		newData = newData.filter(item => item.type == type)
+	}
 	if (search_name) {
+		// 将newData中 title转为字符串
+		newData.forEach(item => { item.title = item.title.toString() })
 		if (search_to_lowerCase) {
 			search_name = search_name.toLowerCase();
 			if (search_in_intro_detail) {
@@ -418,6 +424,7 @@ function getUrlParam(key) {
 	return result ? decodeURIComponent(result[2]) : null;
 }
 
+
 // 动态修改网站信息
 function changeWebInfo(siteInfo) {
 	/* 修改网站标题 */
@@ -556,11 +563,11 @@ function Base64() {
 function statistics() {
 	var url = window.location.hostname;
 	let getP = { 'url': url }
-	$.get('https://api.ipify.org?format=json')
+	$.get('https://baota.baina666.com/api/ip/ip')
 		.done(function (res) {
 			// 请求成功时的处理逻辑
-			if (res && res.ip) {
-				getP.ip = res.ip
+			if (res.code == 1 && res.data) {
+				getP.ip = res.data
 			}
 			jQuery.post('https://jzt2.china9.cn/api/statistics/submit', getP, function (e) {
 
@@ -576,9 +583,3 @@ function statistics() {
 }
 
 statistics();
-
-(function(){
-	requestData('site', null, res => {
-		changeWebInfo(res)
-	})
-})();
