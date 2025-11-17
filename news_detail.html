@@ -96,6 +96,25 @@
           });
           requestData(`content/${id}`, null, res => {
             newsDetail.value = res;
+            if(newsDetail.value.details.includes('<video')){
+              newsDetail.value.details = newsDetail.value.details.replace(/\s*controls(?:="[^"]*")?/g, '');
+              // 添加播放按钮到视频内容中
+              newsDetail.value.details = newsDetail.value.details.replace(/<video([^>]*)>/g, '<div class="video-wrapper"><video$1></video><div class="video-play-btn"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.8)"/><polygon points="24,18 24,42 42,30" fill="#333"/></svg></div></div>');
+
+              setTimeout(() => {
+                $('.detail .video-play-btn').click((e) => {
+                  e.preventDefault();
+                  $('.video-preview').show();
+                  $('.video-preview video').attr('src', $(e.target).closest('.video-wrapper').find('video').attr('src'));
+                  $('.video-preview video')[0].play();
+                })
+                $('.video-preview .close').click(() => {
+                  $('.video-preview').hide();
+                  $('.video-preview video')[0].pause();
+                  $('.video-preview video').attr('src', '');
+                })
+              }, 500)
+            }
           })
         };
         getNewsDetail();

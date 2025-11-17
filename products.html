@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport"
-        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>主营业务</title>
   <meta name="description" content="中国移动 中移园区 中移园区建设">
@@ -20,280 +19,290 @@
 </head>
 
 <body>
-<div id="products-app" v-cloak>
-  <!-- 导航 -->
-  <nav-app></nav-app>
+  <div id="products-app" v-cloak>
+    <!-- 导航 -->
+    <nav-app></nav-app>
 
-  <!-- banner -->
-  <banner-app cate="66cc542bc92c0d7e5b4d75a7" class="show-text"></banner-app>
+    <!-- banner -->
+    <banner-app cate="66cc542bc92c0d7e5b4d75a7" class="show-text"></banner-app>
 
-  <!-- tab -->
-  <tab-app v-if="tabList.length" :list="tabList" :active="activeTab" @change="changeTab"></tab-app>
+    <!-- tab -->
+    <tab-app v-if="tabList.length" :list="tabList" :active="activeTab" @change="changeTab"></tab-app>
 
-  <!-- 介绍 -->
-  <div class="preview">
-    <div class="container">
-      <h2>{{tabTitle}} {{introDetail.title}}</h2>
-      <div class="flex-space-between flex-align-start" v-if="introDetail.details">
-        <div class="content" v-html="introDetail.details"></div>
-        <img :src="introDetail.bg_img" alt="">
+    <!-- 介绍 -->
+    <div class="preview">
+      <div class="container">
+        <h2>{{tabTitle}} {{introDetail.title}}</h2>
+        <div class="flex-space-between flex-align-start" v-if="introDetail.details">
+          <div class="content" v-html="introDetail.details"></div>
+          <img :src="introDetail.bg_img" alt="">
+        </div>
+        <div v-else class="empty-wrap">
+          <empty-app></empty-app>
+        </div>
+      </div>
+    </div>
+
+    <!-- 产品列表 -->
+    <div class="goods-list">
+      <div class="container flex-space-between" v-if="goodsType.length">
+        <div class="cate-wrap">
+          <div v-for="item in goodsType" :key="item.id">
+            <div class="cate">
+              <h3>{{item.title}}</h3>
+            </div>
+            <div class="list">
+              <ul>
+                <li v-for="goods in item.goods" :key="goods.id" :class="{active: goods.active}"
+                  @click="toggleActive(goods)">
+                  <a :href="`products_detail.html?id=${goods.id}&cateId=${tabList[activeTab].id}`">
+                    <h4>{{goods.title}}</h4>
+                  </a>
+                  <h4>{{goods.title}}</h4>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="content-wrap">
+          <h4>{{selectedGoods.title}}</h4>
+          <div class="content" v-html="selectedGoods.details"></div>
+        </div>
       </div>
       <div v-else class="empty-wrap">
         <empty-app></empty-app>
       </div>
     </div>
+
+    <!-- 底部 -->
+    <footer-app></footer-app>
   </div>
 
-  <!-- 产品列表 -->
-  <div class="goods-list">
-    <div class="container flex-space-between" v-if="goodsType.length">
-      <div class="cate-wrap">
-        <div v-for="item in goodsType" :key="item.id">
-          <div class="cate">
-            <h3>{{item.title}}</h3>
-          </div>
-          <div class="list">
-            <ul>
-              <li v-for="goods in item.goods" :key="goods.id" :class="{active: goods.active}"
-                  @click="toggleActive(goods)">
-                <a :href="`products_detail.html?id=${goods.id}&cateId=${tabList[activeTab].id}`">
-                  <h4>{{goods.title}}</h4>
-                </a>
-                <h4>{{goods.title}}</h4>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="content-wrap">
-        <h4>{{selectedGoods.title}}</h4>
-        <div class="content" v-html="selectedGoods.details"></div>
-      </div>
+  <div class="video-preview">
+    <div class="close">
+      <img src="img/close.png" alt="">
     </div>
-    <div v-else class="empty-wrap">
-      <empty-app></empty-app>
-    </div>
+    <video src="" controls></video>
   </div>
 
-  <!-- 底部 -->
-  <footer-app></footer-app>
-</div>
-
-<div class="video-preview">
-  <div class="close">
-    <img src="img/close.png" alt="">
-  </div>
-  <video src="" controls></video>
-</div>
-
-<script src="js/jquery-3.7.1.min.js"></script>
-<script src="js/vue.global.js"></script>
-<script src="js/swiper-bundle.min.js"></script>
-<script src="js/animate.js"></script>
-<script src="js/jzt_common.js"></script>
-<script src="components/nav.js"></script>
-<script src="components/banner.js"></script>
-<script src="components/tab.js"></script>
-<script src="components/empty.js"></script>
-<script src="components/footer.js"></script>
-<script>
-  const tab = getUrlParam('cateId');
-  const id = getUrlParam('id');
-  Vue.createApp({
-    name: 'productsApp',
-    setup() {
-      /* 介绍 */
-      // 获取选中分类下的介绍和产品分类
-      const intro = Vue.ref({});
-      const goodsTypeParentInfo = Vue.ref({});
-      const getIntroCateBySelectedCate = () => {
-        intro.value = {};
-        goodsTypeParentInfo.value = {};
-        requestData('category', {
-          page: 1,
-          limit: -1,
-          category_id: tabList.value[activeTab.value].id,
-          sort: 'sortAsc'
-        }, res => {
-          if (res.total) {
-            intro.value = res.data.find(item => item.title === '介绍');
-            goodsTypeParentInfo.value = res.data.find(item => item.title === '文章分类');
-          } else {
-            intro.value = {};
-            goodsTypeParentInfo.value = {};
-          }
-          ;
-          if (intro.value && intro.value.id) {
-            // 获取介绍详情
-            getIntroDetail();
-          }
-          if (goodsTypeParentInfo.value && goodsTypeParentInfo.value.id) {
-            // 获取产品分类
-            getGoodsType();
-          }
-        })
-      }
-      // 获取介绍详情
-      const introDetail = Vue.ref({});
-      const getIntroDetail = () => {
-        introDetail.value = {};
-        requestData('goods', {page: 1, limit: 1, category_id: intro.value.id, sort: 'sortAsc'}, res => {
-          if (res.total) {
-            requestData(`goods/${res.data[0].id}`, null, res2 => {
-              introDetail.value = res2
-            })
-          } else {
-            introDetail.value = {};
-          }
-        })
-      };
-      // 获取产品分类
-      const goodsType = Vue.ref([]);
-      const getGoodsType = () => {
-        requestData('category', {
-          page: 1,
-          limit: -1,
-          category_id: goodsTypeParentInfo.value.id,
-          sort: 'sortAsc'
-        }, res => {
-          if (res.total) {
-            goodsType.value = res.data.map((item, index) => {
-              return {
-                ...item,
-                goods: [],
-                active: index === 0
-              }
-            });
-            getGoodsList();
-          } else {
-            goodsType.value = [];
-          }
-        })
-      }
-      // 获取产品详情
-      const goodsDetail = (goods) => {
-        selectedGoods.value = {};
-        goods && requestData(`goods/${goods.id}`, null, res => {
-          goods.goods = res;
-          selectedGoods.value = res;
-          if(selectedGoods.value.details.includes('<video')){
-            setTimeout(() => {
-              $('.content-wrap video').click((e) => {
-                e.preventDefault();
-                $('.video-preview').show();
-                $('.video-preview video').attr('src', $(e.target).attr('src'));
-                $('.video-preview video')[0].play();
-              })
-              $('.video-preview .close').click(() => {
-                $('.video-preview').hide();
-                $('.video-preview video')[0].pause();
-                $('.video-preview video').attr('src', '');
-              })
-            }, 500)
-          }
-        })
-      };
-      // 获取产品
-      const selectedGoods = Vue.ref({});
-      const getGoodsList = () => {
-        for (const key in goodsType.value) {
-          if (Object.hasOwnProperty.call(goodsType.value, key)) {
-            const element = goodsType.value[key];
-            const {id} = element;
-            requestData('goods', {page: 1, limit: -1, category_id: id, sort: 'sortAsc'}, res => {
-              if (res.total) {
-                element.goods = res.data.map((item, index) => {
-                  if (element.active && index === 0) {
-                    selectedGoods.value = item;
-                    goodsDetail(item);
-                  }
-                  return {
-                    ...item,
-                    active: element.active && index === 0
-                  }
-                });
-              } else {
-                element.goods = [];
-              }
-            })
-          }
-        }
-      }
-      // 点击产品切换产品选中及其分类选中
-      const toggleActive = (goods) => {
-        goods.active = !goods.active;
-        selectedGoods.value = goods.active ? goods : {};
-        goodsDetail(goods);
-        // 获取goodsType里的goods
-        const goodsList = goodsType.value.map(item => item.goods).flat();
-        // 切换goodsType里的goods的active
-        goodsList.forEach(goodsType => {
-          goodsType.active = goodsType.id === goods.id;
-        })
-        // 将选中的goods的分类的active设置为true
-        if (goods.active) {
-          goodsType.value.forEach(item => {
-            item.active = item.id === goods.category_id;
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/vue.global.js"></script>
+  <script src="js/swiper-bundle.min.js"></script>
+  <script src="js/animate.js"></script>
+  <script src="js/jzt_common.js"></script>
+  <script src="components/nav.js"></script>
+  <script src="components/banner.js"></script>
+  <script src="components/tab.js"></script>
+  <script src="components/empty.js"></script>
+  <script src="components/footer.js"></script>
+  <script>
+    // 整个页面禁用右键
+    $(document).on('contextmenu', function (e) {
+      e.preventDefault();
+    });
+    const tab = getUrlParam('cateId');
+    const id = getUrlParam('id');
+    Vue.createApp({
+      name: 'productsApp',
+      setup() {
+        /* 介绍 */
+        // 获取选中分类下的介绍和产品分类
+        const intro = Vue.ref({});
+        const goodsTypeParentInfo = Vue.ref({});
+        const getIntroCateBySelectedCate = () => {
+          intro.value = {};
+          goodsTypeParentInfo.value = {};
+          requestData('category', {
+            page: 1,
+            limit: -1,
+            category_id: tabList.value[activeTab.value].id,
+            sort: 'sortAsc'
+          }, res => {
+            if (res.total) {
+              intro.value = res.data.find(item => item.title === '介绍');
+              goodsTypeParentInfo.value = res.data.find(item => item.title === '文章分类');
+            } else {
+              intro.value = {};
+              goodsTypeParentInfo.value = {};
+            }
+            ;
+            if (intro.value && intro.value.id) {
+              // 获取介绍详情
+              getIntroDetail();
+            }
+            if (goodsTypeParentInfo.value && goodsTypeParentInfo.value.id) {
+              // 获取产品分类
+              getGoodsType();
+            }
           })
         }
-      }
-      /* 介绍 */
+        // 获取介绍详情
+        const introDetail = Vue.ref({});
+        const getIntroDetail = () => {
+          introDetail.value = {};
+          requestData('goods', { page: 1, limit: 1, category_id: intro.value.id, sort: 'sortAsc' }, res => {
+            if (res.total) {
+              requestData(`goods/${res.data[0].id}`, null, res2 => {
+                introDetail.value = res2
+              })
+            } else {
+              introDetail.value = {};
+            }
+          })
+        };
+        // 获取产品分类
+        const goodsType = Vue.ref([]);
+        const getGoodsType = () => {
+          requestData('category', {
+            page: 1,
+            limit: -1,
+            category_id: goodsTypeParentInfo.value.id,
+            sort: 'sortAsc'
+          }, res => {
+            if (res.total) {
+              goodsType.value = res.data.map((item, index) => {
+                return {
+                  ...item,
+                  goods: [],
+                  active: index === 0
+                }
+              });
+              getGoodsList();
+            } else {
+              goodsType.value = [];
+            }
+          })
+        }
+        // 获取产品详情
+        const goodsDetail = (goods) => {
+          selectedGoods.value = {};
+          goods && requestData(`goods/${goods.id}`, null, res => {
+            goods.goods = res;
+            selectedGoods.value = res;
+            if (selectedGoods.value.details.includes('<video')) {
+              selectedGoods.value.details = selectedGoods.value.details.replace(/\s*controls(?:="[^"]*")?/g, '');
+              // 添加播放按钮到视频内容中
+              selectedGoods.value.details = selectedGoods.value.details.replace(/<video([^>]*)>/g, '<div class="video-wrapper"><video$1></video><div class="video-play-btn"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.8)"/><polygon points="24,18 24,42 42,30" fill="#333"/></svg></div></div>');
 
-      /* 产品分类 */
-      const tabList = Vue.ref([]);
-      const activeTab = Vue.ref(+getUrlParam('cateId') || 0);
-      const changeTab = (index) => {
-        activeTab.value = index;
-        selectedGoods.value = {};
-        getIntroCateBySelectedCate();
-      }
-      const getTabList = () => {
-        requestData('category', {page: 1, limit: -1, category_id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc'}, res => {
-          res.total && (tabList.value = res.data);
-          const index = tabList.value.findIndex(item => item.id === tab);
-          activeTab.value = index > 0 ? index : 0;
+              setTimeout(() => {
+                // 处理内容中的播放按钮点击
+                $('.content-wrap .video-play-btn').click((e) => {
+                  e.preventDefault();
+                  $('.video-preview').show();
+                  $('.video-preview video').attr('src', $(e.target).closest('.video-wrapper').find('video').attr('src'));
+                  $('.video-preview video')[0].play();
+                })
+
+                $('.video-preview .close').click(() => {
+                  $('.video-preview').hide();
+                  $('.video-preview video')[0].pause();
+                  $('.video-preview video').attr('src', '');
+                })
+              }, 500)
+            }
+          })
+        };
+        // 获取产品
+        const selectedGoods = Vue.ref({});
+        const getGoodsList = () => {
+          for (const key in goodsType.value) {
+            if (Object.hasOwnProperty.call(goodsType.value, key)) {
+              const element = goodsType.value[key];
+              const { id } = element;
+              requestData('goods', { page: 1, limit: -1, category_id: id, sort: 'sortAsc' }, res => {
+                if (res.total) {
+                  element.goods = res.data.map((item, index) => {
+                    if (element.active && index === 0) {
+                      selectedGoods.value = item;
+                      goodsDetail(item);
+                    }
+                    return {
+                      ...item,
+                      active: element.active && index === 0
+                    }
+                  });
+                } else {
+                  element.goods = [];
+                }
+              })
+            }
+          }
+        }
+        // 点击产品切换产品选中及其分类选中
+        const toggleActive = (goods) => {
+          goods.active = !goods.active;
+          selectedGoods.value = goods.active ? goods : {};
+          goodsDetail(goods);
+          // 获取goodsType里的goods
+          const goodsList = goodsType.value.map(item => item.goods).flat();
+          // 切换goodsType里的goods的active
+          goodsList.forEach(goodsType => {
+            goodsType.active = goodsType.id === goods.id;
+          })
+          // 将选中的goods的分类的active设置为true
+          if (goods.active) {
+            goodsType.value.forEach(item => {
+              item.active = item.id === goods.category_id;
+            })
+          }
+        }
+        /* 介绍 */
+
+        /* 产品分类 */
+        const tabList = Vue.ref([]);
+        const activeTab = Vue.ref(+getUrlParam('cateId') || 0);
+        const changeTab = (index) => {
+          activeTab.value = index;
+          selectedGoods.value = {};
           getIntroCateBySelectedCate();
-        });
-      }
-      getTabList();
-      // 获取分类的公共标题
-      const tabTitle = Vue.ref('');
-      const getTabTitle = () => {
-        requestData('category', {page: 1, limit: -1, id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc'}, res => {
-          res.total && (tabTitle.value = res.data[0].intro);
-        });
-      }
-      getTabTitle();
-      /* 产品分类 */
+        }
+        const getTabList = () => {
+          requestData('category', { page: 1, limit: -1, category_id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
+            res.total && (tabList.value = res.data);
+            const index = tabList.value.findIndex(item => item.id === tab);
+            activeTab.value = index > 0 ? index : 0;
+            getIntroCateBySelectedCate();
+          });
+        }
+        getTabList();
+        // 获取分类的公共标题
+        const tabTitle = Vue.ref('');
+        const getTabTitle = () => {
+          requestData('category', { page: 1, limit: -1, id: '66c59d9bc124147a410bb3a4', sort: 'sortAsc' }, res => {
+            res.total && (tabTitle.value = res.data[0].intro);
+          });
+        }
+        getTabTitle();
+        /* 产品分类 */
 
-      return {
-        tabList,
-        activeTab,
-        changeTab,
-        introDetail,
-        goodsType,
-        toggleActive,
-        selectedGoods,
-        tabTitle
+        return {
+          tabList,
+          activeTab,
+          changeTab,
+          introDetail,
+          goodsType,
+          toggleActive,
+          selectedGoods,
+          tabTitle
+        }
       }
-    }
-  }).component(
-          'NavApp',
-          navApp,
-  ).component(
-          'BannerApp',
-          bannerApp,
-  ).component(
-          'TabApp',
-          tabApp,
-  ).component(
-          'EmptyApp',
-          emptyApp,
-  ).component(
-          'FooterApp',
-          footerApp,
-  ).mount('#products-app');
-</script>
+    }).component(
+      'NavApp',
+      navApp,
+    ).component(
+      'BannerApp',
+      bannerApp,
+    ).component(
+      'TabApp',
+      tabApp,
+    ).component(
+      'EmptyApp',
+      emptyApp,
+    ).component(
+      'FooterApp',
+      footerApp,
+    ).mount('#products-app');
+  </script>
 </body>
 
 </html>

@@ -9,6 +9,7 @@ const footerApp = {
                 <div v-for="(item, index) in addressInfo" :key="index">
                     {{item.title}}：{{item.intro}}
                 </div>
+                <div>合规举报途径：xxgzongjingli@chinamobile.com</div>
             </div>
         </div>
         

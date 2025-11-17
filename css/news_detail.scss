@@ -35,12 +35,28 @@ $page-a-padding: 1.0417vw;
         line-height: 2;
         border-top: 1px solid #e0e0e0;
         border-bottom: 1px solid #e0e0e0;
-        video {
-          width: calc(50% - 20px + 20px / 2);
-          height: auto;
-          margin-bottom: 20px;
-          & + video {
-            margin-left: 20px;
+        .video-wrapper {
+          position: relative;
+          display: inline-block;
+          width: 100%;
+          video{
+            width: 100%;
+            height: auto;
+          }
+          .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+            &:hover {
+              opacity: 0.8;
+            }
+            &.playing .video-play-btn {
+              display: none;
+            }
           }
         }
       }

@@ -104,11 +104,15 @@
           requestData(`goods/${id}`, null, res => {
             detail.value = res;
             if(detail.value.details.includes('<video')){
+              detail.value.details = detail.value.details.replace(/\s*controls(?:="[^"]*")?/g, '');
+              // 添加播放按钮到视频内容中
+              detail.value.details = detail.value.details.replace(/<video([^>]*)>/g, '<div class="video-wrapper"><video$1></video><div class="video-play-btn"><svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="rgba(255,255,255,0.8)"/><polygon points="24,18 24,42 42,30" fill="#333"/></svg></div></div>');
+
               setTimeout(() => {
-                $('.detail video').click((e) => {
+                $('.detail .video-play-btn').click((e) => {
                   e.preventDefault();
                   $('.video-preview').show();
-                  $('.video-preview video').attr('src', $(e.target).attr('src'));
+                  $('.video-preview video').attr('src', $(e.target).closest('.video-wrapper').find('video').attr('src'));
                   $('.video-preview video')[0].play();
                 })
                 $('.video-preview .close').click(() => {

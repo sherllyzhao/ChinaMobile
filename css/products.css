@@ -69,12 +69,27 @@
 .goods-list .container .content-wrap .content {
   margin-top: 1.7188vw;
   line-height: 2; }
-.goods-list .container .content-wrap .content video {
-  width: calc(50% - 20px + 20px / 2);
-  height: auto;
-  margin-bottom: 20px; }
-.goods-list .container .content-wrap .content video + video {
-  margin-left: 20px; }
+.goods-list .container .content-wrap .content table {
+  width: 100%; }
+.goods-list .container .content-wrap .content .video-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%; }
+.goods-list .container .content-wrap .content .video-wrapper video {
+  width: 100%;
+  height: auto; }
+.goods-list .container .content-wrap .content .video-wrapper .video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  z-index: 10; }
+.goods-list .container .content-wrap .content .video-wrapper .video-play-btn:hover {
+  opacity: 0.8; }
+.goods-list .container .content-wrap .content .video-wrapper .video-play-btn.playing .video-play-btn {
+  display: none; }
 
 .empty-wrap {
   padding: 4.5833vw 0; }
