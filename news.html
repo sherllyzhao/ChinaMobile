@@ -61,7 +61,7 @@
               </el-col>
             </el-row>
 
-            <el-pagination layout="prev, pager, next" :total="total" :page-size="pageSize" :current-page="currentPage" prev-icon="Back" next-icon="Right" class="flex-center page">
+            <el-pagination layout="prev, pager, next" :total="total" :page-size="pageSize" :current-page="currentPage" prev-icon="Back" next-icon="Right" class="flex-center page" @current-change="handleCurrentChange">
             </el-pagination>
           </div>
 
@@ -108,6 +108,10 @@
         const formatTime = (time) => {
           return timeStamp2String(time, 'Y.m.d');
         }
+        const handleCurrentChange = (val) => {
+          currentPage.value = val;
+          getList();
+        }
         /* 文章列表 */
 
         /* 文章分类 */
@@ -142,7 +146,8 @@
           list,
           formatTime,
           total,
-          pageSize
+          pageSize,
+          handleCurrentChange
         }
       },
     }).use(ElementPlus).component(
