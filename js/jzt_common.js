@@ -558,28 +558,3 @@ function Base64() {
 		return string;
 	}
 }
-
-// 网站访问统计
-function statistics() {
-	var url = window.location.hostname;
-	let getP = { 'url': url }
-	$.get('https://baota.baina666.com/api/ip/ip')
-		.done(function (res) {
-			// 请求成功时的处理逻辑
-			if (res.code == 1 && res.data) {
-				getP.ip = res.data
-			}
-			jQuery.post('https://jzt2.china9.cn/api/statistics/submit', getP, function (e) {
-
-			});
-		})
-		.fail(function (jqXHR, textStatus, errorThrown) {
-			// 请求失败时的异常处理
-			console.error('Error occurred:', textStatus, errorThrown);
-			jQuery.post('https://jzt2.china9.cn/api/statistics/submit', getP, function (e) {
-
-			});
-		});
-}
-
-statistics();
