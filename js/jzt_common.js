@@ -290,21 +290,6 @@ function filterDataList(api, condition, data) {
 			}
 			return item.id == id
 		})
-		if (condition.browse) {
-			switch (type) {//goods产品、content文章、product商品、text信息、 carousel轮播、 image图片
-				case 'content':
-				case 'goods':
-				case 'product':
-				case 'text':
-				case 'carousel':
-				case 'image':
-					// 浏览量记录
-					jQuery.post('https://jzt2.china9.cn/api/readnum/addRead', { id: id, type: api }, function (e) {
-
-					});
-					break;
-			}
-		}
 	}
 
 	total = newData.length

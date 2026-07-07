@@ -64,11 +64,19 @@ $page-a-padding: 1.0417vw;
     .page {
       padding: $page-padding-top 0;
       a {
-        display: block;
-        max-width: 50%;
+        display: flex;
+        flex: 1;
+        min-width: 0;
         padding-right: $page-a-padding;
         font-size: $time-font-size;
         color: #1e2838;
+        overflow: hidden;
+        span {
+          min-width: 0;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
         &[data-disabled="false"]:hover {
           color: #244f94;
         }
@@ -78,8 +86,7 @@ $page-a-padding: 1.0417vw;
         & + a {
           padding-left: $page-a-padding;
           padding-right: 0;
-          display: flex;
-          justify-content: end;
+          justify-content: flex-end;
         }
       }
     }

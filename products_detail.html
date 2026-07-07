@@ -38,10 +38,10 @@
           <div class="detail" v-html="detail.details"></div>
           <div class="page flex-align-center flex-space-between">
             <a :href="up && up.id ? `products_detail.html?id=${up.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="up ? 'false' : 'true'">
-              上一篇：{{up ? up.title : '暂无'}}
+              <span>上一篇：{{up ? up.title : '暂无'}}</span>
             </a>
             <a :href="down && down.id ? `products_detail.html?id=${down.id}&cateId=${tab}` : 'javascript:;'" class="one-line-hidden" :data-disabled="down ? 'false' : 'true'">
-              下一篇：{{down ? down.title : '暂无'}}
+              <span>下一篇：{{down ? down.title : '暂无'}}</span>
             </a>
           </div>
         </div>
